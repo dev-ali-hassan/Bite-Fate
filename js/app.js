@@ -3,7 +3,8 @@
     ingredients: "biteFate.selectedIngredients",
     favorites: "biteFate.favoriteIds",
     shopping: "biteFate.shoppingList",
-    country: "biteFate.countryFilter"
+    country: "biteFate.countryFilter",
+    taste: "biteFate.tasteFilter"
   };
 
   const data = window.BITE_FATE_DATA || {};
@@ -12,6 +13,7 @@
   const aliases = data.aliases || {};
   const countries = data.countries || [];
   const modes = data.cookingModes || [];
+  const tastePreferences = data.tastePreferences || [];
   const produceGallery = data.produceGallery || [];
 
   const elements = {
@@ -29,6 +31,7 @@
     removeCustomButton: document.getElementById("removeCustomButton"),
     clearIngredientsButton: document.getElementById("clearIngredientsButton"),
     modeFilters: document.getElementById("modeFilters"),
+    tasteFilters: document.getElementById("tasteFilters"),
     countryFilter: document.getElementById("countryFilter"),
     difficultyFilter: document.getElementById("difficultyFilter"),
     timeFilter: document.getElementById("timeFilter"),
@@ -66,6 +69,7 @@
     ingredientQuery: "",
     recipeQuery: "",
     countryFilter: localStorage.getItem(STORAGE_KEYS.country) || "all",
+    activeTaste: getSavedTastePreference(),
     difficultyFilter: "all",
     timeFilter: "all",
     timer: {
@@ -82,6 +86,7 @@
     cleanStaleFormUrl();
     renderCountryOptions();
     renderModeFilters();
+    renderTasteFilters();
     renderProducePicker();
     renderIngredientGroups();
     renderAll();
@@ -100,6 +105,7 @@
     elements.ingredientGroups.addEventListener("click", handleIngredientClick);
     elements.selectedIngredientsList.addEventListener("click", handleSelectedIngredientClick);
     elements.modeFilters.addEventListener("click", handleModeClick);
+    elements.tasteFilters.addEventListener("click", handleTasteClick);
     elements.producePickerPanel.addEventListener("click", handleProducePickerClick);
     elements.recipeResults.addEventListener("click", handleRecipeResultClick);
     elements.recipeDetailPanel.addEventListener("click", handleRecipeDetailClick);
@@ -164,6 +170,7 @@
     renderShoppingList();
     renderFavorites();
     syncModeButtons();
+    syncTasteButtons();
   }
 
   function renderResultsAndDetail() {
@@ -189,6 +196,19 @@
           <button class="mode-button ${state.activeModes.has(mode.id) ? "active" : ""}" type="button" data-mode="${escapeHtml(mode.id)}" aria-pressed="${state.activeModes.has(mode.id)}">
             <span>${escapeHtml(mode.label)}</span>
             <small>${escapeHtml(mode.description)}</small>
+          </button>
+        `
+      )
+      .join("");
+  }
+
+  function renderTasteFilters() {
+    elements.tasteFilters.innerHTML = tastePreferences
+      .map(
+        (preference) => `
+          <button class="taste-button ${state.activeTaste === preference.id ? "active" : ""}" type="button" data-taste="${escapeHtml(preference.id)}" aria-pressed="${state.activeTaste === preference.id}">
+            <span>${escapeHtml(preference.label)}</span>
+            <small>${escapeHtml(preference.description)}</small>
           </button>
         `
       )
@@ -374,7 +394,8 @@
         <p class="ingredient-note"><span>Have:</span> ${escapeHtml(matchedLabel)}</p>
         <p class="ingredient-note missing"><span>Missing:</span> ${escapeHtml(missingLabel)}</p>
         <div class="tag-row">
-          ${recipe.tags.slice(0, 4).map((tag) => `<span>${escapeHtml(formatTag(tag))}</span>`).join("")}
+          ${recipe.tags.slice(0, 3).map((tag) => `<span>${escapeHtml(formatTag(tag))}</span>`).join("")}
+          ${renderTasteTags(recipe, 3)}
         </div>
         <div class="card-actions">
           <button class="favorite-btn recipe-save-btn ${favorite ? "active" : ""}" type="button" data-action="favorite" data-id="${escapeHtml(recipe.id)}">
@@ -441,6 +462,7 @@
 
       <div class="tag-row detail-tags">
         ${recipe.tags.map((tag) => `<span>${escapeHtml(formatTag(tag))}</span>`).join("")}
+        ${renderTasteTags(recipe)}
       </div>
 
       <div class="detail-actions">
@@ -578,15 +600,21 @@
         return mode ? mode.test(recipe) : true;
       }))
       .filter((recipe) => {
+        const preference = getTastePreference(state.activeTaste);
+        return !preference || preference.id === "all" || preference.test(recipe);
+      })
+      .filter((recipe) => {
         if (!query) {
           return true;
         }
 
+        const tasteLabels = getRecipeTastePreferences(recipe).map((preference) => preference.label);
         const searchable = [
           recipe.name,
           recipe.country,
           recipe.difficulty,
           ...recipe.tags,
+          ...tasteLabels,
           ...recipe.ingredients
         ].join(" ").toLowerCase();
 
@@ -672,6 +700,20 @@
     }
 
     syncModeButtons();
+    renderResultsAndDetail();
+  }
+
+  function handleTasteClick(event) {
+    const button = event.target.closest("[data-taste]");
+
+    if (!button) {
+      return;
+    }
+
+    const taste = button.dataset.taste;
+    state.activeTaste = state.activeTaste === taste || taste === "all" ? "all" : taste;
+    localStorage.setItem(STORAGE_KEYS.taste, state.activeTaste);
+    syncTasteButtons();
     renderResultsAndDetail();
   }
 
@@ -818,6 +860,17 @@
   function openRecipe(recipeId) {
     state.activeRecipeId = recipeId;
     renderResultsAndDetail();
+    scrollRecipeDetailIntoView();
+  }
+
+  function scrollRecipeDetailIntoView() {
+    window.requestAnimationFrame(() => {
+      elements.recipeDetailPanel.focus({ preventScroll: true });
+      elements.recipeDetailPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
   }
 
   function openRandomRecipe() {
@@ -849,6 +902,14 @@
   function syncModeButtons() {
     document.querySelectorAll("[data-mode]").forEach((button) => {
       const active = state.activeModes.has(button.dataset.mode);
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function syncTasteButtons() {
+    document.querySelectorAll("[data-taste]").forEach((button) => {
+      const active = state.activeTaste === button.dataset.taste;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
@@ -990,6 +1051,38 @@
 
   function formatTag(value) {
     return formatIngredient(String(value).replace(/-/g, " "));
+  }
+
+  function getSavedTastePreference() {
+    const savedTaste = localStorage.getItem(STORAGE_KEYS.taste) || "all";
+    return tastePreferences.some((preference) => preference.id === savedTaste) ? savedTaste : "all";
+  }
+
+  function getTastePreference(tasteId) {
+    return tastePreferences.find((preference) => preference.id === tasteId);
+  }
+
+  function getRecipeTastePreferences(recipe) {
+    return tastePreferences.filter((preference) => {
+      if (preference.id === "all" || typeof preference.test !== "function") {
+        return false;
+      }
+
+      try {
+        return preference.test(recipe);
+      } catch (error) {
+        return false;
+      }
+    });
+  }
+
+  function renderTasteTags(recipe, limit) {
+    const preferences = getRecipeTastePreferences(recipe);
+    const visiblePreferences = Number.isFinite(limit) ? preferences.slice(0, limit) : preferences;
+
+    return visiblePreferences
+      .map((preference) => `<span class="taste-tag">${escapeHtml(preference.label)}</span>`)
+      .join("");
   }
 
   function formatTime(seconds) {

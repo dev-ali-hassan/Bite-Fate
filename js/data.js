@@ -234,6 +234,134 @@ const BITE_FATE_DATA = {
     }
   ],
 
+  tastePreferences: [
+    {
+      id: "all",
+      label: "Any",
+      description: "All tastes",
+      test() {
+        return true;
+      }
+    },
+    {
+      id: "spicy",
+      label: "Spicy",
+      description: "Chili heat",
+      test(recipe) {
+        const name = recipe.name.toLowerCase();
+        const ingredients = recipe.ingredients || [];
+        return (
+          ingredients.some((ingredient) => ["green chili", "chili flakes", "paprika", "ginger"].includes(ingredient)) ||
+          /spicy|masala|karahi|curry|shakshuka|tacos|korean|thai|moroccan/.test(name)
+        );
+      }
+    },
+    {
+      id: "creamy",
+      label: "Creamy",
+      description: "Saucy meals",
+      test(recipe) {
+        const name = recipe.name.toLowerCase();
+        const ingredients = recipe.ingredients || [];
+        return (
+          ingredients.some((ingredient) => ["yogurt", "cream", "milk", "cheese", "butter", "peanut butter", "coconut"].includes(ingredient)) ||
+          /creamy|melt|quesadilla|omelette|soup|oats|sauce/.test(name)
+        );
+      }
+    },
+    {
+      id: "sweet",
+      label: "Sweet",
+      description: "Fruity notes",
+      test(recipe) {
+        const name = recipe.name.toLowerCase();
+        const ingredients = recipe.ingredients || [];
+        const sweetItems = [
+          "banana",
+          "apple",
+          "mango",
+          "orange",
+          "strawberry",
+          "grapes",
+          "pineapple",
+          "watermelon",
+          "pear",
+          "peach",
+          "blueberries",
+          "kiwi",
+          "papaya",
+          "pomegranate",
+          "dates",
+          "coconut",
+          "corn",
+          "carrot",
+          "sweet potato",
+          "pumpkin",
+          "peas",
+          "honey",
+          "peanut butter"
+        ];
+        return ingredients.some((ingredient) => sweetItems.includes(ingredient)) || /sweet|banana|oats|fruit/.test(name);
+      }
+    },
+    {
+      id: "crispy",
+      label: "Crispy",
+      description: "Toasty bite",
+      test(recipe) {
+        const name = recipe.name.toLowerCase();
+        const ingredients = recipe.ingredients || [];
+        return (
+          ingredients.some((ingredient) => ["bread", "tortilla", "potatoes", "tofu"].includes(ingredient)) ||
+          /toast|melt|hash|quesadilla|fried|tacos|skillet|omelette/.test(name)
+        );
+      }
+    },
+    {
+      id: "fresh",
+      label: "Fresh",
+      description: "Bright greens",
+      test(recipe) {
+        const name = recipe.name.toLowerCase();
+        const ingredients = recipe.ingredients || [];
+        return (
+          ingredients.some((ingredient) => ["cucumber", "lettuce", "lemon", "mint", "coriander", "spinach", "avocado"].includes(ingredient)) ||
+          /salad|chaat|wrap|bowl/.test(name)
+        );
+      }
+    },
+    {
+      id: "tangy",
+      label: "Tangy",
+      description: "Lemon pop",
+      test(recipe) {
+        const name = recipe.name.toLowerCase();
+        const ingredients = recipe.ingredients || [];
+        return ingredients.some((ingredient) => ["lemon", "yogurt", "vinegar", "tomato"].includes(ingredient)) || /chaat|salad|yogurt/.test(name);
+      }
+    },
+    {
+      id: "savory",
+      label: "Savory",
+      description: "Deep flavor",
+      test(recipe) {
+        const ingredients = recipe.ingredients || [];
+        const savoryItems = ["garlic", "onion", "soy sauce", "cumin", "broth", "beans", "lentils", "chicken", "beef", "tuna", "egg"];
+        return ingredients.some((ingredient) => savoryItems.includes(ingredient));
+      }
+    },
+    {
+      id: "comfort",
+      label: "Comfort",
+      description: "Cozy food",
+      test(recipe) {
+        const tags = recipe.tags || [];
+        const ingredients = recipe.ingredients || [];
+        return tags.includes("comfort") || ingredients.some((ingredient) => ["potatoes", "rice", "pasta", "noodles", "cheese", "butter", "cream", "broth"].includes(ingredient));
+      }
+    }
+  ],
+
   aliases: {
     eggs: "egg",
     egg: "egg",

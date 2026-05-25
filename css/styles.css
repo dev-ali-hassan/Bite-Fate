@@ -255,6 +255,7 @@ h3 {
 .ingredient-chip,
 .selected-chip,
 .mode-button,
+.taste-button,
 .produce-card {
   border: 0;
   border-radius: var(--radius);
@@ -575,6 +576,23 @@ input::placeholder {
   gap: 12px;
 }
 
+.taste-section {
+  margin-top: 14px;
+}
+
+.filter-heading {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.taste-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .mode-strip {
   display: flex;
   flex-wrap: wrap;
@@ -582,7 +600,8 @@ input::placeholder {
   margin-top: 14px;
 }
 
-.mode-button {
+.mode-button,
+.taste-button {
   display: grid;
   gap: 2px;
   min-width: 116px;
@@ -594,7 +613,8 @@ input::placeholder {
   text-align: left;
 }
 
-.mode-button small {
+.mode-button small,
+.taste-button small {
   color: var(--muted);
   font-size: 0.72rem;
   font-weight: 700;
@@ -604,6 +624,20 @@ input::placeholder {
   border-color: var(--tomato);
   background: var(--tomato-soft);
   color: var(--tomato);
+}
+
+.taste-button {
+  min-width: 98px;
+}
+
+.taste-button.active {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+
+.taste-button.active small {
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .stats-grid {
@@ -753,8 +787,18 @@ input::placeholder {
   font-weight: 850;
 }
 
+.tag-row .taste-tag {
+  background: var(--gold-soft);
+  color: #745014;
+}
+
 .detail-panel {
   min-height: 0;
+  scroll-margin-top: 112px;
+}
+
+.detail-panel:focus {
+  outline: none;
 }
 
 .detail-panel:has(.compact-empty) {
@@ -1148,7 +1192,8 @@ input::placeholder {
     padding: 14px;
   }
 
-  .mode-button {
+  .mode-button,
+  .taste-button {
     flex: 1 1 128px;
   }
 }

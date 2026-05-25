@@ -9,6 +9,7 @@ Bite Fate is an offline recipe suggestion app. Users pick ingredients they alrea
 - Recipe matching with match percentage and missing items
 - Country focus filter with 19 recipe regions, including Pakistan, United States, India, Middle East, Mexico, Italy, Japan, Korea, Thailand, China, Greece, Spain, France, Turkey, Morocco, Brazil, Indonesia, Vietnam, and Global recipes
 - Cooking modes: Lazy, Quick, Basic, Cheap, Premium, Professional, Healthy, Student, and Leftover
+- Taste preference filters: Spicy, Creamy, Sweet, Crispy, Fresh, Tangy, Savory, and Comfort
 - Recipe detail panel with steps and missing ingredient highlights
 - Favorites saved in `localStorage`
 - Shopping list saved in `localStorage`
@@ -31,6 +32,16 @@ Bite Fate/
 ## How To Run
 
 Open `index.html` in a browser. No database, backend, login, or install step is required.
+
+## GitHub Pages
+
+Suggested live URL after enabling GitHub Pages:
+
+```text
+https://alihassan1304.github.io/Bite-Fate/
+```
+
+Use GitHub Pages with `main` branch and `/(root)` folder because this project is a static site.
 
 ## How To Add More Recipes
 
