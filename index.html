@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bite Fate | Recipe Finder</title>
+    <link rel="icon" href="assets/bite-fate-logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/data.js" defer></script>
     <script src="js/app.js" defer></script>
@@ -12,7 +13,9 @@
     <div class="app-frame">
       <header class="topbar">
         <a class="brand" href="#" aria-label="Bite Fate home">
-          <span class="brand-mark" aria-hidden="true">BF</span>
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/bite-fate-logo.svg" alt="" />
+          </span>
           <span>
             <span class="brand-title">Bite Fate</span>
             <span class="brand-tagline">Where cravings meet the future.</span>
@@ -72,11 +75,6 @@
             autocomplete="off"
             placeholder="Search pantry chips"
           />
-
-          <div class="quick-actions">
-            <button class="mini-btn" id="pantryStarterButton" type="button">Add Basics</button>
-            <button class="mini-btn" id="studentStarterButton" type="button">Student Kit</button>
-          </div>
 
           <div class="selected-box" aria-live="polite">
             <div class="section-heading">

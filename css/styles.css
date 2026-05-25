@@ -1,22 +1,22 @@
 :root {
-  --bg: #f7f8f3;
-  --surface: #fffdf7;
-  --surface-strong: #ffffff;
-  --ink: #22251f;
-  --muted: #687066;
-  --line: #dddccf;
-  --green: #25724f;
-  --green-dark: #174d38;
-  --green-soft: #e5f2eb;
-  --tomato: #d94f30;
-  --tomato-soft: #fae8e2;
-  --gold: #efb64d;
-  --gold-soft: #fbefd0;
-  --teal: #1d7f80;
-  --teal-soft: #ddf0ef;
-  --shadow: 0 18px 45px rgba(34, 37, 31, 0.1);
+  --bg: #4c4b47;
+  --surface: #fff6df;
+  --surface-strong: #fffaf0;
+  --ink: #252219;
+  --muted: #736c5e;
+  --line: #d9c892;
+  --green: #d4a441;
+  --green-dark: #7b541b;
+  --green-soft: #f4e6bb;
+  --tomato: #5d5b55;
+  --tomato-soft: #e9e2d2;
+  --gold: #f0d574;
+  --gold-soft: #f8e9b6;
+  --teal: #8a6724;
+  --teal-soft: #eee4cb;
+  --shadow: 0 18px 45px rgba(18, 17, 14, 0.24);
   --radius: 8px;
-  --focus: 0 0 0 3px rgba(29, 127, 128, 0.22);
+  --focus: 0 0 0 3px rgba(240, 213, 116, 0.35);
 }
 
 * {
@@ -28,8 +28,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    linear-gradient(135deg, rgba(37, 114, 79, 0.09), transparent 28%),
-    linear-gradient(315deg, rgba(217, 79, 48, 0.08), transparent 24%),
+    radial-gradient(circle at 12% 6%, rgba(240, 213, 116, 0.18), transparent 28%),
+    linear-gradient(135deg, rgba(255, 246, 223, 0.08), transparent 34%),
+    linear-gradient(315deg, rgba(31, 30, 27, 0.42), transparent 42%),
     var(--bg);
   color: var(--ink);
   font-family:
@@ -83,11 +84,12 @@ a {
   gap: 16px;
   padding: 12px;
   margin-bottom: 16px;
-  border: 1px solid rgba(221, 220, 207, 0.8);
+  border: 1px solid rgba(240, 213, 116, 0.35);
   border-radius: var(--radius);
-  background: rgba(255, 253, 247, 0.88);
+  background: rgba(42, 41, 37, 0.9);
+  color: #fff6df;
   backdrop-filter: blur(16px);
-  box-shadow: 0 10px 30px rgba(34, 37, 31, 0.08);
+  box-shadow: 0 10px 30px rgba(18, 17, 14, 0.22);
 }
 
 .brand {
@@ -99,16 +101,20 @@ a {
 
 .brand-mark {
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   flex: 0 0 auto;
   place-items: center;
   border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--green), var(--teal) 52%, var(--gold));
-  color: white;
-  font-weight: 900;
-  letter-spacing: 0;
-  box-shadow: inset 0 -12px 24px rgba(0, 0, 0, 0.16);
+  background: transparent;
+  overflow: hidden;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .brand-title {
@@ -121,7 +127,7 @@ a {
 .brand-tagline {
   display: block;
   margin-top: 4px;
-  color: var(--muted);
+  color: #dacb9a;
   font-size: 0.88rem;
 }
 
@@ -142,9 +148,9 @@ a {
   gap: 8px;
   min-width: min(100%, 360px);
   padding: 8px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(240, 213, 116, 0.42);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 246, 223, 0.12);
 }
 
 .ai-keybar input {
@@ -153,17 +159,17 @@ a {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 8px 10px;
-  background: white;
+  background: var(--surface-strong);
   color: var(--ink);
 }
 
 .ai-keybar.using-env {
   min-width: auto;
-  background: var(--green-soft);
+  background: rgba(244, 230, 187, 0.16);
 }
 
 .ai-key-status {
-  color: var(--green-dark);
+  color: var(--gold);
   font-size: 0.78rem;
   font-weight: 900;
   white-space: nowrap;
@@ -171,7 +177,7 @@ a {
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(270px, 320px) minmax(0, 1fr) minmax(260px, 320px);
+  grid-template-columns: minmax(360px, 3fr) minmax(360px, 2fr) minmax(260px, 320px);
   align-items: start;
   gap: 16px;
 }
@@ -270,7 +276,7 @@ h3 {
   padding: 5px 9px;
   border-radius: 999px;
   background: var(--teal-soft);
-  color: #155b5d;
+  color: #654917;
   font-size: 0.78rem;
   font-weight: 800;
   white-space: nowrap;
@@ -278,7 +284,7 @@ h3 {
 
 .country-badge {
   background: var(--gold-soft);
-  color: #745014;
+  color: #6c4914;
 }
 
 .btn,
@@ -303,7 +309,7 @@ h3 {
 
 .btn.primary {
   background: var(--green);
-  color: white;
+  color: #261c0b;
 }
 
 .btn.primary:hover {
@@ -316,19 +322,19 @@ h3 {
 }
 
 .btn.secondary:hover {
-  background: #b94127;
+  background: #45433f;
 }
 
 .btn.ghost {
   border: 1px solid var(--line);
-  background: white;
+  background: var(--surface-strong);
   color: var(--ink);
 }
 
 .btn.ghost:hover,
 .mini-btn:hover,
 .link-btn:hover {
-  border-color: rgba(37, 114, 79, 0.32);
+  border-color: rgba(212, 164, 65, 0.48);
   background: var(--green-soft);
 }
 
@@ -337,7 +343,7 @@ h3 {
   min-height: 32px;
   padding: 7px 10px;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--surface-strong);
   color: var(--green-dark);
   font-size: 0.82rem;
 }
@@ -407,13 +413,13 @@ select {
   min-height: 42px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: white;
+  background: var(--surface-strong);
   color: var(--ink);
   padding: 0 12px;
 }
 
 input::placeholder {
-  color: #9b9e95;
+  color: #9b927d;
 }
 
 .icon-btn {
@@ -422,12 +428,13 @@ input::placeholder {
   width: 42px;
   place-items: center;
   background: var(--teal);
-  color: white;
+  color: #fff6df;
   font-size: 1.2rem;
 }
 
 .produce-toggle {
   background: var(--green);
+  color: #251d0c;
   font-size: 1.05rem;
 }
 
@@ -435,7 +442,7 @@ input::placeholder {
   margin-top: 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: white;
+  background: var(--surface-strong);
   padding: 10px;
 }
 
@@ -469,21 +476,21 @@ input::placeholder {
   min-height: 86px;
   place-items: center;
   border: 1px solid var(--line);
-  background: #fbfbf6;
+  background: var(--surface-strong);
   color: var(--ink);
   padding: 8px 6px;
   text-align: center;
 }
 
 .produce-card:hover {
-  border-color: rgba(37, 114, 79, 0.42);
+  border-color: rgba(212, 164, 65, 0.48);
   background: var(--green-soft);
 }
 
 .produce-card.active {
   border-color: var(--green);
   background: var(--green);
-  color: white;
+  color: #251d0c;
 }
 
 .produce-picture {
@@ -498,7 +505,7 @@ input::placeholder {
 }
 
 .produce-card.active .produce-picture {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 246, 223, 0.36);
 }
 
 .produce-name {
@@ -515,7 +522,7 @@ input::placeholder {
 }
 
 .produce-card.active small {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(37, 29, 12, 0.76);
 }
 
 .full-input {
@@ -555,12 +562,12 @@ input::placeholder {
   max-width: 100%;
   padding: 7px 10px;
   background: var(--green);
-  color: white;
+  color: #251d0c;
   font-size: 0.82rem;
 }
 
 .selected-chip span {
-  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid rgba(37, 29, 12, 0.22);
   padding-left: 7px;
   opacity: 0.82;
   font-size: 0.72rem;
@@ -588,20 +595,20 @@ input::placeholder {
   min-height: 36px;
   padding: 8px 11px;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--surface-strong);
   color: var(--ink);
   font-size: 0.86rem;
 }
 
 .ingredient-chip:hover {
-  border-color: rgba(29, 127, 128, 0.42);
+  border-color: rgba(212, 164, 65, 0.48);
   background: var(--teal-soft);
 }
 
 .ingredient-chip.active {
   border-color: var(--green);
   background: var(--green);
-  color: white;
+  color: #251d0c;
 }
 
 .filter-grid {
@@ -642,7 +649,7 @@ input::placeholder {
   min-height: 48px;
   padding: 8px 11px;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--surface-strong);
   color: var(--ink);
   text-align: left;
 }
@@ -667,11 +674,11 @@ input::placeholder {
 .taste-button.active {
   border-color: var(--green);
   background: var(--green);
-  color: white;
+  color: #251d0c;
 }
 
 .taste-button.active small {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(37, 29, 12, 0.74);
 }
 
 .stats-grid {
@@ -742,7 +749,7 @@ input::placeholder {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: white;
+  background: var(--surface-strong);
 }
 
 .ai-summary {
@@ -784,8 +791,12 @@ input::placeholder {
   padding: 0 2px;
 }
 
+.section-title-row h2 {
+  color: #fff6df;
+}
+
 .section-title-row span {
-  color: var(--muted);
+  color: var(--gold);
   font-size: 0.84rem;
   font-weight: 800;
 }
@@ -809,7 +820,7 @@ input::placeholder {
 
 .recipe-card:hover,
 .recipe-card.active {
-  border-color: rgba(37, 114, 79, 0.5);
+  border-color: rgba(212, 164, 65, 0.65);
   box-shadow: var(--shadow);
   transform: translateY(-2px);
 }
@@ -829,7 +840,7 @@ input::placeholder {
 .meta-row span,
 .detail-meta span {
   border-radius: 999px;
-  background: #f0f1e9;
+  background: var(--teal-soft);
   color: var(--muted);
   padding: 5px 8px;
   font-size: 0.75rem;
@@ -850,7 +861,7 @@ input::placeholder {
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: #eceadf;
+  background: #e7dec7;
 }
 
 .match-track span {
@@ -893,7 +904,7 @@ input::placeholder {
 
 .tag-row .taste-tag {
   background: var(--gold-soft);
-  color: #745014;
+  color: #6c4914;
 }
 
 .detail-panel {
@@ -936,9 +947,9 @@ input::placeholder {
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
-  border: 1px solid rgba(29, 127, 128, 0.22);
+  border: 1px solid rgba(212, 164, 65, 0.34);
   border-radius: var(--radius);
-  background: linear-gradient(135deg, #f6fbf9, var(--teal-soft));
+  background: linear-gradient(135deg, var(--surface-strong), var(--teal-soft));
   padding: 12px;
 }
 
@@ -1008,12 +1019,12 @@ input::placeholder {
   min-height: 36px;
   border-radius: var(--radius);
   padding: 8px 10px;
-  background: #f3f4ee;
+  background: var(--teal-soft);
 }
 
 .ingredient-detail-list .is-missing {
   background: var(--tomato-soft);
-  color: #8e321d;
+  color: #4b4945;
 }
 
 .ingredient-detail-list .is-owned {
@@ -1027,7 +1038,7 @@ input::placeholder {
 
 .step-list {
   padding-left: 20px;
-  color: #3b4038;
+  color: var(--ink);
 }
 
 .step-list li {
@@ -1068,7 +1079,7 @@ input::placeholder {
   min-height: 38px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: white;
+  background: var(--surface-strong);
   padding: 6px 7px;
 }
 
@@ -1136,7 +1147,7 @@ input::placeholder {
   min-height: 48px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: white;
+  background: var(--surface-strong);
   color: var(--ink);
   padding: 8px 10px;
   text-align: left;
@@ -1198,7 +1209,7 @@ input::placeholder {
 
 @media (max-width: 1420px) {
   .layout {
-    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    grid-template-columns: minmax(360px, 3fr) minmax(360px, 2fr);
   }
 
   .side-stack {

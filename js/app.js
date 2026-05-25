@@ -30,8 +30,6 @@
     customIngredientButton: document.getElementById("customIngredientButton"),
     producePickerButton: document.getElementById("producePickerButton"),
     producePickerPanel: document.getElementById("producePickerPanel"),
-    pantryStarterButton: document.getElementById("pantryStarterButton"),
-    studentStarterButton: document.getElementById("studentStarterButton"),
     removeCustomButton: document.getElementById("removeCustomButton"),
     clearIngredientsButton: document.getElementById("clearIngredientsButton"),
     modeFilters: document.getElementById("modeFilters"),
@@ -74,7 +72,7 @@
   );
 
   const state = {
-    selectedIngredients: new Set(loadArray(STORAGE_KEYS.ingredients)),
+    selectedIngredients: new Set(),
     favoriteIds: new Set(loadArray(STORAGE_KEYS.favorites)),
     shoppingList: loadArray(STORAGE_KEYS.shopping),
     activeModes: new Set(),
@@ -179,8 +177,6 @@
       renderResultsAndDetail();
     });
 
-    elements.pantryStarterButton.addEventListener("click", () => addStarterKit("basics"));
-    elements.studentStarterButton.addEventListener("click", () => addStarterKit("student"));
     elements.removeCustomButton.addEventListener("click", removeCustomIngredients);
     elements.clearIngredientsButton.addEventListener("click", clearSelectedIngredients);
     elements.clearShoppingButton.addEventListener("click", clearShoppingList);
@@ -1003,16 +999,6 @@
     elements.manualShoppingInput.value = "";
   }
 
-  function addStarterKit(type) {
-    const starter = (data.starterKits && data.starterKits[type]) || [];
-    starter.forEach((ingredient) => state.selectedIngredients.add(normalizeIngredient(ingredient)));
-    saveSelectedIngredients();
-    renderIngredientGroups();
-    renderProducePicker();
-    renderSelectedIngredients();
-    renderResultsAndDetail();
-  }
-
   function removeCustomIngredients() {
     Array.from(state.selectedIngredients).forEach((ingredient) => {
       if (!allKnownIngredients.has(ingredient)) {
@@ -1510,7 +1496,7 @@ Keep ingredients lowercase. Keep steps beginner-friendly. Do not include unsafe 
   }
 
   function saveSelectedIngredients() {
-    localStorage.setItem(STORAGE_KEYS.ingredients, JSON.stringify(Array.from(state.selectedIngredients)));
+    localStorage.removeItem(STORAGE_KEYS.ingredients);
   }
 
   function saveShoppingList() {

@@ -6,6 +6,7 @@ const BITE_FATE_DATA = {
       "tuna",
       "beef",
       "ground beef",
+      "mutton",
       "turkey",
       "shrimp",
       "salmon",
@@ -196,7 +197,7 @@ const BITE_FATE_DATA = {
       label: "Premium",
       description: "Richer meals",
       test(recipe) {
-        const premiumIngredients = ["salmon", "shrimp", "beef", "ground beef", "cream", "paneer", "cheese"];
+        const premiumIngredients = ["salmon", "shrimp", "beef", "ground beef", "mutton", "cream", "paneer", "cheese"];
         return recipe.tags.includes("premium") || recipe.ingredients.some((ingredient) => premiumIngredients.includes(ingredient));
       }
     },
@@ -346,7 +347,7 @@ const BITE_FATE_DATA = {
       description: "Deep flavor",
       test(recipe) {
         const ingredients = recipe.ingredients || [];
-        const savoryItems = ["garlic", "onion", "soy sauce", "cumin", "broth", "beans", "lentils", "chicken", "beef", "tuna", "egg"];
+        const savoryItems = ["garlic", "onion", "soy sauce", "cumin", "broth", "beans", "lentils", "chicken", "beef", "mutton", "tuna", "egg"];
         return ingredients.some((ingredient) => savoryItems.includes(ingredient));
       }
     },
@@ -413,6 +414,11 @@ const BITE_FATE_DATA = {
     beans: "beans",
     mushroom: "mushrooms",
     mushrooms: "mushrooms",
+    goat: "mutton",
+    "goat meat": "mutton",
+    lamb: "mutton",
+    mutton: "mutton",
+    muttons: "mutton",
     cauliflowers: "cauliflower",
     cauliflower: "cauliflower",
     courgette: "zucchini",
@@ -571,6 +577,187 @@ const BITE_FATE_DATA = {
         "Mix tuna with onion, green chili, lemon, salt, and pepper.",
         "Spoon the tuna mixture over toast.",
         "Serve warm or cold."
+      ]
+    },
+    {
+      id: "pak-chicken-biryani",
+      name: "Chicken Biryani",
+      country: "Pakistan",
+      ingredients: ["chicken", "rice", "yogurt", "onion", "tomato", "garlic", "ginger", "green chili", "mint", "coriander", "oil", "salt"],
+      time: 50,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner", "comfort"],
+      steps: [
+        "Cook onion in oil until golden.",
+        "Add chicken, garlic, ginger, tomato, green chili, and salt.",
+        "Stir in yogurt and cook until the chicken is tender.",
+        "Layer with cooked rice, mint, and coriander.",
+        "Cover on low heat until fragrant."
+      ]
+    },
+    {
+      id: "pak-beef-pulao",
+      name: "Beef Pulao",
+      country: "Pakistan",
+      ingredients: ["beef", "rice", "onion", "garlic", "ginger", "broth", "cumin", "oil", "salt", "pepper"],
+      time: 45,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner", "comfort"],
+      steps: [
+        "Brown beef with onion, garlic, and ginger.",
+        "Add broth, cumin, salt, and pepper.",
+        "Simmer until the beef is tender.",
+        "Add rice and cook covered until fluffy."
+      ]
+    },
+    {
+      id: "pak-mutton-karahi",
+      name: "Mutton Karahi",
+      country: "Pakistan",
+      ingredients: ["mutton", "tomato", "garlic", "ginger", "green chili", "oil", "salt", "pepper", "coriander"],
+      time: 50,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner"],
+      steps: [
+        "Brown mutton in oil.",
+        "Add garlic, ginger, tomato, salt, and pepper.",
+        "Cover and cook until the mutton is tender.",
+        "Finish with green chili and coriander."
+      ]
+    },
+    {
+      id: "pak-chapli-kebab-plate",
+      name: "Chapli Kebab Plate",
+      country: "Pakistan",
+      ingredients: ["ground beef", "egg", "onion", "tomato", "green chili", "coriander", "cumin", "oil", "salt", "pepper", "bread"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner"],
+      steps: [
+        "Mix ground beef with egg, onion, tomato, green chili, coriander, cumin, salt, and pepper.",
+        "Shape into flat patties.",
+        "Pan-fry in oil until browned on both sides.",
+        "Serve with bread and extra tomato."
+      ]
+    },
+    {
+      id: "pak-seekh-kebab-wrap",
+      name: "Seekh Kebab Wrap",
+      country: "Pakistan",
+      ingredients: ["ground beef", "tortilla", "onion", "yogurt", "mint", "garlic", "cumin", "pepper", "salt", "oil"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["premium", "student", "dinner"],
+      steps: [
+        "Mix ground beef with garlic, cumin, salt, and pepper.",
+        "Shape into small kebab logs.",
+        "Cook in oil until browned and cooked through.",
+        "Fill tortilla with kebabs, onion, yogurt, and mint."
+      ]
+    },
+    {
+      id: "pak-chicken-tikka-rice",
+      name: "Chicken Tikka Rice Bowl",
+      country: "Pakistan",
+      ingredients: ["chicken", "rice", "yogurt", "garlic", "ginger", "lemon", "paprika", "salt", "oil", "cucumber"],
+      time: 32,
+      difficulty: "Easy",
+      tags: ["healthy", "premium", "dinner", "leftover"],
+      steps: [
+        "Marinate chicken with yogurt, garlic, ginger, lemon, paprika, and salt.",
+        "Cook chicken in oil until charred at the edges.",
+        "Slice cucumber.",
+        "Serve chicken over rice with cucumber."
+      ]
+    },
+    {
+      id: "pak-beef-nihari-bowl",
+      name: "Beef Nihari Bowl",
+      country: "Pakistan",
+      ingredients: ["beef", "broth", "onion", "garlic", "ginger", "cumin", "paprika", "oil", "salt", "green chili", "lemon"],
+      time: 55,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "comfort", "dinner"],
+      steps: [
+        "Brown beef with onion in oil.",
+        "Add garlic, ginger, cumin, paprika, salt, and broth.",
+        "Simmer until the beef is very tender.",
+        "Serve with green chili and lemon."
+      ]
+    },
+    {
+      id: "pak-chicken-haleem-bowl",
+      name: "Chicken Haleem Bowl",
+      country: "Pakistan",
+      ingredients: ["chicken", "lentils", "oats", "onion", "garlic", "ginger", "cumin", "oil", "salt", "lemon", "coriander"],
+      time: 45,
+      difficulty: "Medium",
+      tags: ["premium", "healthy", "comfort", "dinner"],
+      steps: [
+        "Simmer lentils and oats with salt until soft.",
+        "Cook chicken with onion, garlic, ginger, and cumin.",
+        "Shred chicken and mix into the lentil base.",
+        "Finish with lemon and coriander."
+      ]
+    },
+    {
+      id: "pak-kofta-curry",
+      name: "Beef Kofta Curry",
+      country: "Pakistan",
+      ingredients: ["ground beef", "onion", "tomato", "yogurt", "garlic", "ginger", "cumin", "oil", "salt", "pepper", "rice"],
+      time: 38,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner", "comfort"],
+      steps: [
+        "Mix ground beef with salt, pepper, and a little cumin.",
+        "Shape into small meatballs.",
+        "Cook onion, garlic, ginger, tomato, and yogurt into a sauce.",
+        "Simmer koftas in the sauce and serve with rice."
+      ]
+    },
+    {
+      id: "pak-mutton-pulao",
+      name: "Mutton Pulao",
+      country: "Pakistan",
+      ingredients: ["mutton", "rice", "onion", "garlic", "ginger", "broth", "cumin", "oil", "salt", "pepper"],
+      time: 55,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner", "comfort"],
+      steps: [
+        "Cook onion, garlic, and ginger in oil.",
+        "Add mutton, cumin, salt, pepper, and broth.",
+        "Simmer until the mutton is tender.",
+        "Add rice and cook covered until fluffy."
+      ]
+    },
+    {
+      id: "pak-beef-boti-potatoes",
+      name: "Beef Boti Potatoes",
+      country: "Pakistan",
+      ingredients: ["beef", "potatoes", "yogurt", "garlic", "ginger", "green chili", "oil", "salt", "pepper", "coriander"],
+      time: 40,
+      difficulty: "Medium",
+      tags: ["premium", "dinner"],
+      steps: [
+        "Marinate beef with yogurt, garlic, ginger, salt, and pepper.",
+        "Cook beef in oil until browned.",
+        "Add potatoes and a splash of water.",
+        "Cover until potatoes and beef are tender, then finish with green chili and coriander."
+      ]
+    },
+    {
+      id: "pak-chicken-jalfrezi-rice",
+      name: "Chicken Jalfrezi Rice",
+      country: "Pakistan",
+      ingredients: ["chicken", "rice", "bell pepper", "onion", "tomato", "garlic", "ginger", "green chili", "oil", "salt", "pepper"],
+      time: 30,
+      difficulty: "Easy",
+      tags: ["quick", "healthy", "premium", "dinner"],
+      steps: [
+        "Cook chicken with garlic, ginger, salt, and pepper.",
+        "Add onion, bell pepper, tomato, and green chili.",
+        "Stir-fry until the vegetables stay slightly crisp.",
+        "Serve over rice."
       ]
     },
 
