@@ -19,6 +19,20 @@
           </span>
         </a>
 
+        <section class="ai-keybar" id="aiKeyPanel" aria-label="Gemini AI access">
+          <span class="ai-key-status" id="aiKeyStatus">AI key needed</span>
+          <input
+            id="geminiKeyInput"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Gemini API key"
+            aria-label="Gemini API key"
+          />
+          <button class="mini-btn" id="saveGeminiKeyButton" type="button">Use Key</button>
+          <button class="link-btn" id="clearGeminiKeyButton" type="button">Clear</button>
+        </section>
+
         <div class="topbar-actions">
           <button class="btn secondary" id="surpriseButton" type="button">Surprise Me</button>
           <button class="btn ghost" id="clearIngredientsButton" type="button">Clear Pantry</button>
@@ -137,6 +151,22 @@
               <span>Need More</span>
               <strong id="needMoreCount">0</strong>
             </article>
+          </section>
+
+          <section class="panel ai-panel" id="aiPanel" aria-label="AI recipe generator">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">AI Chef</p>
+                <h2>Generate a new recipe</h2>
+              </div>
+              <span class="count-pill" id="aiReadyBadge">Offline</span>
+            </div>
+            <p class="ai-helper" id="aiHelperText">Add your Gemini key in the header to create fresh recipes from your pantry.</p>
+            <div class="ai-actions">
+              <button class="btn primary" id="generateAiRecipeButton" type="button">Generate From Pantry</button>
+              <button class="btn secondary" id="aiSurpriseButton" type="button">AI Surprise</button>
+            </div>
+            <div class="ai-output" id="aiRecipeOutput" aria-live="polite"></div>
           </section>
 
           <section class="panel detail-panel" id="recipeDetailPanel" tabindex="-1">

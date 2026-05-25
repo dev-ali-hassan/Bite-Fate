@@ -4,8 +4,11 @@
     favorites: "biteFate.favoriteIds",
     shopping: "biteFate.shoppingList",
     country: "biteFate.countryFilter",
-    taste: "biteFate.tasteFilter"
+    taste: "biteFate.tasteFilter",
+    geminiKey: "biteFate.geminiApiKey"
   };
+
+  const GEMINI_MODEL = "gemini-2.5-flash";
 
   const data = window.BITE_FATE_DATA || {};
   const ingredientCatalog = data.ingredientCatalog || {};
@@ -15,6 +18,7 @@
   const modes = data.cookingModes || [];
   const tastePreferences = data.tastePreferences || [];
   const produceGallery = data.produceGallery || [];
+  const savedGeminiKey = localStorage.getItem(STORAGE_KEYS.geminiKey) || "";
 
   const elements = {
     ingredientGroups: document.getElementById("ingredientGroups"),
@@ -49,7 +53,17 @@
     clearShoppingButton: document.getElementById("clearShoppingButton"),
     favoritesList: document.getElementById("favoritesList"),
     favoriteCount: document.getElementById("favoriteCount"),
-    surpriseButton: document.getElementById("surpriseButton")
+    surpriseButton: document.getElementById("surpriseButton"),
+    aiKeyPanel: document.getElementById("aiKeyPanel"),
+    aiKeyStatus: document.getElementById("aiKeyStatus"),
+    geminiKeyInput: document.getElementById("geminiKeyInput"),
+    saveGeminiKeyButton: document.getElementById("saveGeminiKeyButton"),
+    clearGeminiKeyButton: document.getElementById("clearGeminiKeyButton"),
+    aiReadyBadge: document.getElementById("aiReadyBadge"),
+    aiHelperText: document.getElementById("aiHelperText"),
+    generateAiRecipeButton: document.getElementById("generateAiRecipeButton"),
+    aiSurpriseButton: document.getElementById("aiSurpriseButton"),
+    aiRecipeOutput: document.getElementById("aiRecipeOutput")
   };
 
   const allKnownIngredients = new Set(
@@ -72,6 +86,12 @@
     activeTaste: getSavedTastePreference(),
     difficultyFilter: "all",
     timeFilter: "all",
+    aiKey: savedGeminiKey,
+    aiSource: savedGeminiKey ? "browser" : "none",
+    aiBackendReady: false,
+    aiBusy: false,
+    aiRecipe: null,
+    aiMessage: "",
     timer: {
       totalSeconds: 0,
       remainingSeconds: 0,
@@ -89,8 +109,11 @@
     renderTasteFilters();
     renderProducePicker();
     renderIngredientGroups();
+    renderAiAccess();
+    renderAiPanel();
     renderAll();
     bindEvents();
+    detectAiBackend();
   }
 
   function cleanStaleFormUrl() {
@@ -161,7 +184,19 @@
     elements.removeCustomButton.addEventListener("click", removeCustomIngredients);
     elements.clearIngredientsButton.addEventListener("click", clearSelectedIngredients);
     elements.clearShoppingButton.addEventListener("click", clearShoppingList);
-    elements.surpriseButton.addEventListener("click", openRandomRecipe);
+    elements.surpriseButton.addEventListener("click", handleSurprise);
+    elements.saveGeminiKeyButton.addEventListener("click", saveGeminiKey);
+    elements.clearGeminiKeyButton.addEventListener("click", clearGeminiKey);
+    elements.generateAiRecipeButton.addEventListener("click", () => generateAiRecipe("pantry"));
+    elements.aiSurpriseButton.addEventListener("click", () => generateAiRecipe("surprise"));
+    elements.aiRecipeOutput.addEventListener("click", handleAiRecipeClick);
+
+    elements.geminiKeyInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        saveGeminiKey();
+      }
+    });
   }
 
   function renderAll() {
@@ -169,6 +204,8 @@
     renderResultsAndDetail();
     renderShoppingList();
     renderFavorites();
+    renderAiAccess();
+    renderAiPanel();
     syncModeButtons();
     syncTasteButtons();
   }
@@ -213,6 +250,131 @@
         `
       )
       .join("");
+  }
+
+  function renderAiAccess() {
+    const hasBrowserKey = Boolean(state.aiKey);
+    const usingServerKey = state.aiSource === "server" && state.aiBackendReady;
+
+    elements.aiKeyPanel.classList.toggle("using-env", usingServerKey);
+    elements.geminiKeyInput.hidden = usingServerKey;
+    elements.saveGeminiKeyButton.hidden = usingServerKey;
+    elements.clearGeminiKeyButton.hidden = usingServerKey && !hasBrowserKey;
+
+    if (usingServerKey) {
+      elements.aiKeyStatus.textContent = "AI ready from .env";
+      elements.geminiKeyInput.value = "";
+      return;
+    }
+
+    if (hasBrowserKey) {
+      elements.aiKeyStatus.textContent = "AI key saved";
+      elements.geminiKeyInput.value = "";
+      elements.geminiKeyInput.placeholder = "Key saved in this browser";
+      return;
+    }
+
+    elements.aiKeyStatus.textContent = "AI key needed";
+    elements.geminiKeyInput.placeholder = "Gemini API key";
+  }
+
+  function renderAiPanel() {
+    const hasAccess = hasAiAccess();
+    const selectedCount = state.selectedIngredients.size;
+    const accessText = state.aiSource === "server" ? "Using local .env" : state.aiKey ? "Using browser key" : "Offline";
+
+    elements.aiReadyBadge.textContent = accessText;
+    elements.generateAiRecipeButton.disabled = state.aiBusy || !hasAccess || selectedCount === 0;
+    elements.aiSurpriseButton.disabled = state.aiBusy || !hasAccess;
+
+    if (!hasAccess) {
+      elements.aiHelperText.textContent = "Add your Gemini key in the header to create fresh recipes from your pantry.";
+    } else if (selectedCount) {
+      elements.aiHelperText.textContent = "AI will use your selected pantry ingredients, country focus, taste preference, and cooking modes.";
+    } else {
+      elements.aiHelperText.textContent = "Select ingredients for a pantry recipe, or use AI Surprise for a creative idea.";
+    }
+
+    if (state.aiBusy) {
+      elements.aiRecipeOutput.innerHTML = `
+        <div class="ai-empty">
+          <strong>Cooking up a fresh idea...</strong>
+          <span>Gemini is building a new recipe from your current choices.</span>
+        </div>
+      `;
+      return;
+    }
+
+    if (state.aiMessage && !state.aiRecipe) {
+      elements.aiRecipeOutput.innerHTML = `
+        <div class="ai-empty warning">
+          <strong>${escapeHtml(state.aiMessage)}</strong>
+          <span>Check the key, quota, or connection, then try again.</span>
+        </div>
+      `;
+      return;
+    }
+
+    if (!state.aiRecipe) {
+      elements.aiRecipeOutput.innerHTML = `
+        <div class="ai-empty">
+          <strong>No AI recipe yet.</strong>
+          <span>Generate one when you want something outside the saved recipe list.</span>
+        </div>
+      `;
+      return;
+    }
+
+    elements.aiRecipeOutput.innerHTML = renderAiRecipe(state.aiRecipe);
+  }
+
+  function renderAiRecipe(recipe) {
+    const ingredients = recipe.ingredients.map((ingredient) => `<li>${escapeHtml(formatIngredient(ingredient))}</li>`).join("");
+    const missing = recipe.missingIngredients.length
+      ? recipe.missingIngredients.map((ingredient) => `<li>${escapeHtml(formatIngredient(ingredient))}</li>`).join("")
+      : `<li>Nothing extra needed.</li>`;
+    const steps = recipe.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
+    const tips = recipe.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("");
+
+    return `
+      <article class="ai-recipe-card">
+        <div class="detail-header">
+          <div>
+            <p class="eyebrow">${escapeHtml(recipe.country || "AI Recipe")}</p>
+            <h2>${escapeHtml(recipe.name)}</h2>
+          </div>
+          <span class="count-pill">${escapeHtml(recipe.taste || "Fresh")}</span>
+        </div>
+        <p class="ai-summary">${escapeHtml(recipe.shortIntro)}</p>
+        <div class="detail-meta">
+          <span>${recipe.time} min</span>
+          <span>${escapeHtml(recipe.difficulty)}</span>
+          <span>Generated</span>
+        </div>
+        <div class="detail-actions">
+          <button class="btn secondary" type="button" data-ai-action="shop" ${recipe.missingIngredients.length ? "" : "disabled"}>Add Missing Items</button>
+          <button class="btn ghost" type="button" data-ai-action="copy">Copy Recipe</button>
+        </div>
+        <div class="ai-recipe-grid">
+          <section>
+            <h3>Ingredients</h3>
+            <ul>${ingredients}</ul>
+          </section>
+          <section>
+            <h3>Missing</h3>
+            <ul>${missing}</ul>
+          </section>
+        </div>
+        <section class="detail-section">
+          <h3>Steps</h3>
+          <ol>${steps}</ol>
+        </section>
+        <section class="detail-section">
+          <h3>Chef Notes</h3>
+          <ul>${tips}</ul>
+        </section>
+      </article>
+    `;
   }
 
   function renderProducePicker() {
@@ -814,6 +976,22 @@
     }
   }
 
+  function handleAiRecipeClick(event) {
+    const target = event.target.closest("[data-ai-action]");
+
+    if (!target || !state.aiRecipe) {
+      return;
+    }
+
+    if (target.dataset.aiAction === "shop") {
+      state.aiRecipe.missingIngredients.forEach(addShoppingItem);
+    }
+
+    if (target.dataset.aiAction === "copy") {
+      copyAiRecipe();
+    }
+  }
+
   function addManualShoppingItem() {
     const item = normalizeIngredient(elements.manualShoppingInput.value);
 
@@ -873,6 +1051,16 @@
     });
   }
 
+  function handleSurprise() {
+    if (hasAiAccess()) {
+      generateAiRecipe("surprise");
+      scrollAiPanelIntoView();
+      return;
+    }
+
+    openRandomRecipe();
+  }
+
   function openRandomRecipe() {
     const visibleRecipes = getFilteredRecipes();
     const pool = visibleRecipes.length ? visibleRecipes : getEnrichedRecipes();
@@ -880,6 +1068,115 @@
 
     if (randomRecipe) {
       openRecipe(randomRecipe.id);
+    }
+  }
+
+  function scrollAiPanelIntoView() {
+    window.requestAnimationFrame(() => {
+      document.getElementById("aiPanel").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  async function detectAiBackend() {
+    if (!["http:", "https:"].includes(window.location.protocol)) {
+      setAiSourceFromKey();
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/ai-status", {
+        headers: { Accept: "application/json" },
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        setAiSourceFromKey();
+        return;
+      }
+
+      const status = await response.json();
+      state.aiBackendReady = Boolean(status.configured);
+      state.aiSource = state.aiBackendReady ? "server" : state.aiKey ? "browser" : "none";
+    } catch (error) {
+      setAiSourceFromKey();
+    }
+
+    renderAiAccess();
+    renderAiPanel();
+  }
+
+  function setAiSourceFromKey() {
+    state.aiBackendReady = false;
+    state.aiSource = state.aiKey ? "browser" : "none";
+    renderAiAccess();
+    renderAiPanel();
+  }
+
+  function saveGeminiKey() {
+    const key = elements.geminiKeyInput.value.trim();
+
+    if (!key) {
+      state.aiMessage = "Paste a Gemini API key first.";
+      renderAiPanel();
+      return;
+    }
+
+    state.aiKey = key;
+    state.aiSource = "browser";
+    localStorage.setItem(STORAGE_KEYS.geminiKey, key);
+    state.aiMessage = "";
+    renderAiAccess();
+    renderAiPanel();
+  }
+
+  function clearGeminiKey() {
+    state.aiKey = "";
+    localStorage.removeItem(STORAGE_KEYS.geminiKey);
+    elements.geminiKeyInput.value = "";
+    state.aiSource = state.aiBackendReady ? "server" : "none";
+    state.aiMessage = "";
+    renderAiAccess();
+    renderAiPanel();
+  }
+
+  async function generateAiRecipe(mode) {
+    if (state.aiBusy) {
+      return;
+    }
+
+    if (!hasAiAccess()) {
+      state.aiMessage = "Add a Gemini API key in the header first.";
+      renderAiPanel();
+      return;
+    }
+
+    if (mode === "pantry" && !state.selectedIngredients.size) {
+      state.aiMessage = "Select at least one pantry ingredient first.";
+      renderAiPanel();
+      return;
+    }
+
+    state.aiBusy = true;
+    state.aiMessage = "";
+    state.aiRecipe = null;
+    renderAiPanel();
+    scrollAiPanelIntoView();
+
+    try {
+      const prompt = buildAiRecipePrompt(mode);
+      const text = state.aiSource === "server"
+        ? await generateWithServer(prompt)
+        : await generateWithBrowserKey(prompt);
+      state.aiRecipe = normalizeAiRecipe(parseAiJson(text));
+    } catch (error) {
+      state.aiMessage = error.message || "Gemini could not generate a recipe right now.";
+    } finally {
+      state.aiBusy = false;
+      renderAiAccess();
+      renderAiPanel();
     }
   }
 
@@ -959,6 +1256,203 @@
     state.shoppingList = [];
     saveShoppingList();
     renderShoppingList();
+  }
+
+  function hasAiAccess() {
+    return (state.aiSource === "server" && state.aiBackendReady) || Boolean(state.aiKey);
+  }
+
+  function buildAiRecipePrompt(mode) {
+    const selectedIngredients = Array.from(state.selectedIngredients).sort();
+    const ingredientPool = selectedIngredients.length ? selectedIngredients : getSurpriseIngredients();
+    const activeModeLabels = Array.from(state.activeModes)
+      .map((modeId) => modes.find((item) => item.id === modeId)?.label)
+      .filter(Boolean);
+    const tastePreference = getTastePreference(state.activeTaste);
+    const countryFocus = state.countryFilter === "all" ? "any country" : state.countryFilter;
+    const difficulty = state.difficultyFilter === "all" ? "any difficulty" : state.difficultyFilter;
+    const cookTime = state.timeFilter === "all" ? "flexible" : `${state.timeFilter} minutes or less`;
+
+    return `
+You are the AI chef inside a recipe app called Bite Fate.
+Create one original, practical recipe that is not copied from a famous recipe word-for-word.
+Use the selected pantry ingredients as the main idea. You may add up to 3 missing common ingredients if needed.
+
+Selected pantry ingredients: ${ingredientPool.join(", ")}
+Generation style: ${mode === "surprise" ? "creative surprise, still realistic for home cooking" : "best pantry match"}
+Country focus: ${countryFocus}
+Difficulty preference: ${difficulty}
+Cook time preference: ${cookTime}
+Taste preference: ${tastePreference && tastePreference.id !== "all" ? tastePreference.label : "any taste"}
+Cooking modes: ${activeModeLabels.length ? activeModeLabels.join(", ") : "none selected"}
+
+Return only valid JSON. No markdown. No extra text.
+Use this exact shape:
+{
+  "name": "Recipe name",
+  "country": "Country or style",
+  "shortIntro": "One short sentence about the dish.",
+  "time": 20,
+  "difficulty": "Easy",
+  "taste": "Spicy",
+  "ingredients": ["ingredient 1", "ingredient 2"],
+  "missingIngredients": ["missing item"],
+  "steps": ["step 1", "step 2", "step 3"],
+  "tips": ["tip 1", "tip 2"]
+}
+
+Keep ingredients lowercase. Keep steps beginner-friendly. Do not include unsafe food advice.
+    `.trim();
+  }
+
+  function getSurpriseIngredients() {
+    const pool = Object.values(ingredientCatalog).flat().filter(Boolean);
+    const shuffled = [...new Set(pool)].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, 7);
+  }
+
+  async function generateWithServer(prompt) {
+    const response = await fetch("/api/generate-recipe", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify({ prompt })
+    });
+
+    const payload = await readJsonResponse(response);
+    return payload.text || "";
+  }
+
+  async function generateWithBrowserKey(prompt) {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(state.aiKey)}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(createGeminiRequest(prompt))
+    });
+
+    const payload = await readJsonResponse(response);
+    return extractGeminiText(payload);
+  }
+
+  function createGeminiRequest(prompt) {
+    return {
+      contents: [
+        {
+          parts: [{ text: prompt }]
+        }
+      ],
+      generationConfig: {
+        temperature: 0.85,
+        responseMimeType: "application/json"
+      }
+    };
+  }
+
+  async function readJsonResponse(response) {
+    const payload = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      const message = payload.error?.message || payload.message || "The AI request failed.";
+      throw new Error(message);
+    }
+
+    return payload;
+  }
+
+  function extractGeminiText(payload) {
+    const parts = payload.candidates?.[0]?.content?.parts || [];
+    const text = parts.map((part) => part.text || "").join("\n").trim();
+
+    if (!text) {
+      throw new Error("Gemini returned an empty recipe.");
+    }
+
+    return text;
+  }
+
+  function parseAiJson(text) {
+    const trimmed = text.trim();
+    const cleaned = trimmed
+      .replace(/^```json\s*/i, "")
+      .replace(/^```\s*/i, "")
+      .replace(/```$/i, "")
+      .trim();
+    const jsonStart = cleaned.indexOf("{");
+    const jsonEnd = cleaned.lastIndexOf("}");
+
+    if (jsonStart === -1 || jsonEnd === -1) {
+      throw new Error("The AI response was not a recipe JSON.");
+    }
+
+    try {
+      return JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1));
+    } catch (error) {
+      throw new Error("The AI recipe could not be read. Try again.");
+    }
+  }
+
+  function normalizeAiRecipe(recipe) {
+    const selected = Array.from(state.selectedIngredients);
+    const ingredients = cleanList(recipe.ingredients).slice(0, 12);
+    const missingIngredients = cleanList(recipe.missingIngredients)
+      .filter((ingredient) => !selected.includes(normalizeIngredient(ingredient)))
+      .slice(0, 5);
+    const steps = cleanList(recipe.steps).slice(0, 8);
+    const tips = cleanList(recipe.tips).slice(0, 4);
+
+    return {
+      name: String(recipe.name || "AI Pantry Recipe").slice(0, 80),
+      country: String(recipe.country || state.countryFilter || "Global").slice(0, 40),
+      shortIntro: String(recipe.shortIntro || "A fresh recipe generated from your pantry.").slice(0, 180),
+      time: clampNumber(recipe.time, 5, 90, 25),
+      difficulty: ["Easy", "Medium", "Hard"].includes(recipe.difficulty) ? recipe.difficulty : "Easy",
+      taste: String(recipe.taste || "Savory").slice(0, 30),
+      ingredients: ingredients.length ? ingredients : selected,
+      missingIngredients,
+      steps: steps.length ? steps : ["Prepare the ingredients.", "Cook everything until done.", "Taste and adjust seasoning."],
+      tips: tips.length ? tips : ["Use what you have and adjust seasoning slowly."]
+    };
+  }
+
+  function cleanList(value) {
+    return Array.isArray(value)
+      ? value.map((item) => String(item || "").trim()).filter(Boolean)
+      : [];
+  }
+
+  function clampNumber(value, min, max, fallback) {
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+      return fallback;
+    }
+
+    return Math.min(max, Math.max(min, Math.round(number)));
+  }
+
+  function copyAiRecipe() {
+    const recipe = state.aiRecipe;
+
+    if (!recipe) {
+      return;
+    }
+
+    const text = [
+      recipe.name,
+      `${recipe.time} min | ${recipe.difficulty} | ${recipe.taste}`,
+      "",
+      "Ingredients:",
+      ...recipe.ingredients.map((ingredient) => `- ${formatIngredient(ingredient)}`),
+      "",
+      "Steps:",
+      ...recipe.steps.map((step, index) => `${index + 1}. ${step}`)
+    ].join("\n");
+
+    navigator.clipboard?.writeText(text);
   }
 
   function startTimer(recipe) {

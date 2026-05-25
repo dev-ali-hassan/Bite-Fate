@@ -10,6 +10,7 @@ Bite Fate is an offline recipe suggestion app. Users pick ingredients they alrea
 - Country focus filter with 19 recipe regions, including Pakistan, United States, India, Middle East, Mexico, Italy, Japan, Korea, Thailand, China, Greece, Spain, France, Turkey, Morocco, Brazil, Indonesia, Vietnam, and Global recipes
 - Cooking modes: Lazy, Quick, Basic, Cheap, Premium, Professional, Healthy, Student, and Leftover
 - Taste preference filters: Spicy, Creamy, Sweet, Crispy, Fresh, Tangy, Savory, and Comfort
+- AI recipe generator with Gemini support from selected pantry ingredients
 - Recipe detail panel with steps and missing ingredient highlights
 - Favorites saved in `localStorage`
 - Shopping list saved in `localStorage`
@@ -27,11 +28,27 @@ Bite Fate/
   js/
     data.js
     app.js
+  server.js
+  package.json
 ```
 
 ## How To Run
 
 Open `index.html` in a browser. No database, backend, login, or install step is required.
+
+For local Gemini `.env` support, create `.env` from `.env.example`, then run:
+
+```powershell
+npm start
+```
+
+Open:
+
+```text
+http://localhost:4173
+```
+
+If `GEMINI_API_KEY` exists in `.env`, the app uses it automatically. On GitHub Pages, visitors can paste their own Gemini API key in the header; it is saved only in their browser.
 
 ## GitHub Pages
 
