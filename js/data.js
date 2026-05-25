@@ -1,0 +1,1374 @@
+const BITE_FATE_DATA = {
+  ingredientCatalog: {
+    Protein: [
+      "egg",
+      "chicken",
+      "tuna",
+      "beef",
+      "ground beef",
+      "turkey",
+      "shrimp",
+      "salmon",
+      "tofu",
+      "lentils",
+      "chickpeas",
+      "beans",
+      "paneer"
+    ],
+    Carbs: ["rice", "pasta", "bread", "noodles", "potatoes", "tortilla", "oats"],
+    Vegetables: [
+      "onion",
+      "tomato",
+      "spinach",
+      "carrot",
+      "bell pepper",
+      "cucumber",
+      "cabbage",
+      "peas",
+      "corn",
+      "mushrooms",
+      "lettuce",
+      "broccoli",
+      "cauliflower",
+      "zucchini",
+      "pumpkin",
+      "sweet potato",
+      "beetroot",
+      "radish",
+      "celery",
+      "kale",
+      "okra",
+      "green beans",
+      "asparagus",
+      "squash",
+      "eggplant"
+    ],
+    Fruits: [
+      "banana",
+      "apple",
+      "mango",
+      "orange",
+      "strawberry",
+      "grapes",
+      "avocado",
+      "pineapple",
+      "watermelon",
+      "pear",
+      "peach",
+      "blueberries",
+      "kiwi",
+      "papaya",
+      "pomegranate",
+      "dates",
+      "coconut"
+    ],
+    Dairy: ["cheese", "milk", "yogurt", "cream", "butter"],
+    Basics: [
+      "oil",
+      "salt",
+      "pepper",
+      "garlic",
+      "ginger",
+      "lemon",
+      "green chili",
+      "cumin",
+      "paprika",
+      "chili flakes",
+      "soy sauce",
+      "vinegar"
+    ],
+    Extras: ["peanut butter", "honey", "coriander", "mint", "broth"]
+  },
+
+  starterKits: {
+    basics: ["oil", "salt", "pepper", "garlic", "onion"],
+    student: ["egg", "bread", "rice", "pasta", "cheese", "oil", "salt", "pepper"]
+  },
+
+  countries: [
+    { value: "all", label: "All countries" },
+    { value: "Pakistan", label: "Pakistan" },
+    { value: "United States", label: "United States" },
+    { value: "India", label: "India" },
+    { value: "Middle East", label: "Middle East" },
+    { value: "Mexico", label: "Mexico" },
+    { value: "Italy", label: "Italy" },
+    { value: "Japan", label: "Japan" },
+    { value: "Korea", label: "Korea" },
+    { value: "Thailand", label: "Thailand" },
+    { value: "China", label: "China" },
+    { value: "Greece", label: "Greece" },
+    { value: "Spain", label: "Spain" },
+    { value: "France", label: "France" },
+    { value: "Turkey", label: "Turkey" },
+    { value: "Morocco", label: "Morocco" },
+    { value: "Brazil", label: "Brazil" },
+    { value: "Indonesia", label: "Indonesia" },
+    { value: "Vietnam", label: "Vietnam" },
+    { value: "Global", label: "Global" }
+  ],
+
+  produceGallery: [
+    { name: "tomato", type: "Vegetable", emoji: "🍅" },
+    { name: "onion", type: "Vegetable", emoji: "🧅" },
+    { name: "potatoes", type: "Vegetable", emoji: "🥔" },
+    { name: "carrot", type: "Vegetable", emoji: "🥕" },
+    { name: "spinach", type: "Vegetable", emoji: "🥬" },
+    { name: "lettuce", type: "Vegetable", emoji: "🥬" },
+    { name: "cucumber", type: "Vegetable", emoji: "🥒" },
+    { name: "bell pepper", type: "Vegetable", emoji: "🫑" },
+    { name: "broccoli", type: "Vegetable", emoji: "🥦" },
+    { name: "mushrooms", type: "Vegetable", emoji: "🍄" },
+    { name: "corn", type: "Vegetable", emoji: "🌽" },
+    { name: "peas", type: "Vegetable", emoji: "🟢" },
+    { name: "cabbage", type: "Vegetable", emoji: "🥬" },
+    { name: "cauliflower", type: "Vegetable", emoji: "🥦" },
+    { name: "zucchini", type: "Vegetable", emoji: "🥒" },
+    { name: "pumpkin", type: "Vegetable", emoji: "🎃" },
+    { name: "sweet potato", type: "Vegetable", emoji: "🍠" },
+    { name: "beetroot", type: "Vegetable", emoji: "🟣" },
+    { name: "radish", type: "Vegetable", emoji: "🔴" },
+    { name: "celery", type: "Vegetable", emoji: "🥬" },
+    { name: "kale", type: "Vegetable", emoji: "🥬" },
+    { name: "okra", type: "Vegetable", emoji: "🟢" },
+    { name: "green beans", type: "Vegetable", emoji: "🫛" },
+    { name: "asparagus", type: "Vegetable", emoji: "🥬" },
+    { name: "squash", type: "Vegetable", emoji: "🟡" },
+    { name: "eggplant", type: "Vegetable", emoji: "🍆" },
+    { name: "garlic", type: "Vegetable", emoji: "🧄" },
+    { name: "ginger", type: "Vegetable", emoji: "🫚" },
+    { name: "green chili", type: "Vegetable", emoji: "🌶️" },
+    { name: "lemon", type: "Fruit", emoji: "🍋" },
+    { name: "banana", type: "Fruit", emoji: "🍌" },
+    { name: "apple", type: "Fruit", emoji: "🍎" },
+    { name: "mango", type: "Fruit", emoji: "🥭" },
+    { name: "orange", type: "Fruit", emoji: "🍊" },
+    { name: "strawberry", type: "Fruit", emoji: "🍓" },
+    { name: "grapes", type: "Fruit", emoji: "🍇" },
+    { name: "avocado", type: "Fruit", emoji: "🥑" },
+    { name: "pineapple", type: "Fruit", emoji: "🍍" },
+    { name: "watermelon", type: "Fruit", emoji: "🍉" },
+    { name: "pear", type: "Fruit", emoji: "🍐" },
+    { name: "peach", type: "Fruit", emoji: "🍑" },
+    { name: "blueberries", type: "Fruit", emoji: "🫐" },
+    { name: "kiwi", type: "Fruit", emoji: "🥝" },
+    { name: "papaya", type: "Fruit", emoji: "🟠" },
+    { name: "pomegranate", type: "Fruit", emoji: "🔴" },
+    { name: "dates", type: "Fruit", emoji: "🟤" },
+    { name: "coconut", type: "Fruit", emoji: "🥥" }
+  ],
+
+  cookingModes: [
+    {
+      id: "lazy",
+      label: "Lazy",
+      description: "15 min or less",
+      test(recipe) {
+        return recipe.time <= 15 || recipe.tags.includes("lazy");
+      }
+    },
+    {
+      id: "quick",
+      label: "Quick",
+      description: "Fast cooking",
+      test(recipe) {
+        return recipe.time <= 20 || recipe.tags.includes("quick") || recipe.tags.includes("lazy");
+      }
+    },
+    {
+      id: "basic",
+      label: "Basic",
+      description: "Everyday items",
+      test(recipe) {
+        return recipe.ingredients.length <= 8 || recipe.tags.includes("basic") || recipe.tags.includes("cheap");
+      }
+    },
+    {
+      id: "cheap",
+      label: "Cheap",
+      description: "Simple staples",
+      test(recipe) {
+        return recipe.tags.includes("cheap");
+      }
+    },
+    {
+      id: "premium",
+      label: "Premium",
+      description: "Richer meals",
+      test(recipe) {
+        const premiumIngredients = ["salmon", "shrimp", "beef", "ground beef", "cream", "paneer", "cheese"];
+        return recipe.tags.includes("premium") || recipe.ingredients.some((ingredient) => premiumIngredients.includes(ingredient));
+      }
+    },
+    {
+      id: "professional",
+      label: "Professional",
+      description: "Chef-style",
+      test(recipe) {
+        return recipe.difficulty === "Medium" || recipe.tags.includes("professional") || recipe.tags.includes("dinner");
+      }
+    },
+    {
+      id: "healthy",
+      label: "Healthy",
+      description: "More vegetables",
+      test(recipe) {
+        return recipe.tags.includes("healthy");
+      }
+    },
+    {
+      id: "student",
+      label: "Student",
+      description: "Few steps",
+      test(recipe) {
+        return recipe.tags.includes("student");
+      }
+    },
+    {
+      id: "leftover",
+      label: "Leftover",
+      description: "Uses cooked staples",
+      test(recipe) {
+        return recipe.tags.includes("leftover");
+      }
+    }
+  ],
+
+  aliases: {
+    eggs: "egg",
+    egg: "egg",
+    bananas: "banana",
+    banana: "banana",
+    tomatoes: "tomato",
+    tomato: "tomato",
+    apples: "apple",
+    apple: "apple",
+    mangoes: "mango",
+    mango: "mango",
+    oranges: "orange",
+    orange: "orange",
+    strawberries: "strawberry",
+    strawberry: "strawberry",
+    grape: "grapes",
+    grapes: "grapes",
+    avocados: "avocado",
+    avocado: "avocado",
+    pineapples: "pineapple",
+    pineapple: "pineapple",
+    watermelons: "watermelon",
+    watermelon: "watermelon",
+    pears: "pear",
+    pear: "pear",
+    peaches: "peach",
+    peach: "peach",
+    blueberry: "blueberries",
+    blueberries: "blueberries",
+    kiwis: "kiwi",
+    kiwi: "kiwi",
+    papayas: "papaya",
+    papaya: "papaya",
+    pomegranates: "pomegranate",
+    pomegranate: "pomegranate",
+    date: "dates",
+    dates: "dates",
+    coconuts: "coconut",
+    coconut: "coconut",
+    onions: "onion",
+    onion: "onion",
+    potato: "potatoes",
+    potatoes: "potatoes",
+    noodle: "noodles",
+    noodles: "noodles",
+    chickpea: "chickpeas",
+    chickpeas: "chickpeas",
+    bean: "beans",
+    beans: "beans",
+    mushroom: "mushrooms",
+    mushrooms: "mushrooms",
+    cauliflowers: "cauliflower",
+    cauliflower: "cauliflower",
+    courgette: "zucchini",
+    courgettes: "zucchini",
+    zucchinis: "zucchini",
+    zucchini: "zucchini",
+    pumpkins: "pumpkin",
+    pumpkin: "pumpkin",
+    "sweet potatoes": "sweet potato",
+    "sweet potato": "sweet potato",
+    beets: "beetroot",
+    beet: "beetroot",
+    beetroots: "beetroot",
+    beetroot: "beetroot",
+    radishes: "radish",
+    radish: "radish",
+    celery: "celery",
+    kale: "kale",
+    okra: "okra",
+    "green bean": "green beans",
+    "green beans": "green beans",
+    asparagus: "asparagus",
+    squashes: "squash",
+    squash: "squash",
+    capsicum: "bell pepper",
+    "bell peppers": "bell pepper",
+    chilli: "green chili",
+    chili: "green chili",
+    chilies: "green chili",
+    "green chillies": "green chili",
+    coriander: "coriander",
+    cilantro: "coriander",
+    yoghurt: "yogurt",
+    yogurt: "yogurt"
+  },
+
+  recipes: [
+    {
+      id: "pak-chicken-karahi",
+      name: "Chicken Karahi",
+      country: "Pakistan",
+      ingredients: ["chicken", "tomato", "garlic", "ginger", "green chili", "oil", "salt", "pepper", "coriander"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["healthy", "dinner"],
+      steps: [
+        "Heat oil in a deep pan.",
+        "Brown chicken for 5 minutes.",
+        "Add garlic, ginger, tomato, salt, and pepper.",
+        "Cook until the tomato breaks down and the chicken is tender.",
+        "Finish with green chili and coriander."
+      ]
+    },
+    {
+      id: "pak-aloo-anda",
+      name: "Aloo Anda Skillet",
+      country: "Pakistan",
+      ingredients: ["egg", "potatoes", "onion", "tomato", "oil", "salt", "pepper", "cumin"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["cheap", "student", "breakfast"],
+      steps: [
+        "Dice potatoes and cook them in oil until golden.",
+        "Add onion, tomato, salt, pepper, and cumin.",
+        "Crack in eggs and cover the pan.",
+        "Cook until the eggs are set."
+      ]
+    },
+    {
+      id: "pak-chana-chaat",
+      name: "Chana Chaat Bowl",
+      country: "Pakistan",
+      ingredients: ["chickpeas", "onion", "tomato", "cucumber", "lemon", "salt", "cumin", "green chili", "coriander"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "healthy", "student"],
+      steps: [
+        "Rinse chickpeas and place them in a bowl.",
+        "Add chopped onion, tomato, cucumber, green chili, and coriander.",
+        "Season with lemon, salt, and cumin.",
+        "Toss well and serve."
+      ]
+    },
+    {
+      id: "pak-daal-chawal",
+      name: "Simple Daal Chawal",
+      country: "Pakistan",
+      ingredients: ["lentils", "rice", "onion", "garlic", "cumin", "oil", "salt", "pepper"],
+      time: 40,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "leftover", "dinner"],
+      steps: [
+        "Simmer lentils with salt until soft.",
+        "Cook rice separately.",
+        "Fry onion, garlic, and cumin in oil.",
+        "Stir the fried mixture into the lentils.",
+        "Serve the daal over rice."
+      ]
+    },
+    {
+      id: "pak-keema-potatoes",
+      name: "Keema Potatoes",
+      country: "Pakistan",
+      ingredients: ["ground beef", "potatoes", "onion", "tomato", "garlic", "ginger", "oil", "salt", "cumin"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["dinner"],
+      steps: [
+        "Cook onion in oil until soft.",
+        "Add garlic, ginger, tomato, salt, and cumin.",
+        "Add ground beef and brown it well.",
+        "Stir in diced potatoes and a splash of water.",
+        "Cover and cook until potatoes are tender."
+      ]
+    },
+    {
+      id: "pak-vegetable-pulao",
+      name: "Vegetable Pulao",
+      country: "Pakistan",
+      ingredients: ["rice", "carrot", "peas", "potatoes", "onion", "garlic", "oil", "salt", "cumin"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["cheap", "healthy", "leftover"],
+      steps: [
+        "Cook onion and garlic in oil.",
+        "Add carrot, peas, potatoes, salt, and cumin.",
+        "Stir in rice and water.",
+        "Cover and cook until the rice is fluffy."
+      ]
+    },
+    {
+      id: "pak-yogurt-chicken-wrap",
+      name: "Yogurt Chicken Wrap",
+      country: "Pakistan",
+      ingredients: ["chicken", "yogurt", "tortilla", "cucumber", "mint", "garlic", "lemon", "salt", "pepper"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["healthy", "student"],
+      steps: [
+        "Season chicken with yogurt, garlic, lemon, salt, and pepper.",
+        "Cook chicken until done.",
+        "Mix cucumber and mint into extra yogurt.",
+        "Fill tortilla with chicken and yogurt sauce."
+      ]
+    },
+    {
+      id: "pak-spicy-tuna-toast",
+      name: "Spicy Tuna Toast",
+      country: "Pakistan",
+      ingredients: ["tuna", "bread", "onion", "green chili", "lemon", "salt", "pepper"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "student"],
+      steps: [
+        "Toast the bread.",
+        "Mix tuna with onion, green chili, lemon, salt, and pepper.",
+        "Spoon the tuna mixture over toast.",
+        "Serve warm or cold."
+      ]
+    },
+
+    {
+      id: "us-grilled-cheese-soup",
+      name: "Grilled Cheese with Tomato Soup",
+      country: "United States",
+      ingredients: ["bread", "cheese", "butter", "tomato", "garlic", "milk", "salt", "pepper"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["cheap", "student", "comfort"],
+      steps: [
+        "Blend or mash tomato with garlic, milk, salt, and pepper.",
+        "Simmer the soup until warm.",
+        "Butter bread and fill with cheese.",
+        "Toast the sandwich until golden and melted."
+      ]
+    },
+    {
+      id: "us-tuna-melt",
+      name: "Tuna Melt",
+      country: "United States",
+      ingredients: ["tuna", "bread", "cheese", "onion", "lemon", "pepper", "butter"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "student"],
+      steps: [
+        "Mix tuna with onion, lemon, and pepper.",
+        "Place tuna and cheese between bread slices.",
+        "Toast in butter until crisp and melted."
+      ]
+    },
+    {
+      id: "us-breakfast-egg-toast",
+      name: "Breakfast Egg Toast",
+      country: "United States",
+      ingredients: ["egg", "bread", "cheese", "spinach", "butter", "salt", "pepper"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "student", "healthy", "breakfast"],
+      steps: [
+        "Toast bread with butter.",
+        "Cook egg in a pan.",
+        "Add spinach and cheese.",
+        "Place the egg mixture on toast."
+      ]
+    },
+    {
+      id: "us-turkey-rice-bowl",
+      name: "Turkey Rice Bowl",
+      country: "United States",
+      ingredients: ["turkey", "rice", "broccoli", "carrot", "soy sauce", "garlic", "oil", "pepper"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["healthy", "leftover"],
+      steps: [
+        "Cook turkey in oil with garlic.",
+        "Add broccoli and carrot.",
+        "Season with soy sauce and pepper.",
+        "Serve over warm rice."
+      ]
+    },
+    {
+      id: "us-potato-hash",
+      name: "Potato Egg Hash",
+      country: "United States",
+      ingredients: ["potatoes", "egg", "onion", "bell pepper", "oil", "salt", "pepper"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["cheap", "student", "breakfast"],
+      steps: [
+        "Dice potatoes and cook them in oil.",
+        "Add onion and bell pepper.",
+        "Crack eggs into the pan.",
+        "Cook until eggs are set."
+      ]
+    },
+    {
+      id: "us-peanut-butter-oats",
+      name: "Peanut Butter Banana Oats",
+      country: "United States",
+      ingredients: ["oats", "milk", "peanut butter", "banana", "honey", "salt"],
+      time: 8,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "student", "breakfast"],
+      steps: [
+        "Cook oats with milk and a pinch of salt.",
+        "Stir in peanut butter.",
+        "Top with banana and honey."
+      ]
+    },
+    {
+      id: "us-chicken-salad-wrap",
+      name: "Chicken Salad Wrap",
+      country: "United States",
+      ingredients: ["chicken", "tortilla", "lettuce", "cucumber", "yogurt", "lemon", "salt", "pepper"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["lazy", "healthy", "leftover"],
+      steps: [
+        "Shred cooked chicken.",
+        "Mix yogurt, lemon, salt, and pepper.",
+        "Fill tortilla with lettuce, cucumber, chicken, and sauce.",
+        "Roll tightly and slice."
+      ]
+    },
+
+    {
+      id: "india-masala-omelette",
+      name: "Masala Omelette Toast",
+      country: "India",
+      ingredients: ["egg", "bread", "onion", "tomato", "green chili", "coriander", "oil", "salt"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "student", "breakfast"],
+      steps: [
+        "Beat eggs with onion, tomato, green chili, coriander, and salt.",
+        "Cook the omelette in oil.",
+        "Toast bread and place the omelette on top."
+      ]
+    },
+    {
+      id: "india-chickpea-curry",
+      name: "Chickpea Curry",
+      country: "India",
+      ingredients: ["chickpeas", "onion", "tomato", "garlic", "ginger", "cumin", "oil", "salt"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "student"],
+      steps: [
+        "Cook onion in oil until soft.",
+        "Add garlic, ginger, tomato, cumin, and salt.",
+        "Add chickpeas and simmer until thick.",
+        "Serve with rice or bread."
+      ]
+    },
+    {
+      id: "india-paneer-tomato",
+      name: "Paneer Tomato Skillet",
+      country: "India",
+      ingredients: ["paneer", "tomato", "onion", "garlic", "ginger", "cream", "oil", "salt", "cumin"],
+      time: 25,
+      difficulty: "Medium",
+      tags: ["dinner"],
+      steps: [
+        "Cook onion, garlic, and ginger in oil.",
+        "Add tomato, salt, and cumin.",
+        "Stir in paneer and cream.",
+        "Simmer until the sauce coats the paneer."
+      ]
+    },
+    {
+      id: "india-spinach-dal",
+      name: "Spinach Dal",
+      country: "India",
+      ingredients: ["lentils", "spinach", "garlic", "onion", "tomato", "cumin", "oil", "salt"],
+      time: 35,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy"],
+      steps: [
+        "Simmer lentils until soft.",
+        "Cook garlic, onion, tomato, and cumin in oil.",
+        "Add spinach and wilt it.",
+        "Combine with lentils and season with salt."
+      ]
+    },
+    {
+      id: "india-potato-pea-curry",
+      name: "Potato Pea Curry",
+      country: "India",
+      ingredients: ["potatoes", "peas", "onion", "tomato", "garlic", "cumin", "oil", "salt"],
+      time: 30,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "student"],
+      steps: [
+        "Cook onion and garlic in oil.",
+        "Add tomato, cumin, and salt.",
+        "Add potatoes, peas, and water.",
+        "Simmer until potatoes are tender."
+      ]
+    },
+    {
+      id: "india-vegetable-poha-style-rice",
+      name: "Quick Vegetable Rice",
+      country: "India",
+      ingredients: ["rice", "peas", "carrot", "onion", "green chili", "lemon", "oil", "salt"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "healthy", "leftover", "student"],
+      steps: [
+        "Cook onion, peas, and carrot in oil.",
+        "Add leftover rice and salt.",
+        "Finish with green chili and lemon."
+      ]
+    },
+
+    {
+      id: "me-shakshuka",
+      name: "Shakshuka",
+      country: "Middle East",
+      ingredients: ["egg", "tomato", "onion", "bell pepper", "garlic", "oil", "salt", "cumin", "paprika"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "breakfast"],
+      steps: [
+        "Cook onion, bell pepper, and garlic in oil.",
+        "Add tomato, salt, cumin, and paprika.",
+        "Make small wells and crack in eggs.",
+        "Cover and cook until eggs are set."
+      ]
+    },
+    {
+      id: "me-hummus-bowl",
+      name: "Hummus Chickpea Bowl",
+      country: "Middle East",
+      ingredients: ["chickpeas", "cucumber", "tomato", "lettuce", "lemon", "garlic", "oil", "salt", "bread"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "healthy", "student"],
+      steps: [
+        "Mash chickpeas with lemon, garlic, oil, and salt.",
+        "Chop cucumber, tomato, and lettuce.",
+        "Serve the mash with vegetables and bread."
+      ]
+    },
+    {
+      id: "me-lentil-soup",
+      name: "Lentil Soup",
+      country: "Middle East",
+      ingredients: ["lentils", "carrot", "onion", "garlic", "broth", "cumin", "oil", "salt", "lemon"],
+      time: 35,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy"],
+      steps: [
+        "Cook onion, garlic, and carrot in oil.",
+        "Add lentils, broth, cumin, and salt.",
+        "Simmer until lentils are soft.",
+        "Finish with lemon."
+      ]
+    },
+    {
+      id: "me-chicken-rice-bowl",
+      name: "Garlic Chicken Rice Bowl",
+      country: "Middle East",
+      ingredients: ["chicken", "rice", "yogurt", "garlic", "cucumber", "lemon", "oil", "salt", "pepper"],
+      time: 30,
+      difficulty: "Easy",
+      tags: ["healthy", "leftover"],
+      steps: [
+        "Cook chicken with garlic, oil, salt, and pepper.",
+        "Mix yogurt with cucumber and lemon.",
+        "Serve chicken over rice with the yogurt sauce."
+      ]
+    },
+    {
+      id: "me-cucumber-yogurt-salad",
+      name: "Cucumber Yogurt Salad Plate",
+      country: "Middle East",
+      ingredients: ["yogurt", "cucumber", "mint", "lemon", "salt", "pepper", "bread"],
+      time: 8,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "healthy", "student"],
+      steps: [
+        "Dice cucumber.",
+        "Mix yogurt with cucumber, mint, lemon, salt, and pepper.",
+        "Serve with bread."
+      ]
+    },
+    {
+      id: "me-eggplant-tomato-pan",
+      name: "Eggplant Tomato Pan",
+      country: "Middle East",
+      ingredients: ["eggplant", "tomato", "onion", "garlic", "oil", "salt", "pepper", "cumin"],
+      time: 28,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy"],
+      steps: [
+        "Dice eggplant and cook in oil until browned.",
+        "Add onion and garlic.",
+        "Add tomato, salt, pepper, and cumin.",
+        "Cook until saucy and soft."
+      ]
+    },
+
+    {
+      id: "mex-bean-tacos",
+      name: "Bean Tacos",
+      country: "Mexico",
+      ingredients: ["beans", "tortilla", "tomato", "lettuce", "cheese", "onion", "salt", "cumin"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "student"],
+      steps: [
+        "Warm beans with salt and cumin.",
+        "Warm tortillas.",
+        "Fill tortillas with beans, tomato, lettuce, onion, and cheese."
+      ]
+    },
+    {
+      id: "mex-chicken-quesadilla",
+      name: "Chicken Quesadilla",
+      country: "Mexico",
+      ingredients: ["chicken", "tortilla", "cheese", "bell pepper", "onion", "oil", "salt", "pepper"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["student", "leftover"],
+      steps: [
+        "Cook onion and bell pepper in oil.",
+        "Add chicken, salt, and pepper.",
+        "Fill tortilla with chicken mixture and cheese.",
+        "Toast until cheese melts."
+      ]
+    },
+    {
+      id: "mex-corn-rice-bowl",
+      name: "Corn Salsa Rice Bowl",
+      country: "Mexico",
+      ingredients: ["rice", "corn", "beans", "tomato", "onion", "lemon", "salt", "cumin"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "healthy", "leftover", "student"],
+      steps: [
+        "Warm rice and beans.",
+        "Mix corn, tomato, onion, lemon, salt, and cumin.",
+        "Spoon salsa over the rice bowl."
+      ]
+    },
+    {
+      id: "mex-breakfast-burrito",
+      name: "Breakfast Burrito",
+      country: "Mexico",
+      ingredients: ["egg", "tortilla", "beans", "cheese", "onion", "bell pepper", "salt", "pepper"],
+      time: 14,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "student", "breakfast"],
+      steps: [
+        "Cook onion and bell pepper.",
+        "Scramble eggs with salt and pepper.",
+        "Fill tortilla with eggs, beans, and cheese.",
+        "Roll and toast the burrito."
+      ]
+    },
+    {
+      id: "mex-potato-tacos",
+      name: "Potato Tacos",
+      country: "Mexico",
+      ingredients: ["potatoes", "tortilla", "lettuce", "tomato", "cheese", "oil", "salt", "paprika"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["cheap", "student"],
+      steps: [
+        "Cook diced potatoes in oil with salt and paprika.",
+        "Warm tortillas.",
+        "Fill with potatoes, lettuce, tomato, and cheese."
+      ]
+    },
+    {
+      id: "mex-tuna-tostada",
+      name: "Tuna Tostada",
+      country: "Mexico",
+      ingredients: ["tuna", "tortilla", "cucumber", "tomato", "onion", "lemon", "salt", "pepper"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "healthy", "student"],
+      steps: [
+        "Toast tortilla until crisp.",
+        "Mix tuna with cucumber, tomato, onion, lemon, salt, and pepper.",
+        "Spoon tuna mixture on the tortilla."
+      ]
+    },
+
+    {
+      id: "italy-garlic-tomato-pasta",
+      name: "Garlic Tomato Pasta",
+      country: "Italy",
+      ingredients: ["pasta", "tomato", "garlic", "oil", "salt", "pepper", "cheese"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["cheap", "student"],
+      steps: [
+        "Boil pasta in salted water.",
+        "Cook garlic and tomato in oil.",
+        "Toss pasta with the sauce.",
+        "Finish with pepper and cheese."
+      ]
+    },
+    {
+      id: "italy-tuna-pasta",
+      name: "Tuna Pasta",
+      country: "Italy",
+      ingredients: ["pasta", "tuna", "tomato", "garlic", "oil", "salt", "pepper"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["cheap", "student"],
+      steps: [
+        "Boil pasta.",
+        "Cook garlic and tomato in oil.",
+        "Add tuna and pepper.",
+        "Toss with pasta."
+      ]
+    },
+    {
+      id: "italy-mushroom-spinach-pasta",
+      name: "Mushroom Spinach Pasta",
+      country: "Italy",
+      ingredients: ["pasta", "mushrooms", "spinach", "garlic", "cream", "butter", "salt", "pepper"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["healthy", "student"],
+      steps: [
+        "Boil pasta.",
+        "Cook mushrooms and garlic in butter.",
+        "Add spinach and cream.",
+        "Toss with pasta and season."
+      ]
+    },
+    {
+      id: "italy-tomato-cheese-toast",
+      name: "Tomato Cheese Toast",
+      country: "Italy",
+      ingredients: ["bread", "tomato", "cheese", "garlic", "oil", "salt", "pepper"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "student"],
+      steps: [
+        "Rub bread with garlic and oil.",
+        "Top with tomato and cheese.",
+        "Toast until cheese melts.",
+        "Season with salt and pepper."
+      ]
+    },
+    {
+      id: "italy-creamy-chicken-pasta",
+      name: "Creamy Chicken Pasta",
+      country: "Italy",
+      ingredients: ["chicken", "pasta", "cream", "garlic", "spinach", "cheese", "salt", "pepper"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["dinner"],
+      steps: [
+        "Boil pasta.",
+        "Cook chicken with garlic, salt, and pepper.",
+        "Add cream, spinach, and cheese.",
+        "Toss with pasta."
+      ]
+    },
+    {
+      id: "italy-rice-tomato-soup",
+      name: "Tomato Rice Soup",
+      country: "Italy",
+      ingredients: ["rice", "tomato", "broth", "garlic", "onion", "oil", "salt", "pepper"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "leftover"],
+      steps: [
+        "Cook onion and garlic in oil.",
+        "Add tomato, broth, salt, and pepper.",
+        "Stir in rice.",
+        "Simmer until the rice is tender."
+      ]
+    },
+
+    {
+      id: "global-fried-rice",
+      name: "Everyday Fried Rice",
+      country: "Global",
+      ingredients: ["rice", "egg", "carrot", "peas", "onion", "soy sauce", "oil", "salt", "pepper"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["cheap", "leftover", "student"],
+      steps: [
+        "Cook onion and carrot in oil.",
+        "Add egg and scramble.",
+        "Stir in rice and peas.",
+        "Season with soy sauce, salt, and pepper."
+      ]
+    },
+    {
+      id: "global-veggie-omelette",
+      name: "Veggie Omelette",
+      country: "Global",
+      ingredients: ["egg", "spinach", "tomato", "onion", "cheese", "oil", "salt", "pepper"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "healthy", "student", "breakfast"],
+      steps: [
+        "Beat eggs with salt and pepper.",
+        "Cook onion, tomato, and spinach in oil.",
+        "Pour in eggs and add cheese.",
+        "Fold when set."
+      ]
+    },
+    {
+      id: "global-garlic-noodles",
+      name: "Garlic Butter Noodles",
+      country: "Global",
+      ingredients: ["noodles", "garlic", "butter", "soy sauce", "pepper", "green chili"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "student"],
+      steps: [
+        "Boil noodles.",
+        "Melt butter and cook garlic.",
+        "Toss noodles with soy sauce, pepper, and green chili."
+      ]
+    },
+    {
+      id: "global-bean-salad",
+      name: "Bean Salad",
+      country: "Global",
+      ingredients: ["beans", "cucumber", "tomato", "onion", "lemon", "oil", "salt", "pepper"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "cheap", "healthy", "student"],
+      steps: [
+        "Rinse beans.",
+        "Chop cucumber, tomato, and onion.",
+        "Toss with lemon, oil, salt, and pepper."
+      ]
+    },
+    {
+      id: "global-chickpea-spinach",
+      name: "Chickpea Spinach Skillet",
+      country: "Global",
+      ingredients: ["chickpeas", "spinach", "tomato", "garlic", "onion", "oil", "salt", "pepper"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "student"],
+      steps: [
+        "Cook onion and garlic in oil.",
+        "Add tomato and chickpeas.",
+        "Simmer until saucy.",
+        "Stir in spinach and season."
+      ]
+    },
+    {
+      id: "global-chicken-potato-pan",
+      name: "Chicken Potato Pan",
+      country: "Global",
+      ingredients: ["chicken", "potatoes", "carrot", "onion", "garlic", "oil", "salt", "pepper", "paprika"],
+      time: 35,
+      difficulty: "Easy",
+      tags: ["dinner"],
+      steps: [
+        "Cut chicken and potatoes into small pieces.",
+        "Season with garlic, salt, pepper, and paprika.",
+        "Cook in oil with onion and carrot.",
+        "Cover until chicken and potatoes are cooked."
+      ]
+    },
+    {
+      id: "global-tofu-rice-bowl",
+      name: "Tofu Rice Bowl",
+      country: "Global",
+      ingredients: ["tofu", "rice", "broccoli", "carrot", "soy sauce", "garlic", "oil", "pepper"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["healthy", "leftover"],
+      steps: [
+        "Crisp tofu in oil.",
+        "Add broccoli and carrot.",
+        "Season with garlic, soy sauce, and pepper.",
+        "Serve over rice."
+      ]
+    },
+    {
+      id: "global-salmon-potatoes",
+      name: "Salmon Potato Plate",
+      country: "Global",
+      ingredients: ["salmon", "potatoes", "spinach", "lemon", "butter", "garlic", "salt", "pepper"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["healthy", "dinner"],
+      steps: [
+        "Boil or pan-cook potatoes until tender.",
+        "Cook salmon with butter, garlic, salt, and pepper.",
+        "Wilt spinach in the pan.",
+        "Serve with lemon."
+      ]
+    },
+    {
+      id: "japan-egg-fried-noodles",
+      name: "Japanese Egg Fried Noodles",
+      country: "Japan",
+      ingredients: ["noodles", "egg", "cabbage", "carrot", "soy sauce", "oil", "garlic", "pepper"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "cheap", "student"],
+      steps: [
+        "Cook noodles until just tender.",
+        "Scramble egg in a hot pan with oil.",
+        "Add cabbage, carrot, and garlic.",
+        "Toss in noodles with soy sauce and pepper."
+      ]
+    },
+    {
+      id: "japan-salmon-rice-bowl",
+      name: "Japanese Salmon Rice Bowl",
+      country: "Japan",
+      ingredients: ["salmon", "rice", "cucumber", "soy sauce", "lemon", "garlic", "salt"],
+      time: 22,
+      difficulty: "Medium",
+      tags: ["healthy", "premium", "leftover"],
+      steps: [
+        "Season salmon with garlic, salt, lemon, and soy sauce.",
+        "Cook salmon until flaky.",
+        "Slice cucumber.",
+        "Serve salmon and cucumber over warm rice."
+      ]
+    },
+    {
+      id: "korea-cabbage-rice-bowl",
+      name: "Korean Cabbage Rice Bowl",
+      country: "Korea",
+      ingredients: ["rice", "egg", "cabbage", "green chili", "soy sauce", "garlic", "oil"],
+      time: 14,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "cheap", "leftover"],
+      steps: [
+        "Heat oil and cook garlic with cabbage.",
+        "Add green chili and soy sauce.",
+        "Fry an egg.",
+        "Serve cabbage and egg over rice."
+      ]
+    },
+    {
+      id: "korea-beef-lettuce-bowl",
+      name: "Korean Beef Lettuce Bowl",
+      country: "Korea",
+      ingredients: ["beef", "rice", "lettuce", "cucumber", "soy sauce", "garlic", "ginger", "oil"],
+      time: 25,
+      difficulty: "Medium",
+      tags: ["healthy", "premium", "dinner"],
+      steps: [
+        "Cook beef with garlic, ginger, and oil.",
+        "Season with soy sauce.",
+        "Slice lettuce and cucumber.",
+        "Serve beef over rice with fresh vegetables."
+      ]
+    },
+    {
+      id: "thailand-peanut-noodles",
+      name: "Thai Peanut Noodles",
+      country: "Thailand",
+      ingredients: ["noodles", "peanut butter", "soy sauce", "garlic", "lemon", "carrot", "cucumber"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "cheap", "student"],
+      steps: [
+        "Cook noodles and drain.",
+        "Mix peanut butter, soy sauce, garlic, and lemon.",
+        "Toss noodles with the sauce.",
+        "Top with carrot and cucumber."
+      ]
+    },
+    {
+      id: "thailand-coconut-chicken-rice",
+      name: "Thai Coconut Chicken Rice",
+      country: "Thailand",
+      ingredients: ["chicken", "rice", "coconut", "ginger", "garlic", "green chili", "salt", "lemon"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner"],
+      steps: [
+        "Cook chicken with garlic, ginger, and green chili.",
+        "Add coconut and a splash of water.",
+        "Simmer until chicken is cooked.",
+        "Serve with rice and lemon."
+      ]
+    },
+    {
+      id: "china-tomato-egg-noodles",
+      name: "Chinese Tomato Egg Noodles",
+      country: "China",
+      ingredients: ["noodles", "egg", "tomato", "garlic", "soy sauce", "oil", "salt"],
+      time: 16,
+      difficulty: "Easy",
+      tags: ["quick", "cheap", "student"],
+      steps: [
+        "Cook noodles and set aside.",
+        "Scramble egg in oil.",
+        "Cook tomato and garlic until saucy.",
+        "Toss with noodles, soy sauce, and salt."
+      ]
+    },
+    {
+      id: "china-tofu-broccoli-stir-fry",
+      name: "Chinese Tofu Broccoli Stir Fry",
+      country: "China",
+      ingredients: ["tofu", "broccoli", "carrot", "soy sauce", "garlic", "ginger", "oil"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["healthy", "cheap", "professional"],
+      steps: [
+        "Crisp tofu in oil.",
+        "Add broccoli, carrot, garlic, and ginger.",
+        "Splash in soy sauce.",
+        "Cook until vegetables are bright and tender."
+      ]
+    },
+    {
+      id: "greece-chickpea-cucumber-salad",
+      name: "Greek Chickpea Cucumber Salad",
+      country: "Greece",
+      ingredients: ["chickpeas", "cucumber", "tomato", "onion", "yogurt", "lemon", "oil", "salt"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "healthy", "cheap"],
+      steps: [
+        "Chop cucumber, tomato, and onion.",
+        "Mix yogurt, lemon, oil, and salt.",
+        "Toss with chickpeas and vegetables.",
+        "Serve chilled or at room temperature."
+      ]
+    },
+    {
+      id: "greece-chicken-potato-plate",
+      name: "Greek Chicken Potato Plate",
+      country: "Greece",
+      ingredients: ["chicken", "potatoes", "yogurt", "lemon", "garlic", "oil", "salt", "pepper"],
+      time: 32,
+      difficulty: "Medium",
+      tags: ["healthy", "premium", "dinner"],
+      steps: [
+        "Season chicken and potatoes with garlic, lemon, oil, salt, and pepper.",
+        "Cook together in a covered pan until tender.",
+        "Stir yogurt with lemon and salt.",
+        "Serve with yogurt sauce."
+      ]
+    },
+    {
+      id: "spain-potato-omelette",
+      name: "Spanish Potato Omelette",
+      country: "Spain",
+      ingredients: ["egg", "potatoes", "onion", "oil", "salt", "pepper"],
+      time: 24,
+      difficulty: "Medium",
+      tags: ["cheap", "student", "basic"],
+      steps: [
+        "Slice potatoes and onion thinly.",
+        "Cook in oil until soft.",
+        "Add beaten eggs with salt and pepper.",
+        "Cook slowly until set, then flip or cover to finish."
+      ]
+    },
+    {
+      id: "spain-tuna-rice-salad",
+      name: "Spanish Tuna Rice Salad",
+      country: "Spain",
+      ingredients: ["tuna", "rice", "tomato", "cucumber", "corn", "lemon", "oil", "salt"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "healthy", "leftover"],
+      steps: [
+        "Use cooked rice or cool freshly cooked rice.",
+        "Mix tuna, tomato, cucumber, and corn.",
+        "Add lemon, oil, and salt.",
+        "Serve as a cold rice salad."
+      ]
+    },
+    {
+      id: "france-mushroom-omelette",
+      name: "French Mushroom Omelette",
+      country: "France",
+      ingredients: ["egg", "mushrooms", "butter", "cheese", "salt", "pepper", "spinach"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "premium", "professional"],
+      steps: [
+        "Cook mushrooms in butter.",
+        "Add spinach until wilted.",
+        "Pour in beaten eggs.",
+        "Fold with cheese, salt, and pepper."
+      ]
+    },
+    {
+      id: "france-creamy-chicken-potatoes",
+      name: "French Creamy Chicken Potatoes",
+      country: "France",
+      ingredients: ["chicken", "potatoes", "cream", "mushrooms", "garlic", "butter", "salt", "pepper"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner"],
+      steps: [
+        "Brown chicken in butter.",
+        "Add potatoes, mushrooms, and garlic.",
+        "Pour in cream with salt and pepper.",
+        "Simmer until chicken and potatoes are tender."
+      ]
+    },
+    {
+      id: "turkey-lentil-rice-bowl",
+      name: "Turkish Lentil Rice Bowl",
+      country: "Turkey",
+      ingredients: ["lentils", "rice", "tomato", "onion", "garlic", "cumin", "lemon", "oil"],
+      time: 28,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "student", "leftover"],
+      steps: [
+        "Cook onion and garlic in oil.",
+        "Add tomato, lentils, cumin, and a little water.",
+        "Simmer until thick.",
+        "Serve over rice with lemon."
+      ]
+    },
+    {
+      id: "turkey-yogurt-egg-toast",
+      name: "Turkish Yogurt Egg Toast",
+      country: "Turkey",
+      ingredients: ["egg", "yogurt", "bread", "garlic", "butter", "pepper", "salt"],
+      time: 13,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "student", "basic"],
+      steps: [
+        "Toast bread.",
+        "Fry or poach the egg.",
+        "Mix yogurt with garlic and salt.",
+        "Serve egg on toast with yogurt and peppered butter."
+      ]
+    },
+    {
+      id: "morocco-chickpea-carrot-stew",
+      name: "Moroccan Chickpea Carrot Stew",
+      country: "Morocco",
+      ingredients: ["chickpeas", "carrot", "tomato", "onion", "garlic", "cumin", "paprika", "oil", "salt"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "professional"],
+      steps: [
+        "Cook onion and garlic in oil.",
+        "Add carrot, tomato, cumin, paprika, and salt.",
+        "Stir in chickpeas with a splash of water.",
+        "Simmer until the carrots are tender."
+      ]
+    },
+    {
+      id: "morocco-chicken-rice",
+      name: "Moroccan Chicken Rice",
+      country: "Morocco",
+      ingredients: ["chicken", "rice", "carrot", "chickpeas", "cumin", "paprika", "onion", "oil", "salt"],
+      time: 34,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner"],
+      steps: [
+        "Cook onion in oil.",
+        "Add chicken with cumin, paprika, and salt.",
+        "Stir in carrot and chickpeas.",
+        "Serve over rice once the chicken is cooked."
+      ]
+    },
+    {
+      id: "brazil-bean-rice-bowl",
+      name: "Brazilian Bean Rice Bowl",
+      country: "Brazil",
+      ingredients: ["beans", "rice", "onion", "garlic", "tomato", "oil", "salt", "pepper"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["cheap", "student", "leftover", "basic"],
+      steps: [
+        "Cook onion and garlic in oil.",
+        "Add tomato and beans.",
+        "Season with salt and pepper.",
+        "Serve over rice."
+      ]
+    },
+    {
+      id: "brazil-beef-potato-skillet",
+      name: "Brazilian Beef Potato Skillet",
+      country: "Brazil",
+      ingredients: ["beef", "potatoes", "bell pepper", "onion", "garlic", "oil", "salt", "pepper"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["dinner", "premium", "basic"],
+      steps: [
+        "Dice potatoes small and cook in oil.",
+        "Add beef, onion, garlic, and bell pepper.",
+        "Season with salt and pepper.",
+        "Cook until beef is browned and potatoes are soft."
+      ]
+    },
+    {
+      id: "indonesia-peanut-tofu-rice",
+      name: "Indonesian Peanut Tofu Rice",
+      country: "Indonesia",
+      ingredients: ["tofu", "rice", "peanut butter", "soy sauce", "cucumber", "carrot", "garlic", "lemon"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["quick", "cheap", "healthy", "leftover"],
+      steps: [
+        "Crisp tofu in a pan.",
+        "Mix peanut butter, soy sauce, garlic, and lemon.",
+        "Slice cucumber and carrot.",
+        "Serve tofu over rice with peanut sauce and vegetables."
+      ]
+    },
+    {
+      id: "vietnam-chicken-noodle-bowl",
+      name: "Vietnamese Chicken Noodle Bowl",
+      country: "Vietnam",
+      ingredients: ["chicken", "noodles", "cucumber", "carrot", "mint", "lemon", "garlic", "soy sauce"],
+      time: 24,
+      difficulty: "Easy",
+      tags: ["healthy", "quick", "premium"],
+      steps: [
+        "Cook noodles and rinse briefly.",
+        "Cook chicken with garlic and soy sauce.",
+        "Slice cucumber and carrot.",
+        "Serve noodles with chicken, mint, and lemon."
+      ]
+    },
+    {
+      id: "vietnam-tuna-cucumber-rice",
+      name: "Vietnamese Tuna Cucumber Rice",
+      country: "Vietnam",
+      ingredients: ["tuna", "rice", "cucumber", "carrot", "lemon", "soy sauce", "pepper", "mint"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "student", "leftover"],
+      steps: [
+        "Fluff cooked rice in a bowl.",
+        "Add tuna, cucumber, and carrot.",
+        "Season with lemon, soy sauce, and pepper.",
+        "Finish with mint."
+      ]
+    }
+  ]
+};
+
+window.BITE_FATE_DATA = BITE_FATE_DATA;

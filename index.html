@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bite Fate | Recipe Finder</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-frame">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Bite Fate home">
+          <span class="brand-mark" aria-hidden="true">BF</span>
+          <span>
+            <span class="brand-title">Bite Fate</span>
+            <span class="brand-tagline">Turn what you have into what you can cook.</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <button class="btn secondary" id="surpriseButton" type="button">Surprise Me</button>
+          <button class="btn ghost" id="clearIngredientsButton" type="button">Clear Pantry</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="panel pantry-panel" aria-label="Ingredient picker">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Pantry</p>
+              <h1>Ingredients</h1>
+            </div>
+            <span class="count-pill" id="selectedCount">0 selected</span>
+          </div>
+
+          <div class="add-ingredient" id="customIngredientForm">
+            <label class="field-label" for="customIngredientInput">Add ingredient</label>
+            <div class="input-row ingredient-input-row">
+              <input
+                id="customIngredientInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Type one ingredient"
+              />
+              <button class="icon-btn" id="customIngredientButton" type="button" aria-label="Add ingredient">+</button>
+              <button class="icon-btn produce-toggle" id="producePickerButton" type="button" aria-label="Show fruit and vegetable pictures" aria-expanded="false" aria-controls="producePickerPanel">🥬</button>
+            </div>
+            <div class="produce-panel" id="producePickerPanel" hidden></div>
+          </div>
+
+          <label class="field-label" for="ingredientSearch">Find ingredient</label>
+          <input
+            id="ingredientSearch"
+            class="full-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Search pantry chips"
+          />
+
+          <div class="quick-actions">
+            <button class="mini-btn" id="pantryStarterButton" type="button">Add Basics</button>
+            <button class="mini-btn" id="studentStarterButton" type="button">Student Kit</button>
+          </div>
+
+          <div class="selected-box" aria-live="polite">
+            <div class="section-heading">
+              <h2>Selected</h2>
+              <button class="link-btn" id="removeCustomButton" type="button">Remove custom</button>
+            </div>
+            <div class="selected-list" id="selectedIngredientsList"></div>
+          </div>
+
+          <div class="ingredient-groups" id="ingredientGroups"></div>
+        </aside>
+
+        <section class="content-area" aria-label="Recipe results">
+          <section class="control-panel panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">Matching</p>
+                <h2>Recipe Finder</h2>
+              </div>
+              <span class="count-pill" id="recipeCount">0 recipes</span>
+            </div>
+
+            <div class="filter-grid">
+              <label class="control">
+                <span>Country focus</span>
+                <select id="countryFilter"></select>
+              </label>
+
+              <label class="control">
+                <span>Difficulty</span>
+                <select id="difficultyFilter">
+                  <option value="all">Any difficulty</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                </select>
+              </label>
+
+              <label class="control">
+                <span>Cook time</span>
+                <select id="timeFilter">
+                  <option value="all">Any time</option>
+                  <option value="15">15 minutes or less</option>
+                  <option value="30">30 minutes or less</option>
+                  <option value="45">45 minutes or less</option>
+                </select>
+              </label>
+
+              <label class="control">
+                <span>Search recipes</span>
+                <input id="recipeSearch" type="search" autocomplete="off" placeholder="Name or ingredient" />
+              </label>
+            </div>
+
+            <div class="mode-strip" id="modeFilters" aria-label="Cooking mode filters"></div>
+          </section>
+
+          <section class="stats-grid" aria-label="Recipe match summary">
+            <article class="stat-card">
+              <span>Can Make</span>
+              <strong id="canMakeCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Almost There</span>
+              <strong id="almostCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Need More</span>
+              <strong id="needMoreCount">0</strong>
+            </article>
+          </section>
+
+          <section class="panel detail-panel" id="recipeDetailPanel">
+            <div class="empty-card compact-empty">
+              <p class="eyebrow">Cook</p>
+              <h2>No recipe selected</h2>
+              <p>Open a recipe card to see ingredients, missing items, steps, and timer.</p>
+            </div>
+          </section>
+
+          <section class="results" id="recipeResults"></section>
+        </section>
+
+        <aside class="side-stack" aria-label="Saved lists">
+          <section class="panel list-panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">Shop</p>
+                <h2>Shopping List</h2>
+              </div>
+              <button class="link-btn" id="clearShoppingButton" type="button">Clear</button>
+            </div>
+            <div class="add-ingredient" id="manualShoppingForm">
+              <label class="field-label" for="manualShoppingInput">Add item</label>
+              <div class="input-row shopping-input-row">
+                <input
+                  id="manualShoppingInput"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Type item"
+                />
+                <button class="icon-btn" id="manualShoppingButton" type="button" aria-label="Add shopping item">+</button>
+              </div>
+            </div>
+            <ul class="shopping-list" id="shoppingList"></ul>
+          </section>
+
+          <section class="panel favorites-panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">Saved</p>
+                <h2>Favorites</h2>
+              </div>
+              <span class="count-pill" id="favoriteCount">0 saved</span>
+            </div>
+            <div class="favorites-list" id="favoritesList"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
