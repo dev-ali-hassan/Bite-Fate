@@ -16,9 +16,226 @@
   const aliases = data.aliases || {};
   const countries = data.countries || [];
   const modes = data.cookingModes || [];
+  const primaryModeIds = ["quick", "basic", "cheap", "professional"];
   const tastePreferences = data.tastePreferences || [];
+  const primaryTasteIds = ["all", "spicy", "sweet", "crispy", "comfort"];
   const produceGallery = data.produceGallery || [];
   const savedGeminiKey = localStorage.getItem(STORAGE_KEYS.geminiKey) || "";
+  const nutritionLookup = {
+    egg: { calories: 72, protein: 6, fat: 5, carbs: 0, sugar: 0 },
+    chicken: { calories: 210, protein: 32, fat: 8, carbs: 0, sugar: 0 },
+    tuna: { calories: 120, protein: 26, fat: 1, carbs: 0, sugar: 0 },
+    beef: { calories: 250, protein: 26, fat: 15, carbs: 0, sugar: 0 },
+    "ground beef": { calories: 290, protein: 24, fat: 21, carbs: 0, sugar: 0 },
+    mutton: { calories: 280, protein: 25, fat: 20, carbs: 0, sugar: 0 },
+    turkey: { calories: 170, protein: 28, fat: 6, carbs: 0, sugar: 0 },
+    shrimp: { calories: 100, protein: 20, fat: 1, carbs: 1, sugar: 0 },
+    salmon: { calories: 230, protein: 25, fat: 14, carbs: 0, sugar: 0 },
+    tofu: { calories: 95, protein: 10, fat: 6, carbs: 2, sugar: 1 },
+    lentils: { calories: 180, protein: 12, fat: 1, carbs: 32, sugar: 2 },
+    chickpeas: { calories: 210, protein: 11, fat: 4, carbs: 35, sugar: 6 },
+    beans: { calories: 190, protein: 12, fat: 1, carbs: 34, sugar: 1 },
+    paneer: { calories: 260, protein: 14, fat: 21, carbs: 4, sugar: 2 },
+    rice: { calories: 205, protein: 4, fat: 0, carbs: 45, sugar: 0 },
+    pasta: { calories: 220, protein: 8, fat: 1, carbs: 43, sugar: 1 },
+    bread: { calories: 160, protein: 6, fat: 2, carbs: 28, sugar: 3 },
+    noodles: { calories: 210, protein: 7, fat: 2, carbs: 40, sugar: 1 },
+    potatoes: { calories: 160, protein: 4, fat: 0, carbs: 37, sugar: 2 },
+    tortilla: { calories: 140, protein: 4, fat: 3, carbs: 24, sugar: 1 },
+    oats: { calories: 150, protein: 5, fat: 3, carbs: 27, sugar: 1 },
+    onion: { calories: 40, protein: 1, fat: 0, carbs: 9, sugar: 4 },
+    tomato: { calories: 25, protein: 1, fat: 0, carbs: 5, sugar: 3 },
+    spinach: { calories: 20, protein: 2, fat: 0, carbs: 3, sugar: 0 },
+    carrot: { calories: 35, protein: 1, fat: 0, carbs: 8, sugar: 4 },
+    "bell pepper": { calories: 30, protein: 1, fat: 0, carbs: 7, sugar: 4 },
+    cucumber: { calories: 16, protein: 1, fat: 0, carbs: 4, sugar: 2 },
+    cabbage: { calories: 25, protein: 1, fat: 0, carbs: 6, sugar: 3 },
+    peas: { calories: 65, protein: 4, fat: 0, carbs: 11, sugar: 4 },
+    corn: { calories: 90, protein: 3, fat: 1, carbs: 19, sugar: 6 },
+    mushrooms: { calories: 20, protein: 3, fat: 0, carbs: 3, sugar: 1 },
+    lettuce: { calories: 10, protein: 1, fat: 0, carbs: 2, sugar: 1 },
+    broccoli: { calories: 45, protein: 4, fat: 0, carbs: 9, sugar: 2 },
+    cauliflower: { calories: 30, protein: 2, fat: 0, carbs: 5, sugar: 2 },
+    zucchini: { calories: 25, protein: 2, fat: 0, carbs: 4, sugar: 2 },
+    pumpkin: { calories: 50, protein: 2, fat: 0, carbs: 12, sugar: 5 },
+    "sweet potato": { calories: 115, protein: 2, fat: 0, carbs: 27, sugar: 6 },
+    beetroot: { calories: 45, protein: 2, fat: 0, carbs: 10, sugar: 7 },
+    radish: { calories: 15, protein: 1, fat: 0, carbs: 3, sugar: 2 },
+    celery: { calories: 15, protein: 1, fat: 0, carbs: 3, sugar: 1 },
+    kale: { calories: 35, protein: 3, fat: 1, carbs: 7, sugar: 1 },
+    okra: { calories: 35, protein: 2, fat: 0, carbs: 7, sugar: 1 },
+    "green beans": { calories: 35, protein: 2, fat: 0, carbs: 8, sugar: 3 },
+    asparagus: { calories: 25, protein: 3, fat: 0, carbs: 5, sugar: 2 },
+    squash: { calories: 40, protein: 1, fat: 0, carbs: 10, sugar: 4 },
+    eggplant: { calories: 35, protein: 1, fat: 0, carbs: 8, sugar: 3 },
+    banana: { calories: 105, protein: 1, fat: 0, carbs: 27, sugar: 14 },
+    apple: { calories: 95, protein: 0, fat: 0, carbs: 25, sugar: 19 },
+    mango: { calories: 100, protein: 1, fat: 1, carbs: 25, sugar: 23 },
+    orange: { calories: 62, protein: 1, fat: 0, carbs: 15, sugar: 12 },
+    strawberry: { calories: 50, protein: 1, fat: 0, carbs: 12, sugar: 7 },
+    grapes: { calories: 70, protein: 1, fat: 0, carbs: 18, sugar: 16 },
+    avocado: { calories: 160, protein: 2, fat: 15, carbs: 9, sugar: 1 },
+    pineapple: { calories: 80, protein: 1, fat: 0, carbs: 21, sugar: 16 },
+    watermelon: { calories: 45, protein: 1, fat: 0, carbs: 11, sugar: 9 },
+    pear: { calories: 100, protein: 1, fat: 0, carbs: 27, sugar: 17 },
+    peach: { calories: 60, protein: 1, fat: 0, carbs: 15, sugar: 13 },
+    blueberries: { calories: 85, protein: 1, fat: 0, carbs: 21, sugar: 15 },
+    kiwi: { calories: 45, protein: 1, fat: 0, carbs: 11, sugar: 7 },
+    papaya: { calories: 60, protein: 1, fat: 0, carbs: 15, sugar: 9 },
+    pomegranate: { calories: 120, protein: 2, fat: 2, carbs: 26, sugar: 18 },
+    dates: { calories: 130, protein: 1, fat: 0, carbs: 36, sugar: 32 },
+    coconut: { calories: 160, protein: 2, fat: 15, carbs: 7, sugar: 3 },
+    cheese: { calories: 115, protein: 7, fat: 9, carbs: 1, sugar: 0 },
+    milk: { calories: 120, protein: 8, fat: 5, carbs: 12, sugar: 12 },
+    yogurt: { calories: 100, protein: 9, fat: 3, carbs: 9, sugar: 7 },
+    cream: { calories: 200, protein: 2, fat: 20, carbs: 4, sugar: 3 },
+    butter: { calories: 100, protein: 0, fat: 11, carbs: 0, sugar: 0 },
+    oil: { calories: 120, protein: 0, fat: 14, carbs: 0, sugar: 0 },
+    salt: { calories: 0, protein: 0, fat: 0, carbs: 0, sugar: 0 },
+    pepper: { calories: 5, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    garlic: { calories: 10, protein: 0, fat: 0, carbs: 2, sugar: 0 },
+    ginger: { calories: 5, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    lemon: { calories: 10, protein: 0, fat: 0, carbs: 3, sugar: 1 },
+    "green chili": { calories: 5, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    cumin: { calories: 8, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    turmeric: { calories: 8, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    "garam masala": { calories: 8, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    "coriander powder": { calories: 6, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    "red chili powder": { calories: 6, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    paprika: { calories: 6, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    "chili flakes": { calories: 6, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    cinnamon: { calories: 6, protein: 0, fat: 0, carbs: 2, sugar: 0 },
+    cardamom: { calories: 4, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    cloves: { calories: 6, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    "bay leaf": { calories: 2, protein: 0, fat: 0, carbs: 0, sugar: 0 },
+    "mustard seeds": { calories: 10, protein: 1, fat: 1, carbs: 1, sugar: 0 },
+    "fennel seeds": { calories: 7, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    fenugreek: { calories: 7, protein: 1, fat: 0, carbs: 1, sugar: 0 },
+    "soy sauce": { calories: 10, protein: 1, fat: 0, carbs: 1, sugar: 0 },
+    vinegar: { calories: 3, protein: 0, fat: 0, carbs: 0, sugar: 0 },
+    "peanut butter": { calories: 190, protein: 7, fat: 16, carbs: 7, sugar: 3 },
+    honey: { calories: 65, protein: 0, fat: 0, carbs: 17, sugar: 17 },
+    coriander: { calories: 2, protein: 0, fat: 0, carbs: 0, sugar: 0 },
+    mint: { calories: 2, protein: 0, fat: 0, carbs: 0, sugar: 0 },
+    broth: { calories: 20, protein: 2, fat: 1, carbs: 1, sugar: 0 }
+  };
+  const ingredientAmountGuide = {
+    egg: { qty: 1, unit: "egg" },
+    chicken: { qty: 150, unit: "g" },
+    tuna: { qty: 90, unit: "g" },
+    beef: { qty: 150, unit: "g" },
+    "ground beef": { qty: 140, unit: "g" },
+    mutton: { qty: 160, unit: "g" },
+    turkey: { qty: 140, unit: "g" },
+    shrimp: { qty: 120, unit: "g" },
+    salmon: { qty: 150, unit: "g" },
+    tofu: { qty: 120, unit: "g" },
+    lentils: { qty: 0.35, unit: "cup" },
+    chickpeas: { qty: 0.5, unit: "cup" },
+    beans: { qty: 0.5, unit: "cup" },
+    paneer: { qty: 100, unit: "g" },
+    rice: { qty: 0.5, unit: "cup" },
+    pasta: { qty: 90, unit: "g" },
+    bread: { qty: 1, unit: "slice" },
+    noodles: { qty: 90, unit: "g" },
+    potatoes: { qty: 1, unit: "medium" },
+    tortilla: { qty: 1, unit: "piece" },
+    oats: { qty: 0.5, unit: "cup" },
+    onion: { qty: 0.5, unit: "medium" },
+    tomato: { qty: 1, unit: "medium" },
+    spinach: { qty: 1, unit: "cup" },
+    carrot: { qty: 0.5, unit: "medium" },
+    "bell pepper": { qty: 0.5, unit: "medium" },
+    cucumber: { qty: 0.5, unit: "medium" },
+    cabbage: { qty: 1, unit: "cup" },
+    peas: { qty: 0.35, unit: "cup" },
+    corn: { qty: 0.35, unit: "cup" },
+    mushrooms: { qty: 0.75, unit: "cup" },
+    lettuce: { qty: 1, unit: "cup" },
+    broccoli: { qty: 1, unit: "cup" },
+    cauliflower: { qty: 1, unit: "cup" },
+    zucchini: { qty: 0.5, unit: "medium" },
+    pumpkin: { qty: 1, unit: "cup" },
+    "sweet potato": { qty: 0.75, unit: "cup" },
+    beetroot: { qty: 0.5, unit: "medium" },
+    radish: { qty: 2, unit: "piece" },
+    celery: { qty: 1, unit: "stalk" },
+    kale: { qty: 1, unit: "cup" },
+    okra: { qty: 0.75, unit: "cup" },
+    "green beans": { qty: 0.75, unit: "cup" },
+    asparagus: { qty: 5, unit: "piece" },
+    squash: { qty: 0.75, unit: "cup" },
+    eggplant: { qty: 0.5, unit: "medium" },
+    banana: { qty: 0.5, unit: "piece" },
+    apple: { qty: 0.5, unit: "piece" },
+    mango: { qty: 0.5, unit: "cup" },
+    orange: { qty: 0.5, unit: "piece" },
+    strawberry: { qty: 0.5, unit: "cup" },
+    grapes: { qty: 0.5, unit: "cup" },
+    avocado: { qty: 0.5, unit: "piece" },
+    pineapple: { qty: 0.5, unit: "cup" },
+    watermelon: { qty: 0.75, unit: "cup" },
+    pear: { qty: 0.5, unit: "piece" },
+    peach: { qty: 0.5, unit: "piece" },
+    blueberries: { qty: 0.5, unit: "cup" },
+    kiwi: { qty: 0.5, unit: "piece" },
+    papaya: { qty: 0.5, unit: "cup" },
+    pomegranate: { qty: 0.35, unit: "cup" },
+    dates: { qty: 2, unit: "piece" },
+    coconut: { qty: 0.25, unit: "cup" },
+    cheese: { qty: 40, unit: "g" },
+    milk: { qty: 0.5, unit: "cup" },
+    yogurt: { qty: 0.35, unit: "cup" },
+    cream: { qty: 0.25, unit: "cup" },
+    butter: { qty: 1, unit: "tbsp" },
+    oil: { qty: 1, unit: "tbsp" },
+    salt: { qty: 0.25, unit: "tsp" },
+    pepper: { qty: 0.125, unit: "tsp" },
+    garlic: { qty: 1, unit: "clove" },
+    ginger: { qty: 0.5, unit: "tsp" },
+    lemon: { qty: 0.5, unit: "piece" },
+    "green chili": { qty: 0.5, unit: "piece" },
+    cumin: { qty: 0.25, unit: "tsp" },
+    turmeric: { qty: 0.25, unit: "tsp" },
+    "garam masala": { qty: 0.25, unit: "tsp" },
+    "coriander powder": { qty: 0.25, unit: "tsp" },
+    "red chili powder": { qty: 0.25, unit: "tsp" },
+    paprika: { qty: 0.25, unit: "tsp" },
+    "chili flakes": { qty: 0.25, unit: "tsp" },
+    cinnamon: { qty: 0.125, unit: "tsp" },
+    cardamom: { qty: 1, unit: "pod" },
+    cloves: { qty: 1, unit: "piece" },
+    "bay leaf": { qty: 1, unit: "leaf" },
+    "mustard seeds": { qty: 0.25, unit: "tsp" },
+    "fennel seeds": { qty: 0.25, unit: "tsp" },
+    fenugreek: { qty: 0.125, unit: "tsp" },
+    "soy sauce": { qty: 1, unit: "tbsp" },
+    vinegar: { qty: 0.5, unit: "tbsp" },
+    "peanut butter": { qty: 1, unit: "tbsp" },
+    honey: { qty: 1, unit: "tsp" },
+    coriander: { qty: 1, unit: "tbsp" },
+    mint: { qty: 1, unit: "tbsp" },
+    broth: { qty: 0.75, unit: "cup" }
+  };
+  const spiceIngredients = new Set([
+    "pepper",
+    "cumin",
+    "turmeric",
+    "garam masala",
+    "coriander powder",
+    "red chili powder",
+    "paprika",
+    "chili flakes",
+    "cinnamon",
+    "cardamom",
+    "cloves",
+    "bay leaf",
+    "mustard seeds",
+    "fennel seeds",
+    "fenugreek",
+    "salt",
+    "green chili"
+  ]);
 
   const elements = {
     ingredientGroups: document.getElementById("ingredientGroups"),
@@ -52,6 +269,7 @@
     favoritesList: document.getElementById("favoritesList"),
     favoriteCount: document.getElementById("favoriteCount"),
     surpriseButton: document.getElementById("surpriseButton"),
+    allRecipesButton: document.getElementById("allRecipesButton"),
     aiKeyPanel: document.getElementById("aiKeyPanel"),
     aiKeyStatus: document.getElementById("aiKeyStatus"),
     geminiKeyInput: document.getElementById("geminiKeyInput"),
@@ -82,6 +300,10 @@
     recipeQuery: "",
     countryFilter: localStorage.getItem(STORAGE_KEYS.country) || "all",
     activeTaste: getSavedTastePreference(),
+    showMoreModes: false,
+    showMoreTastes: false,
+    currentView: "finder",
+    servings: 2,
     difficultyFilter: "all",
     timeFilter: "all",
     aiKey: savedGeminiKey,
@@ -181,6 +403,7 @@
     elements.clearIngredientsButton.addEventListener("click", clearSelectedIngredients);
     elements.clearShoppingButton.addEventListener("click", clearShoppingList);
     elements.surpriseButton.addEventListener("click", handleSurprise);
+    elements.allRecipesButton.addEventListener("click", showAllRecipesScreen);
     elements.saveGeminiKeyButton.addEventListener("click", saveGeminiKey);
     elements.clearGeminiKeyButton.addEventListener("click", clearGeminiKey);
     elements.generateAiRecipeButton.addEventListener("click", () => generateAiRecipe("pantry"));
@@ -207,10 +430,11 @@
   }
 
   function renderResultsAndDetail() {
-    const recipesWithMatches = getFilteredRecipes();
+    const recipesWithMatches = state.currentView === "allRecipes" ? getAllRecipesForLibrary() : getFilteredRecipes();
     renderResults(recipesWithMatches);
     renderStats(recipesWithMatches);
     renderRecipeDetail();
+    syncViewButtons();
   }
 
   function renderCountryOptions() {
@@ -223,29 +447,54 @@
   }
 
   function renderModeFilters() {
-    elements.modeFilters.innerHTML = modes
-      .map(
-        (mode) => `
-          <button class="mode-button ${state.activeModes.has(mode.id) ? "active" : ""}" type="button" data-mode="${escapeHtml(mode.id)}" aria-pressed="${state.activeModes.has(mode.id)}">
-            <span>${escapeHtml(mode.label)}</span>
-            <small>${escapeHtml(mode.description)}</small>
-          </button>
-        `
-      )
-      .join("");
+    const primaryModes = primaryModeIds
+      .map((modeId) => modes.find((mode) => mode.id === modeId))
+      .filter(Boolean);
+    const extraModes = modes.filter((mode) => !primaryModeIds.includes(mode.id));
+    const hasActiveExtraMode = extraModes.some((mode) => state.activeModes.has(mode.id));
+
+    elements.modeFilters.innerHTML = `
+      ${primaryModes.map(renderModeButton).join("")}
+      <button class="mode-button more-filter-button mode-more-button ${state.showMoreModes || hasActiveExtraMode ? "active" : ""}" type="button" data-mode-action="more" aria-expanded="${state.showMoreModes}">
+        <span>${state.showMoreModes ? "Hide" : "More"}</span>
+        <small>Filters</small>
+      </button>
+      ${state.showMoreModes ? extraModes.map(renderModeButton).join("") : ""}
+    `;
+  }
+
+  function renderModeButton(mode) {
+    return `
+      <button class="mode-button ${state.activeModes.has(mode.id) ? "active" : ""}" type="button" data-mode="${escapeHtml(mode.id)}" aria-pressed="${state.activeModes.has(mode.id)}">
+        <span>${escapeHtml(mode.label)}</span>
+        <small>${escapeHtml(mode.description)}</small>
+      </button>
+    `;
   }
 
   function renderTasteFilters() {
-    elements.tasteFilters.innerHTML = tastePreferences
-      .map(
-        (preference) => `
-          <button class="taste-button ${state.activeTaste === preference.id ? "active" : ""}" type="button" data-taste="${escapeHtml(preference.id)}" aria-pressed="${state.activeTaste === preference.id}">
-            <span>${escapeHtml(preference.label)}</span>
-            <small>${escapeHtml(preference.description)}</small>
-          </button>
-        `
-      )
-      .join("");
+    const primaryTastes = primaryTasteIds
+      .map((tasteId) => getTastePreference(tasteId))
+      .filter(Boolean);
+    const extraTastes = tastePreferences.filter((preference) => !primaryTasteIds.includes(preference.id));
+
+    elements.tasteFilters.innerHTML = `
+      ${primaryTastes.map(renderTasteButton).join("")}
+      <button class="taste-button more-filter-button ${state.showMoreTastes ? "active" : ""}" type="button" data-taste-action="more" aria-expanded="${state.showMoreTastes}">
+        <span>${state.showMoreTastes ? "Hide" : "More"}</span>
+        <small>Filters</small>
+      </button>
+      ${state.showMoreTastes ? extraTastes.map(renderTasteButton).join("") : ""}
+    `;
+  }
+
+  function renderTasteButton(preference) {
+    return `
+      <button class="taste-button ${state.activeTaste === preference.id ? "active" : ""}" type="button" data-taste="${escapeHtml(preference.id)}" aria-pressed="${state.activeTaste === preference.id}">
+        <span>${escapeHtml(preference.label)}</span>
+        <small>${escapeHtml(preference.description)}</small>
+      </button>
+    `;
   }
 
   function renderAiAccess() {
@@ -325,6 +574,7 @@
   }
 
   function renderAiRecipe(recipe) {
+    const nutrition = recipe.nutrition || estimateNutrition(recipe);
     const ingredients = recipe.ingredients.map((ingredient) => `<li>${escapeHtml(formatIngredient(ingredient))}</li>`).join("");
     const missing = recipe.missingIngredients.length
       ? recipe.missingIngredients.map((ingredient) => `<li>${escapeHtml(formatIngredient(ingredient))}</li>`).join("")
@@ -347,6 +597,11 @@
           <span>${escapeHtml(recipe.difficulty)}</span>
           <span>Generated</span>
         </div>
+        <section class="detail-section nutrition-section">
+          <h3>Nutrition estimate</h3>
+          ${renderNutritionGrid(nutrition)}
+          <p class="nutrition-note">Approximate per serving, based on common ingredient portions.</p>
+        </section>
         <div class="detail-actions">
           <button class="btn secondary" type="button" data-ai-action="shop" ${recipe.missingIngredients.length ? "" : "disabled"}>Add Missing Items</button>
           <button class="btn ghost" type="button" data-ai-action="copy">Copy Recipe</button>
@@ -473,7 +728,20 @@
   }
 
   function renderResults(recipeMatches) {
-    elements.recipeCount.textContent = `${recipeMatches.length} recipes`;
+    if (state.currentView === "allRecipes") {
+      renderAllRecipesLibrary(recipeMatches);
+      return;
+    }
+
+    const hasSelectedIngredients = state.selectedIngredients.size > 0;
+
+    if (!hasSelectedIngredients) {
+      elements.recipeCount.textContent = "Start with ingredients";
+      elements.recipeResults.innerHTML = "";
+      return;
+    }
+
+    elements.recipeCount.textContent = `${recipeMatches.length} matches`;
 
     if (!recipeMatches.length) {
       elements.recipeResults.innerHTML = `
@@ -492,19 +760,7 @@
       { key: "needMore", title: "Need More Items", items: recipeMatches.filter((recipe) => recipe.status === "needMore") }
     ];
 
-    const hasSelectedIngredients = state.selectedIngredients.size > 0;
-    const intro = hasSelectedIngredients
-      ? ""
-      : `
-        <div class="empty-card starter">
-          <p class="eyebrow">Browse</p>
-          <h2>Choose ingredients to unlock better matches.</h2>
-          <p>Recipes are still available below, sorted by time and difficulty.</p>
-        </div>
-      `;
-
     elements.recipeResults.innerHTML =
-      intro +
       groups
         .filter((group) => group.items.length)
         .map(
@@ -521,6 +777,45 @@
           `
         )
         .join("");
+  }
+
+  function renderAllRecipesLibrary(recipeMatches) {
+    const groupedByCountry = countries
+      .filter((country) => country.value !== "all")
+      .map((country) => ({
+        key: country.value,
+        title: country.label,
+        items: recipeMatches.filter((recipe) => recipe.country === country.value)
+      }))
+      .filter((group) => group.items.length);
+
+    elements.recipeCount.textContent = `${recipeMatches.length} recipes`;
+
+    elements.recipeResults.innerHTML = `
+      <section class="library-hero panel">
+        <div>
+          <p class="eyebrow">Recipe Library</p>
+          <h2>All recipes in Bite Fate</h2>
+          <p>Browse every saved recipe here. Your ingredient matcher stays separate on the first screen.</p>
+        </div>
+        <button class="btn ghost" type="button" data-action="back-to-finder">Back to Finder</button>
+      </section>
+      ${groupedByCountry
+        .map(
+          (group) => `
+            <section class="result-group" data-group="${escapeHtml(group.key)}">
+              <div class="section-title-row">
+                <h2>${escapeHtml(group.title)}</h2>
+                <span>${group.items.length}</span>
+              </div>
+              <div class="recipe-grid">
+                ${group.items.map(renderRecipeCard).join("")}
+              </div>
+            </section>
+          `
+        )
+        .join("")}
+    `;
   }
 
   function renderRecipeCard(recipe) {
@@ -543,6 +838,7 @@
           <span>${escapeHtml(recipe.difficulty)}</span>
           <span>${recipe.ingredients.length} items</span>
         </div>
+        ${renderNutritionGrid(recipe.nutrition, "compact")}
         <div class="match-line">
           <div class="match-track" aria-hidden="true">
             <span style="width: ${recipe.matchPercent}%"></span>
@@ -569,6 +865,13 @@
   }
 
   function renderStats(recipeMatches) {
+    if (state.currentView !== "allRecipes" && !state.selectedIngredients.size) {
+      elements.canMakeCount.textContent = "0";
+      elements.almostCount.textContent = "0";
+      elements.needMoreCount.textContent = "0";
+      return;
+    }
+
     elements.canMakeCount.textContent = recipeMatches.filter((recipe) => recipe.status === "canMake").length;
     elements.almostCount.textContent = recipeMatches.filter((recipe) => recipe.status === "almost").length;
     elements.needMoreCount.textContent = recipeMatches.filter((recipe) => recipe.status === "needMore").length;
@@ -576,6 +879,9 @@
 
   function renderRecipeDetail() {
     const recipe = getEnrichedRecipes().find((item) => item.id === state.activeRecipeId);
+    const shouldHideEmptyDetail = state.currentView === "finder" && !state.selectedIngredients.size;
+
+    elements.recipeDetailPanel.hidden = shouldHideEmptyDetail && !recipe;
 
     if (!recipe) {
       elements.recipeDetailPanel.innerHTML = `
@@ -588,18 +894,11 @@
       return;
     }
 
+    elements.recipeDetailPanel.hidden = false;
     const favorite = state.favoriteIds.has(recipe.id);
-    const ingredients = recipe.ingredients
-      .map((ingredient) => {
-        const isMissing = recipe.missingIngredients.includes(ingredient);
-        return `
-          <li class="${isMissing ? "is-missing" : "is-owned"}">
-            <span>${escapeHtml(formatIngredient(ingredient))}</span>
-            <small>${isMissing ? "Missing" : "Have"}</small>
-          </li>
-        `;
-      })
-      .join("");
+    const nutrition = recipe.nutrition || estimateNutrition(recipe);
+    const scaledIngredients = getScaledIngredients(recipe, state.servings);
+    const ingredients = renderIngredientAmountList(recipe, scaledIngredients);
 
     elements.recipeDetailPanel.innerHTML = `
       <div class="detail-header">
@@ -623,6 +922,14 @@
         ${renderTasteTags(recipe)}
       </div>
 
+      ${renderServingSelector()}
+
+      <section class="detail-section nutrition-section">
+        <h3>Nutrition estimate</h3>
+        ${renderNutritionGrid(nutrition)}
+        <p class="nutrition-note">Approximate per serving, based on common ingredient portions.</p>
+      </section>
+
       <div class="detail-actions">
         <button class="btn primary" type="button" data-detail-action="timer-start" data-id="${escapeHtml(recipe.id)}">
           Start ${recipe.time} Min Timer
@@ -635,17 +942,175 @@
       ${renderInlineTimer(recipe)}
 
       <section class="detail-section">
-        <h3>Ingredients</h3>
+        <h3>Exact ingredients for ${state.servings} ${state.servings === 1 ? "serving" : "servings"}</h3>
         <ul class="ingredient-detail-list">${ingredients}</ul>
       </section>
 
       <section class="detail-section">
-        <h3>Steps</h3>
-        <ol class="step-list">
-          ${recipe.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
-        </ol>
+        <h3>Detailed cooking procedure</h3>
+        ${renderDetailedProcedure(recipe, scaledIngredients)}
       </section>
     `;
+  }
+
+  function renderServingSelector() {
+    const options = [1, 2, 4, 6];
+
+    return `
+      <section class="serving-control" aria-label="Recipe quantity">
+        <div>
+          <p class="eyebrow">Quantity</p>
+          <h3>How many servings?</h3>
+        </div>
+        <div class="serving-buttons">
+          ${options
+            .map(
+              (servings) => `
+                <button class="mini-btn ${state.servings === servings ? "active" : ""}" type="button" data-detail-action="servings" data-servings="${servings}">
+                  ${servings}
+                </button>
+              `
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function getScaledIngredients(recipe, servings) {
+    return recipe.ingredients.map((ingredient) => {
+      const normalized = normalizeIngredient(ingredient);
+      const guide = ingredientAmountGuide[normalized] || { qty: 1, unit: "portion" };
+
+      return {
+        ingredient: normalized,
+        label: formatIngredient(normalized),
+        amount: formatAmount(guide.qty * servings, guide.unit),
+        isSpice: spiceIngredients.has(normalized)
+      };
+    });
+  }
+
+  function renderIngredientAmountList(recipe, scaledIngredients) {
+    return scaledIngredients
+      .map((item) => {
+        const isMissing = recipe.missingIngredients.includes(item.ingredient);
+
+        return `
+          <li class="${isMissing ? "is-missing" : "is-owned"}">
+            <span>${escapeHtml(item.label)}</span>
+            <strong>${escapeHtml(item.amount)}</strong>
+            <small>${isMissing ? "Missing" : "Have"}</small>
+          </li>
+        `;
+      })
+      .join("");
+  }
+
+  function renderDetailedProcedure(recipe, scaledIngredients) {
+    const prepItems = scaledIngredients
+      .filter((item) => !item.isSpice || ["salt", "green chili"].includes(item.ingredient))
+      .slice(0, 8);
+    const prepLine = prepItems.map(formatStepAmount).join(", ");
+    const measuredSteps = recipe.steps.map((step, index) => {
+      const stepItems = getStepIngredients(step, scaledIngredients, index);
+      const amountLine = stepItems.map(formatStepAmount).join(", ");
+
+      return `
+        <li>
+          <p>${escapeHtml(step)}</p>
+          ${amountLine ? `<small>Use: ${escapeHtml(amountLine)}.</small>` : ""}
+        </li>
+      `;
+    });
+
+    return `
+      <ol class="step-list detailed-steps">
+        <li>
+          <p>Measure everything for ${state.servings} ${state.servings === 1 ? "serving" : "servings"} before you heat the pan.</p>
+          <small>Start with: ${escapeHtml(prepLine)}.</small>
+        </li>
+        ${measuredSteps.join("")}
+      </ol>
+    `;
+  }
+
+  function getStepIngredients(step, scaledIngredients, index) {
+    const lowerStep = step.toLowerCase();
+    const matches = scaledIngredients.filter((item) => {
+      const words = item.ingredient.split(" ").filter((word) => word.length > 2);
+      return lowerStep.includes(item.ingredient) || words.some((word) => lowerStep.includes(word));
+    });
+
+    if (/heat|fry|brown|cook|toast|simmer/.test(lowerStep)) {
+      addStepIngredient(matches, scaledIngredients, "oil");
+      addStepIngredient(matches, scaledIngredients, "butter");
+    }
+
+    if (/season|salt|pepper|spice|masala|cumin|paprika|chili/.test(lowerStep)) {
+      scaledIngredients.filter((item) => item.isSpice).forEach((item) => addStepIngredient(matches, scaledIngredients, item.ingredient));
+    }
+
+    if (/marinate|yogurt|lemon/.test(lowerStep)) {
+      ["yogurt", "lemon", "garlic", "ginger", "salt", "pepper", "turmeric", "garam masala", "red chili powder"].forEach((ingredient) =>
+        addStepIngredient(matches, scaledIngredients, ingredient)
+      );
+    }
+
+    if (/serve|layer|rice|bread|tortilla/.test(lowerStep)) {
+      ["rice", "bread", "tortilla", "coriander", "mint", "lemon"].forEach((ingredient) =>
+        addStepIngredient(matches, scaledIngredients, ingredient)
+      );
+    }
+
+    if (!matches.length && index === 0) {
+      scaledIngredients.slice(0, 4).forEach((item) => matches.push(item));
+    }
+
+    return matches.slice(0, 7);
+  }
+
+  function addStepIngredient(matches, scaledIngredients, ingredient) {
+    const found = scaledIngredients.find((item) => item.ingredient === ingredient);
+
+    if (found && !matches.some((item) => item.ingredient === found.ingredient)) {
+      matches.push(found);
+    }
+  }
+
+  function formatStepAmount(item) {
+    return `${item.amount} ${item.label}`;
+  }
+
+  function formatAmount(value, unit) {
+    const pluralUnits = new Set(["egg", "slice", "piece", "medium", "clove", "pod", "leaf", "stalk", "portion"]);
+    const roundedValue = unit === "g" ? Math.round(value / 5) * 5 : value;
+    const label = formatQuantityNumber(roundedValue);
+    const finalUnit = pluralUnits.has(unit) && roundedValue !== 1 ? `${unit}s` : unit;
+
+    return `${label} ${finalUnit}`;
+  }
+
+  function formatQuantityNumber(value) {
+    const rounded = Math.round(value * 8) / 8;
+    const whole = Math.floor(rounded);
+    const fraction = rounded - whole;
+    const fractions = {
+      0.125: "1/8",
+      0.25: "1/4",
+      0.375: "3/8",
+      0.5: "1/2",
+      0.625: "5/8",
+      0.75: "3/4",
+      0.875: "7/8"
+    };
+
+    if (!fraction) {
+      return String(whole);
+    }
+
+    const fractionText = fractions[Number(fraction.toFixed(3))] || String(rounded);
+    return whole ? `${whole} ${fractionText}` : fractionText;
   }
 
   function renderInlineTimer(recipe) {
@@ -741,7 +1206,8 @@
         matchedIngredients,
         missingIngredients,
         matchPercent,
-        status
+        status,
+        nutrition: estimateNutrition(recipe)
       };
     });
   }
@@ -750,6 +1216,7 @@
     const query = state.recipeQuery;
 
     return getEnrichedRecipes()
+      .filter((recipe) => !state.selectedIngredients.size || recipe.matchedIngredients.length > 0)
       .filter((recipe) => state.countryFilter === "all" || recipe.country === state.countryFilter)
       .filter((recipe) => state.difficultyFilter === "all" || recipe.difficulty === state.difficultyFilter)
       .filter((recipe) => state.timeFilter === "all" || recipe.time <= Number(state.timeFilter))
@@ -791,6 +1258,16 @@
       });
   }
 
+  function getAllRecipesForLibrary() {
+    return getEnrichedRecipes().sort((a, b) => {
+      if (a.country !== b.country) {
+        return a.country.localeCompare(b.country);
+      }
+
+      return a.name.localeCompare(b.name);
+    });
+  }
+
   function handleIngredientClick(event) {
     const button = event.target.closest("[data-ingredient]");
 
@@ -819,6 +1296,7 @@
     }
 
     state.selectedIngredients.add(ingredient);
+    state.currentView = "finder";
     elements.customIngredientInput.value = "";
     saveSelectedIngredients();
     renderIngredientGroups();
@@ -843,6 +1321,15 @@
   }
 
   function handleModeClick(event) {
+    const actionButton = event.target.closest("[data-mode-action]");
+
+    if (actionButton && actionButton.dataset.modeAction === "more") {
+      state.showMoreModes = !state.showMoreModes;
+      renderModeFilters();
+      syncModeButtons();
+      return;
+    }
+
     const button = event.target.closest("[data-mode]");
 
     if (!button) {
@@ -862,6 +1349,15 @@
   }
 
   function handleTasteClick(event) {
+    const actionButton = event.target.closest("[data-taste-action]");
+
+    if (actionButton && actionButton.dataset.tasteAction === "more") {
+      state.showMoreTastes = !state.showMoreTastes;
+      renderTasteFilters();
+      syncTasteButtons();
+      return;
+    }
+
     const button = event.target.closest("[data-taste]");
 
     if (!button) {
@@ -895,6 +1391,16 @@
     if (actionButton.dataset.action === "shop") {
       addRecipeMissingToShopping(recipeId);
     }
+
+    if (actionButton.dataset.action === "focus-pantry") {
+      focusPantryStart();
+    }
+
+    if (actionButton.dataset.action === "back-to-finder") {
+      state.currentView = "finder";
+      renderResultsAndDetail();
+      scrollContentTop();
+    }
   }
 
   function handleRecipeDetailClick(event) {
@@ -913,6 +1419,11 @@
 
     if (action === "shop") {
       addRecipeMissingToShopping(recipeId);
+    }
+
+    if (action === "servings") {
+      state.servings = clampNumber(actionButton.dataset.servings, 1, 12, 2);
+      renderRecipeDetail();
     }
 
     if (action === "timer-start") {
@@ -1014,6 +1525,7 @@
 
   function clearSelectedIngredients() {
     state.selectedIngredients.clear();
+    state.currentView = "finder";
     saveSelectedIngredients();
     renderIngredientGroups();
     renderProducePicker();
@@ -1038,13 +1550,22 @@
   }
 
   function handleSurprise() {
-    if (hasAiAccess()) {
-      generateAiRecipe("surprise");
-      scrollAiPanelIntoView();
+    state.currentView = "finder";
+    renderResultsAndDetail();
+
+    if (!state.selectedIngredients.size) {
+      focusPantryStart();
       return;
     }
 
-    openRandomRecipe();
+    if (hasAiAccess()) {
+      generateAiRecipe("pantry");
+      return;
+    }
+
+    state.aiMessage = "Add a Gemini key, then use Generate From Pantry to create a recipe from your selected ingredients.";
+    renderAiPanel();
+    scrollAiPanelIntoView();
   }
 
   function openRandomRecipe() {
@@ -1063,6 +1584,41 @@
         behavior: "smooth",
         block: "start"
       });
+    });
+  }
+
+  function showAllRecipesScreen() {
+    state.currentView = state.currentView === "allRecipes" ? "finder" : "allRecipes";
+    renderResultsAndDetail();
+    scrollContentTop();
+  }
+
+  function syncViewButtons() {
+    elements.allRecipesButton.textContent = state.currentView === "allRecipes" ? "Back to Finder" : "All Recipes";
+    document.body.dataset.view = state.currentView;
+  }
+
+  function scrollContentTop() {
+    window.requestAnimationFrame(() => {
+      document.querySelector(".content-area").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  function focusPantryStart() {
+    window.requestAnimationFrame(() => {
+      document.querySelector(".pantry-panel").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+      document.querySelector(".pantry-panel").classList.add("pantry-pulse");
+      elements.customIngredientInput.focus({ preventScroll: true });
+
+      window.setTimeout(() => {
+        document.querySelector(".pantry-panel").classList.remove("pantry-pulse");
+      }, 1400);
     });
   }
 
@@ -1175,6 +1731,7 @@
       state.selectedIngredients.add(normalized);
     }
 
+    state.currentView = "finder";
     saveSelectedIngredients();
     renderIngredientGroups();
     renderProducePicker();
@@ -1283,11 +1840,18 @@ Use this exact shape:
   "taste": "Spicy",
   "ingredients": ["ingredient 1", "ingredient 2"],
   "missingIngredients": ["missing item"],
+  "nutrition": {
+    "calories": 420,
+    "protein": 24,
+    "fat": 16,
+    "carbs": 45,
+    "sugar": 8
+  },
   "steps": ["step 1", "step 2", "step 3"],
   "tips": ["tip 1", "tip 2"]
 }
 
-Keep ingredients lowercase. Keep steps beginner-friendly. Do not include unsafe food advice.
+Nutrition is an approximate per-serving estimate. Keep ingredients lowercase. Keep steps beginner-friendly. Do not include unsafe food advice.
     `.trim();
   }
 
@@ -1384,21 +1948,25 @@ Keep ingredients lowercase. Keep steps beginner-friendly. Do not include unsafe 
   function normalizeAiRecipe(recipe) {
     const selected = Array.from(state.selectedIngredients);
     const ingredients = cleanList(recipe.ingredients).slice(0, 12);
+    const normalizedIngredients = ingredients.length ? ingredients : selected;
     const missingIngredients = cleanList(recipe.missingIngredients)
       .filter((ingredient) => !selected.includes(normalizeIngredient(ingredient)))
       .slice(0, 5);
     const steps = cleanList(recipe.steps).slice(0, 8);
     const tips = cleanList(recipe.tips).slice(0, 4);
+    const time = clampNumber(recipe.time, 5, 90, 25);
+    const fallbackNutrition = estimateNutrition({ ingredients: normalizedIngredients, time });
 
     return {
       name: String(recipe.name || "AI Pantry Recipe").slice(0, 80),
       country: String(recipe.country || state.countryFilter || "Global").slice(0, 40),
       shortIntro: String(recipe.shortIntro || "A fresh recipe generated from your pantry.").slice(0, 180),
-      time: clampNumber(recipe.time, 5, 90, 25),
+      time,
       difficulty: ["Easy", "Medium", "Hard"].includes(recipe.difficulty) ? recipe.difficulty : "Easy",
       taste: String(recipe.taste || "Savory").slice(0, 30),
-      ingredients: ingredients.length ? ingredients : selected,
+      ingredients: normalizedIngredients,
       missingIngredients,
+      nutrition: normalizeNutrition(recipe.nutrition, fallbackNutrition),
       steps: steps.length ? steps : ["Prepare the ingredients.", "Cook everything until done.", "Taste and adjust seasoning."],
       tips: tips.length ? tips : ["Use what you have and adjust seasoning slowly."]
     };
@@ -1420,6 +1988,18 @@ Keep ingredients lowercase. Keep steps beginner-friendly. Do not include unsafe 
     return Math.min(max, Math.max(min, Math.round(number)));
   }
 
+  function normalizeNutrition(value, fallback) {
+    const nutrition = value && typeof value === "object" ? value : {};
+
+    return {
+      calories: clampNumber(nutrition.calories, 0, 2000, fallback.calories),
+      protein: clampNumber(nutrition.protein, 0, 200, fallback.protein),
+      fat: clampNumber(nutrition.fat ?? nutrition.fats, 0, 200, fallback.fat),
+      carbs: clampNumber(nutrition.carbs ?? nutrition.carbohydrates, 0, 250, fallback.carbs),
+      sugar: clampNumber(nutrition.sugar, 0, 150, fallback.sugar)
+    };
+  }
+
   function copyAiRecipe() {
     const recipe = state.aiRecipe;
 
@@ -1427,9 +2007,17 @@ Keep ingredients lowercase. Keep steps beginner-friendly. Do not include unsafe 
       return;
     }
 
+    const nutrition = recipe.nutrition || estimateNutrition(recipe);
     const text = [
       recipe.name,
       `${recipe.time} min | ${recipe.difficulty} | ${recipe.taste}`,
+      "",
+      "Nutrition estimate per serving:",
+      `Calories: ${nutrition.calories} kcal`,
+      `Protein: ${nutrition.protein} g`,
+      `Fat: ${nutrition.fat} g`,
+      `Carbs: ${nutrition.carbs} g`,
+      `Sugar: ${nutrition.sugar} g`,
       "",
       "Ingredients:",
       ...recipe.ingredients.map((ingredient) => `- ${formatIngredient(ingredient)}`),
@@ -1563,6 +2151,56 @@ Keep ingredients lowercase. Keep steps beginner-friendly. Do not include unsafe 
     return visiblePreferences
       .map((preference) => `<span class="taste-tag">${escapeHtml(preference.label)}</span>`)
       .join("");
+  }
+
+  function renderNutritionGrid(nutrition, variant) {
+    const items = [
+      ["Calories", `${nutrition.calories}`, "kcal"],
+      ["Protein", `${nutrition.protein}`, "g"],
+      ["Fat", `${nutrition.fat}`, "g"],
+      ["Carbs", `${nutrition.carbs}`, "g"],
+      ["Sugar", `${nutrition.sugar}`, "g"]
+    ];
+
+    return `
+      <div class="nutrition-grid ${variant === "compact" ? "compact" : ""}">
+        ${items
+          .map(
+            ([label, value, unit]) => `
+              <span class="nutrition-chip">
+                <small>${label}</small>
+                <strong>${value}<em>${unit}</em></strong>
+              </span>
+            `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function estimateNutrition(recipe) {
+    const totals = recipe.ingredients.reduce(
+      (sum, ingredient) => {
+        const nutrition = nutritionLookup[normalizeIngredient(ingredient)] || { calories: 18, protein: 0, fat: 0, carbs: 3, sugar: 1 };
+
+        sum.calories += nutrition.calories;
+        sum.protein += nutrition.protein;
+        sum.fat += nutrition.fat;
+        sum.carbs += nutrition.carbs;
+        sum.sugar += nutrition.sugar;
+        return sum;
+      },
+      { calories: 0, protein: 0, fat: 0, carbs: 0, sugar: 0 }
+    );
+    const servings = recipe.ingredients.length >= 10 || recipe.time >= 35 ? 3 : 2;
+
+    return {
+      calories: Math.round(totals.calories / servings),
+      protein: Math.round(totals.protein / servings),
+      fat: Math.round(totals.fat / servings),
+      carbs: Math.round(totals.carbs / servings),
+      sugar: Math.round(totals.sugar / servings)
+    };
   }
 
   function formatTime(seconds) {

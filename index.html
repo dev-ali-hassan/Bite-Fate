@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bite Fate | Recipe Finder</title>
-    <link rel="icon" href="assets/bite-fate-logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/bite-fate-logo.png" type="image/png" />
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/data.js" defer></script>
     <script src="js/app.js" defer></script>
@@ -14,7 +14,7 @@
       <header class="topbar">
         <a class="brand" href="#" aria-label="Bite Fate home">
           <span class="brand-mark" aria-hidden="true">
-            <img src="assets/bite-fate-logo.svg" alt="" />
+            <img src="assets/bite-fate-logo.png" alt="" />
           </span>
           <span>
             <span class="brand-title">Bite Fate</span>
@@ -37,8 +37,11 @@
         </section>
 
         <div class="topbar-actions">
-          <button class="btn secondary" id="surpriseButton" type="button">Surprise Me</button>
-          <button class="btn ghost" id="clearIngredientsButton" type="button">Clear Pantry</button>
+          <button class="btn secondary create-recipe-btn" id="surpriseButton" type="button">
+            <span>Create Recipe</span>
+            <small>Start with your pantry</small>
+          </button>
+          <button class="btn ghost" id="allRecipesButton" type="button">All Recipes</button>
         </div>
       </header>
 
@@ -48,8 +51,12 @@
             <div>
               <p class="eyebrow">Pantry</p>
               <h1>Ingredients</h1>
+              <p class="pantry-guide">Start here: choose what you already have.</p>
             </div>
-            <span class="count-pill" id="selectedCount">0 selected</span>
+            <div class="pantry-actions">
+              <span class="count-pill" id="selectedCount">0 selected</span>
+              <button class="btn ghost" id="clearIngredientsButton" type="button">Clear Pantry</button>
+            </div>
           </div>
 
           <div class="add-ingredient" id="customIngredientForm">
@@ -133,7 +140,10 @@
               <div class="taste-strip" id="tasteFilters" aria-label="Taste preference filters"></div>
             </div>
 
-            <div class="mode-strip" id="modeFilters" aria-label="Cooking mode filters"></div>
+            <div class="mode-section">
+              <p class="filter-heading">Cooking Style</p>
+              <div class="mode-strip" id="modeFilters" aria-label="Cooking style filters"></div>
+            </div>
           </section>
 
           <section class="stats-grid" aria-label="Recipe match summary">
