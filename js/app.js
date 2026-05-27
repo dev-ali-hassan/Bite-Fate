@@ -318,6 +318,7 @@
     countryFilter: document.getElementById("countryFilter"),
     difficultyFilter: document.getElementById("difficultyFilter"),
     timeFilter: document.getElementById("timeFilter"),
+    ovenFilter: document.getElementById("ovenFilter"),
     recipeSearch: document.getElementById("recipeSearch"),
     recipeResults: document.getElementById("recipeResults"),
     recipeCount: document.getElementById("recipeCount"),
@@ -357,6 +358,7 @@
     producePickerOpen: false,
     ingredientQuery: "",
     recipeQuery: "",
+    recipeRequest: "",
     countryFilter: localStorage.getItem(STORAGE_KEYS.country) || "all",
     activeTaste: getSavedTastePreference(),
     showMoreModes: false,
@@ -366,6 +368,7 @@
     servings: 2,
     difficultyFilter: "all",
     timeFilter: "all",
+    ovenFilter: "all",
     aiKey: savedGeminiKey,
     aiSource: savedGeminiKey ? "browser" : "none",
     aiBackendReady: false,
@@ -455,9 +458,28 @@
       renderResultsAndDetail();
     });
 
-    elements.recipeSearch.addEventListener("input", (event) => {
-      state.recipeQuery = event.target.value.trim().toLowerCase();
+    elements.ovenFilter.addEventListener("change", (event) => {
+      state.ovenFilter = event.target.value;
       renderResultsAndDetail();
+    });
+
+    elements.recipeSearch.addEventListener("input", (event) => {
+      updateRecipeSearch(event.target.value, { clearAiRecipe: true });
+      renderResultsAndDetail();
+      renderAiPanel();
+    });
+
+    elements.recipeSearch.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && state.selectedIngredients.size) {
+        event.preventDefault();
+        startCookingFlow();
+      }
+    });
+
+    elements.recipeSearch.addEventListener("search", (event) => {
+      updateRecipeSearch(event.target.value, { clearAiRecipe: true });
+      renderResultsAndDetail();
+      renderAiPanel();
     });
 
     elements.removeCustomButton.addEventListener("click", removeCustomIngredients);
@@ -495,6 +517,28 @@
     renderResults(recipesWithMatches);
     renderRecipeDetail();
     syncViewButtons();
+  }
+
+  function updateRecipeSearch(value, options = {}) {
+    const rawValue = String(value || "");
+    const request = rawValue.trim();
+    const isDesiredSearch = options.desired !== false;
+    const previousRequest = state.recipeRequest;
+
+    state.recipeQuery = request.toLowerCase();
+
+    if (isDesiredSearch) {
+      state.recipeRequest = request;
+
+      if (options.clearAiRecipe && previousRequest !== request) {
+        state.aiRecipe = null;
+        state.aiMessage = "";
+      }
+    }
+
+    if (options.syncInput !== false) {
+      elements.recipeSearch.value = rawValue;
+    }
   }
 
   function renderFlow() {
@@ -620,8 +664,10 @@
 
     if (!hasAccess) {
       elements.aiHelperText.textContent = "Add your Gemini key in the header to create fresh recipes from your pantry.";
+    } else if (selectedCount && state.recipeRequest) {
+      elements.aiHelperText.textContent = `AI Chef will create ${state.recipeRequest} with your selected pantry ingredients and style choices.`;
     } else if (selectedCount) {
-      elements.aiHelperText.textContent = "AI will use your selected pantry ingredients, country focus, taste preference, and cooking modes.";
+      elements.aiHelperText.textContent = "AI Chef will use your selected pantry ingredients, country focus, taste preference, and cooking modes.";
     } else {
       elements.aiHelperText.textContent = "Select ingredients, choose your style, then cook your recipe.";
     }
@@ -860,9 +906,27 @@
       return;
     }
 
-    elements.recipeCount.textContent = `${recipeMatches.length} matches`;
+    const aiAvailableCount = getAiAvailableRecipeCount();
+    const totalAvailable = recipeMatches.length + aiAvailableCount;
+    elements.recipeCount.textContent = aiAvailableCount ? `${totalAvailable} available` : `${recipeMatches.length} matches`;
 
     if (!recipeMatches.length) {
+      if (aiAvailableCount) {
+        if (state.aiRecipe) {
+          elements.recipeResults.innerHTML = "";
+          return;
+        }
+
+        elements.recipeResults.innerHTML = `
+          <div class="empty-card">
+            <p class="eyebrow">AI Recipe Available</p>
+            <h2>1 AI recipe available</h2>
+            <p>Click Cook My Recipe to create it from your selected ingredients.</p>
+          </div>
+        `;
+        return;
+      }
+
       elements.recipeResults.innerHTML = `
         <div class="empty-card">
           <p class="eyebrow">No matches</p>
@@ -1086,7 +1150,7 @@
         <ul class="ingredient-detail-list">${ingredients}</ul>
       </section>
 
-      <section class="detail-section">
+      <section class="detail-section recipe-steps-section">
         <h3>Easy Cooking Steps</h3>
         ${renderDetailedProcedure(recipe, scaledIngredients)}
       </section>
@@ -1158,17 +1222,19 @@
 
       return `
         <li>
+          <span class="step-kicker">Step ${index + 1}</span>
           <p>${escapeHtml(formatInstruction(step))}</p>
-          ${amountLine ? `<small>Use ${escapeHtml(amountLine)}.</small>` : ""}
+          ${amountLine ? `<small><span>Use</span> ${escapeHtml(amountLine)}.</small>` : ""}
         </li>
       `;
     });
 
     return `
       <ol class="step-list detailed-steps">
-        <li>
+        <li class="prep-step">
+          <span class="step-kicker">Prep</span>
           <p>Measure everything for ${state.servings} ${state.servings === 1 ? "serving" : "servings"} before you heat the pan.</p>
-          <small>Start with ${escapeHtml(prepLine)}.</small>
+          <small><span>Start with</span> ${escapeHtml(prepLine)}.</small>
         </li>
         ${measuredSteps.join("")}
       </ol>
@@ -1356,10 +1422,21 @@
     const query = state.recipeQuery;
 
     return getEnrichedRecipes()
-      .filter((recipe) => !state.selectedIngredients.size || recipe.matchedIngredients.length > 0)
+      .filter(recipeUsesSelectedIngredients)
       .filter((recipe) => state.countryFilter === "all" || recipe.country === state.countryFilter)
       .filter((recipe) => state.difficultyFilter === "all" || recipe.difficulty === state.difficultyFilter)
       .filter((recipe) => state.timeFilter === "all" || recipe.time <= Number(state.timeFilter))
+      .filter((recipe) => {
+        if (state.ovenFilter === "oven") {
+          return recipeNeedsOven(recipe);
+        }
+
+        if (state.ovenFilter === "no-oven") {
+          return !recipeNeedsOven(recipe);
+        }
+
+        return true;
+      })
       .filter((recipe) => Array.from(state.activeModes).every((modeId) => {
         const mode = modes.find((item) => item.id === modeId);
         return mode ? mode.test(recipe) : true;
@@ -1388,6 +1465,22 @@
       });
   }
 
+  function recipeUsesSelectedIngredients(recipe) {
+    if (!state.selectedIngredients.size) {
+      return true;
+    }
+
+    if (!recipe.matchedIngredients.length) {
+      return false;
+    }
+
+    if (!recipe.missingIngredients.length) {
+      return true;
+    }
+
+    return recipe.matchPercent >= 35 || recipe.matchedIngredients.length >= 3;
+  }
+
   function getRecipesForCurrentView() {
     if (state.currentView === "allRecipes") {
       return getAllRecipesForLibrary();
@@ -1398,6 +1491,14 @@
     }
 
     return getFilteredRecipes();
+  }
+
+  function getAiAvailableRecipeCount() {
+    if (state.currentView !== "finder" || !state.selectedIngredients.size) {
+      return 0;
+    }
+
+    return state.aiRecipe || hasAiAccess() ? 1 : 0;
   }
 
   function getAllRecipesForLibrary() {
@@ -1437,6 +1538,13 @@
       ...tasteLabels,
       ...recipe.ingredients
     ].join(" ").toLowerCase();
+  }
+
+  function recipeNeedsOven(recipe) {
+    const tags = recipe.tags || [];
+    const steps = recipe.steps || [];
+
+    return tags.includes("oven") || steps.some((step) => /\boven\b|\bbake\b|\bbaked\b|\broast\b|\broasted\b/i.test(step));
   }
 
   function handleIngredientClick(event) {
@@ -1605,8 +1713,7 @@
     if (actionButton.dataset.action === "back-to-finder") {
       state.currentView = "finder";
       state.flowStep = state.selectedIngredients.size ? "results" : "ingredients";
-      state.recipeQuery = "";
-      elements.recipeSearch.value = "";
+      updateRecipeSearch("");
       renderResultsAndDetail();
       renderFlow();
       scrollContentTop();
@@ -1618,9 +1725,9 @@
       return;
     }
 
-    state.recipeQuery = event.target.value.trim().toLowerCase();
-    elements.recipeSearch.value = event.target.value;
+    updateRecipeSearch(event.target.value, { clearAiRecipe: true, syncInput: true });
     renderResultsAndDetail();
+    renderAiPanel();
   }
 
   function handleRecipeDetailClick(event) {
@@ -1922,6 +2029,7 @@
 
     renderAiAccess();
     renderAiPanel();
+    renderResultsAndDetail();
     renderFlow();
   }
 
@@ -1930,6 +2038,7 @@
     state.aiSource = state.aiKey ? "browser" : "none";
     renderAiAccess();
     renderAiPanel();
+    renderResultsAndDetail();
     renderFlow();
   }
 
@@ -1948,6 +2057,7 @@
     state.aiMessage = "";
     renderAiAccess();
     renderAiPanel();
+    renderResultsAndDetail();
     renderFlow();
   }
 
@@ -1959,6 +2069,7 @@
     state.aiMessage = "";
     renderAiAccess();
     renderAiPanel();
+    renderResultsAndDetail();
     renderFlow();
   }
 
@@ -2098,19 +2209,27 @@
     const countryFocus = state.countryFilter === "all" ? "any country" : state.countryFilter;
     const difficulty = state.difficultyFilter === "all" ? "any difficulty" : state.difficultyFilter;
     const cookTime = state.timeFilter === "all" ? "flexible" : `${state.timeFilter} minutes or less`;
+    const ovenUse = state.ovenFilter === "oven" ? "must use an oven" : state.ovenFilter === "no-oven" ? "must not require an oven" : "any method";
+    const desiredRecipe = state.recipeRequest.trim();
+    const generationStyle = desiredRecipe
+      ? `requested recipe from search: ${desiredRecipe}`
+      : mode === "surprise" ? "creative surprise, still realistic for home cooking" : "best pantry match";
 
     return `
 You are the AI chef inside a recipe app called Bite Fate.
 Create one original, practical recipe from the user's guided choices.
 Use every choice below as useful context. Make the selected pantry ingredients the main idea, and only add up to 3 missing common ingredients if needed.
+If the user searched for a desired recipe, create that specific recipe or the closest realistic home-cook version of it. Do not ignore the searched recipe name.
 The recipe should feel personal, beginner-friendly, and realistic for home cooking.
 
 User data from the app:
 - Selected pantry ingredients: ${ingredientPool.join(", ")}
-- Generation style: ${mode === "surprise" ? "creative surprise, still realistic for home cooking" : "best pantry match"}
+- Desired recipe from search box: ${desiredRecipe || "none"}
+- Generation style: ${generationStyle}
 - Country focus: ${countryFocus}
 - Difficulty preference: ${difficulty}
 - Cook time preference: ${cookTime}
+- Oven preference: ${ovenUse}
 - Taste preference: ${tastePreference && tastePreference.id !== "all" ? tastePreference.label : "any taste"}
 - Cooking modes: ${activeModeLabels.length ? activeModeLabels.join(", ") : "none selected"}
 
@@ -2137,6 +2256,7 @@ Use this exact shape:
 }
 
 Nutrition is an approximate per-serving estimate. Keep ingredients lowercase. Keep each step beginner-friendly, start every step sentence with a capital letter, and include useful cooking details like heat level, order, texture cues, and when to add seasoning. Do not include unsafe food advice.
+When a desired recipe is provided, make the JSON "name" clearly match that requested dish and adapt it around the selected pantry ingredients.
     `.trim();
   }
 

@@ -1656,24 +1656,118 @@ input::placeholder {
 }
 
 .step-list {
-  padding-left: 20px;
   color: var(--ink);
+  list-style: none;
 }
 
-.step-list li {
-  margin-bottom: 8px;
-  line-height: 1.5;
+.recipe-steps-section {
+  border-top-color: rgba(123, 84, 27, 0.28);
+}
+
+.recipe-steps-section h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--green-dark);
+}
+
+.recipe-steps-section h3::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(240, 213, 116, 0.22);
+}
+
+.detailed-steps {
+  display: grid;
+  gap: 10px;
+  counter-reset: recipe-step;
+}
+
+.detailed-steps li {
+  position: relative;
+  min-height: 88px;
+  padding: 15px 16px 15px 74px;
+  border: 1px solid rgba(217, 200, 146, 0.92);
+  border-left: 5px solid var(--gold);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.96), rgba(248, 233, 182, 0.36)),
+    var(--surface-strong);
+  box-shadow: 0 10px 24px rgba(36, 23, 6, 0.07);
+  line-height: 1.48;
+  counter-increment: recipe-step;
+}
+
+.detailed-steps li::before {
+  content: counter(recipe-step);
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-dark), var(--teal));
+  color: #fff6df;
+  font-size: 1rem;
+  font-weight: 950;
+  box-shadow: 0 8px 18px rgba(36, 23, 6, 0.16);
+}
+
+.detailed-steps .prep-step {
+  border-left-color: var(--green-dark);
+  background:
+    linear-gradient(135deg, rgba(244, 230, 187, 0.78), rgba(255, 250, 240, 0.98)),
+    var(--surface-strong);
+}
+
+.detailed-steps .prep-step::before {
+  content: "\2713";
+  background: linear-gradient(135deg, var(--gold), #c4902c);
 }
 
 .detailed-steps p {
-  margin-bottom: 4px;
+  margin: 2px 0 8px;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 850;
 }
 
 .detailed-steps small {
-  display: block;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(123, 84, 27, 0.2);
+  border-radius: var(--radius);
+  background: rgba(244, 230, 187, 0.58);
   color: var(--green-dark);
   font-weight: 850;
-  line-height: 1.45;
+  line-height: 1.35;
+}
+
+.detailed-steps small span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.step-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .list-panel,

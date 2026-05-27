@@ -38,6 +38,10 @@ const BITE_FATE_DATA = {
       "leek",
       "curry leaves",
       "fenugreek leaves",
+      "kimchi",
+      "bean sprouts",
+      "bok choy",
+      "nori",
       "garlic",
       "ginger",
       "green chili",
@@ -129,8 +133,14 @@ const BITE_FATE_DATA = {
       "kashmiri chili",
       "kasuri methi",
       "mustard oil",
+      "sesame oil",
       "soy sauce",
-      "vinegar"
+      "vinegar",
+      "rice vinegar",
+      "gochujang",
+      "miso",
+      "oyster sauce",
+      "hoisin sauce"
     ],
     Sweet: [
       "honey",
@@ -176,6 +186,8 @@ const BITE_FATE_DATA = {
     { value: "United States", label: "United States" },
     { value: "India", label: "India" },
     { value: "Middle East", label: "Middle East" },
+    { value: "Dubai", label: "Dubai" },
+    { value: "Saudi Arabia", label: "Saudi Arabia" },
     { value: "Mexico", label: "Mexico" },
     { value: "Italy", label: "Italy" },
     { value: "Japan", label: "Japan" },
@@ -1842,13 +1854,13 @@ const BITE_FATE_DATA = {
       ingredients: ["chicken", "yogurt", "lemon", "garlic", "ginger", "tandoori masala", "kashmiri chili", "oil", "salt"],
       time: 45,
       difficulty: "Medium",
-      tags: ["premium", "spicy", "professional"],
+      tags: ["premium", "spicy", "professional", "oven"],
       steps: [
         "Cut shallow slits into the chicken.",
         "Mix yogurt, lemon, garlic, ginger, tandoori masala, kashmiri chili, oil, and salt.",
         "Coat chicken well and rest it for at least 15 minutes.",
-        "Cook on a hot pan or grill until browned.",
-        "Cover briefly so the chicken cooks through.",
+        "Place chicken on a tray and bake in a hot oven at 220 C until browned.",
+        "Turn once and bake until the chicken is fully cooked.",
         "Serve with lemon and yogurt."
       ]
     },
@@ -2498,10 +2510,11 @@ const BITE_FATE_DATA = {
       ingredients: ["chicken", "potatoes", "yogurt", "lemon", "garlic", "oil", "salt", "pepper"],
       time: 32,
       difficulty: "Medium",
-      tags: ["healthy", "premium", "dinner"],
+      tags: ["healthy", "premium", "dinner", "oven"],
       steps: [
         "Season chicken and potatoes with garlic, lemon, oil, salt, and pepper.",
-        "Cook together in a covered pan until tender.",
+        "Spread chicken and potatoes on a baking tray.",
+        "Bake in a hot oven at 210 C until the chicken is cooked and the potatoes are tender.",
         "Stir yogurt with lemon and salt.",
         "Serve with yogurt sauce."
       ]
@@ -2724,13 +2737,13 @@ const BITE_FATE_DATA = {
       ingredients: ["chicken", "wheat flour", "yogurt", "mozzarella", "tomato", "onion", "bell pepper", "tandoori masala", "garlic", "oil", "salt"],
       time: 35,
       difficulty: "Medium",
-      tags: ["premium", "professional", "dinner", "spicy"],
+      tags: ["premium", "professional", "dinner", "spicy", "oven"],
       steps: [
         "Marinate chicken with yogurt, tandoori masala, garlic, oil, and salt.",
         "Cook the chicken on medium heat until browned and fully cooked, then slice it small.",
-        "Make a quick pizza base with wheat flour, salt, oil, and water, then press it into an oiled pan.",
+        "Make a quick pizza base with wheat flour, salt, oil, and water, then press it onto an oiled baking tray.",
         "Spread tomato sauce on the base and add chicken, onion, bell pepper, and mozzarella.",
-        "Cover and cook on low heat until the base is crisp and the cheese is melted."
+        "Bake in a hot oven at 220 C until the crust is crisp and the cheese is melted."
       ]
     },
     {
@@ -2740,13 +2753,13 @@ const BITE_FATE_DATA = {
       ingredients: ["ground beef", "wheat flour", "cheese", "tomato", "onion", "garlic", "ginger", "green chili", "cumin", "oil", "salt"],
       time: 34,
       difficulty: "Medium",
-      tags: ["premium", "dinner", "spicy", "crispy"],
+      tags: ["premium", "dinner", "spicy", "crispy", "oven"],
       steps: [
         "Cook onion, garlic, and ginger in oil until fragrant.",
         "Add ground beef, cumin, green chili, and salt, then cook until the beef is browned and dry.",
-        "Prepare a thin pan pizza base with wheat flour, oil, salt, and water.",
+        "Prepare a thin pizza base with wheat flour, oil, salt, and water.",
         "Spread tomato over the base, add keema, and cover with cheese.",
-        "Cook covered on low heat until the base is crisp and the cheese is melted."
+        "Bake in a hot oven at 220 C until the base is crisp and the cheese is melted."
       ]
     },
     {
@@ -2756,13 +2769,13 @@ const BITE_FATE_DATA = {
       ingredients: ["paneer", "wheat flour", "yogurt", "mozzarella", "tomato", "bell pepper", "onion", "tandoori masala", "oil", "salt"],
       time: 32,
       difficulty: "Medium",
-      tags: ["premium", "vegetarian", "spicy", "professional"],
+      tags: ["premium", "vegetarian", "spicy", "professional", "oven"],
       steps: [
         "Coat paneer, bell pepper, and onion with yogurt, tandoori masala, oil, and salt.",
         "Cook the paneer mixture for 4 minutes so the edges get lightly charred.",
-        "Press a simple wheat flour dough into an oiled pan.",
+        "Press a simple wheat flour dough onto an oiled baking tray.",
         "Spread tomato sauce, add the paneer topping, and sprinkle mozzarella.",
-        "Cover and cook on low heat until the crust is cooked and the cheese melts."
+        "Bake in a hot oven at 220 C until the crust is cooked and the cheese melts."
       ]
     },
     {
@@ -2772,13 +2785,13 @@ const BITE_FATE_DATA = {
       ingredients: ["mushrooms", "wheat flour", "mozzarella", "tomato", "garlic", "oregano", "butter", "oil", "salt", "pepper"],
       time: 30,
       difficulty: "Medium",
-      tags: ["premium", "dinner", "crispy"],
+      tags: ["premium", "dinner", "crispy", "oven"],
       steps: [
         "Cook mushrooms in butter with garlic, salt, and pepper until their moisture dries.",
         "Make a soft dough with wheat flour, oil, salt, and water.",
-        "Press the dough into a pan and cook one side until lightly firm.",
+        "Press the dough onto an oiled baking tray.",
         "Add tomato sauce, mushrooms, oregano, and mozzarella.",
-        "Cover and cook until the base is crisp and the cheese is bubbling."
+        "Bake in a hot oven at 220 C until the base is crisp and the cheese is bubbling."
       ]
     },
     {
@@ -3579,6 +3592,1750 @@ const BITE_FATE_DATA = {
         "Add the cheese mixture on top.",
         "Toast in a covered pan until the bread is crisp and the cheese melts.",
         "Cut into triangles and serve hot."
+      ]
+    },
+    {
+      id: "us-bbq-chicken-sandwich",
+      name: "BBQ Chicken Sandwich",
+      country: "United States",
+      ingredients: ["chicken", "bread", "cabbage", "onion", "tomato", "paprika", "garlic", "butter", "salt", "pepper"],
+      time: 24,
+      difficulty: "Easy",
+      tags: ["quick", "dinner", "premium", "comfort"],
+      steps: [
+        "Season chicken with paprika, garlic, salt, and pepper.",
+        "Cook chicken in butter until browned and fully cooked.",
+        "Shred or slice the chicken while it is warm.",
+        "Toast bread lightly in the same pan.",
+        "Fill bread with chicken, cabbage, onion, and tomato."
+      ]
+    },
+    {
+      id: "us-buffalo-chicken-wrap",
+      name: "Buffalo Chicken Wrap",
+      country: "United States",
+      ingredients: ["chicken", "tortilla", "lettuce", "cheese", "yogurt", "garlic", "paprika", "butter", "salt", "pepper"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["quick", "premium", "spicy", "dinner"],
+      steps: [
+        "Cook chicken with paprika, salt, and pepper until fully cooked.",
+        "Melt butter with garlic and toss the chicken in it.",
+        "Mix yogurt with a pinch of salt for a quick creamy sauce.",
+        "Warm tortilla and add lettuce, chicken, cheese, and sauce.",
+        "Roll tightly and toast for 1 minute if you want it crisp."
+      ]
+    },
+    {
+      id: "us-mac-and-cheese-skillet",
+      name: "Mac and Cheese Skillet",
+      country: "United States",
+      ingredients: ["pasta", "cheese", "milk", "butter", "garlic", "salt", "pepper"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["quick", "cheap", "student", "creamy", "comfort"],
+      steps: [
+        "Boil pasta until tender and save a little pasta water.",
+        "Melt butter in a pan and cook garlic for 20 seconds.",
+        "Add milk, cheese, salt, and pepper.",
+        "Stir until the sauce becomes smooth.",
+        "Add pasta and a splash of pasta water until creamy."
+      ]
+    },
+    {
+      id: "us-chili-cheese-fries",
+      name: "Chili Cheese Fries",
+      country: "United States",
+      ingredients: ["potatoes", "ground beef", "cheese", "tomato", "onion", "garlic", "cumin", "paprika", "oil", "salt"],
+      time: 34,
+      difficulty: "Medium",
+      tags: ["junk", "premium", "spicy", "crispy", "dinner"],
+      steps: [
+        "Cut potatoes into fries and cook in oil until crisp.",
+        "Cook onion and garlic in a pan until soft.",
+        "Add ground beef, cumin, paprika, and salt, then brown it well.",
+        "Add tomato and simmer until thick.",
+        "Spoon chili over fries and top with cheese."
+      ]
+    },
+    {
+      id: "us-breakfast-egg-potato-hash",
+      name: "Breakfast Egg Potato Hash",
+      country: "United States",
+      ingredients: ["egg", "potatoes", "onion", "bell pepper", "cheese", "butter", "salt", "pepper"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["breakfast", "quick", "student", "comfort"],
+      steps: [
+        "Dice potatoes small so they cook quickly.",
+        "Cook potatoes in butter with salt and pepper until browned.",
+        "Add onion and bell pepper and cook until soft.",
+        "Crack eggs into the pan and cook until set.",
+        "Finish with cheese on top."
+      ]
+    },
+    {
+      id: "us-philly-cheesesteak-skillet",
+      name: "Philly Cheesesteak Skillet",
+      country: "United States",
+      ingredients: ["beef", "bread", "cheese", "bell pepper", "onion", "garlic", "butter", "salt", "pepper"],
+      time: 24,
+      difficulty: "Medium",
+      tags: ["premium", "dinner", "quick", "comfort"],
+      steps: [
+        "Slice beef thinly and season with salt and pepper.",
+        "Cook onion, bell pepper, and garlic in butter until soft.",
+        "Add beef and cook quickly until browned.",
+        "Top with cheese and cover until melted.",
+        "Serve in toasted bread or as a skillet bowl."
+      ]
+    },
+    {
+      id: "us-chicken-caesar-wrap",
+      name: "Chicken Caesar Wrap",
+      country: "United States",
+      ingredients: ["chicken", "tortilla", "lettuce", "parmesan", "yogurt", "garlic", "lemon", "salt", "pepper"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["quick", "healthy", "premium", "student"],
+      steps: [
+        "Season chicken with salt and pepper.",
+        "Cook chicken until browned and fully cooked.",
+        "Mix yogurt, garlic, lemon, parmesan, salt, and pepper.",
+        "Warm tortilla and add lettuce, chicken, and sauce.",
+        "Roll tightly and cut in half."
+      ]
+    },
+    {
+      id: "us-sloppy-joe-toast",
+      name: "Sloppy Joe Toast",
+      country: "United States",
+      ingredients: ["ground beef", "bread", "tomato", "onion", "garlic", "paprika", "cheese", "oil", "salt", "pepper"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["quick", "student", "comfort", "dinner"],
+      steps: [
+        "Cook onion and garlic in oil until soft.",
+        "Add ground beef, salt, pepper, and paprika.",
+        "Brown the beef until no pink remains.",
+        "Add tomato and simmer until thick.",
+        "Spoon over toast and finish with cheese."
+      ]
+    },
+    {
+      id: "us-taco-rice-skillet",
+      name: "Taco Rice Skillet",
+      country: "United States",
+      ingredients: ["ground beef", "rice", "beans", "corn", "tomato", "cheese", "cumin", "paprika", "oil", "salt"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["quick", "leftover", "dinner", "spicy"],
+      steps: [
+        "Cook ground beef in oil until browned.",
+        "Add cumin, paprika, tomato, beans, corn, and salt.",
+        "Stir in cooked rice.",
+        "Cover and heat until everything is hot.",
+        "Top with cheese and let it melt."
+      ]
+    },
+    {
+      id: "us-ranch-chicken-potato-bowl",
+      name: "Ranch Chicken Potato Bowl",
+      country: "United States",
+      ingredients: ["chicken", "potatoes", "yogurt", "garlic", "cucumber", "cheese", "butter", "salt", "pepper"],
+      time: 30,
+      difficulty: "Easy",
+      tags: ["dinner", "premium", "comfort"],
+      steps: [
+        "Dice potatoes and cook in butter with salt and pepper until tender.",
+        "Cook chicken with garlic, salt, and pepper.",
+        "Mix yogurt with cucumber, garlic, and a pinch of salt.",
+        "Place potatoes and chicken in a bowl.",
+        "Top with cheese and the yogurt sauce."
+      ]
+    },
+    {
+      id: "us-turkey-club-wrap",
+      name: "Turkey Club Wrap",
+      country: "United States",
+      ingredients: ["turkey", "tortilla", "lettuce", "tomato", "cheese", "yogurt", "garlic", "salt", "pepper"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "student", "healthy"],
+      steps: [
+        "Mix yogurt with garlic, salt, and pepper.",
+        "Warm tortilla for a few seconds.",
+        "Layer turkey, lettuce, tomato, and cheese.",
+        "Add the yogurt sauce.",
+        "Roll tightly and cut in half."
+      ]
+    },
+    {
+      id: "us-loaded-potato-skillet",
+      name: "Loaded Potato Skillet",
+      country: "United States",
+      ingredients: ["potatoes", "cheese", "yogurt", "butter", "onion", "green chili", "salt", "pepper"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["cheap", "student", "comfort", "creamy"],
+      steps: [
+        "Dice potatoes and cook in butter until soft and golden.",
+        "Season with salt and pepper.",
+        "Add cheese and cover until melted.",
+        "Mix yogurt with green chili and a pinch of salt.",
+        "Top potatoes with onion and yogurt sauce."
+      ]
+    },
+    {
+      id: "us-garlic-butter-shrimp-rice",
+      name: "Garlic Butter Shrimp Rice",
+      country: "United States",
+      ingredients: ["shrimp", "rice", "butter", "garlic", "lemon", "parsley", "salt", "pepper"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["quick", "premium", "dinner"],
+      steps: [
+        "Pat shrimp dry and season with salt and pepper.",
+        "Melt butter and cook garlic for 20 seconds.",
+        "Add shrimp and cook until pink.",
+        "Add lemon and parsley.",
+        "Serve over warm rice."
+      ]
+    },
+    {
+      id: "us-buffalo-tuna-melt",
+      name: "Buffalo Tuna Melt",
+      country: "United States",
+      ingredients: ["tuna", "bread", "cheese", "yogurt", "paprika", "garlic", "butter", "salt", "pepper"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "student", "spicy"],
+      steps: [
+        "Mix tuna with yogurt, paprika, garlic, salt, and pepper.",
+        "Butter bread on the outside.",
+        "Add tuna mixture and cheese between bread slices.",
+        "Toast in a pan until golden.",
+        "Flip and cook until the cheese melts."
+      ]
+    },
+    {
+      id: "us-creamy-tomato-chicken-pasta",
+      name: "Creamy Tomato Chicken Pasta",
+      country: "United States",
+      ingredients: ["chicken", "pasta", "tomato", "cream", "garlic", "cheese", "butter", "salt", "pepper"],
+      time: 26,
+      difficulty: "Easy",
+      tags: ["quick", "premium", "creamy", "dinner"],
+      steps: [
+        "Boil pasta until tender and save a splash of pasta water.",
+        "Cook chicken with garlic, salt, and pepper in butter.",
+        "Add tomato and simmer until thick.",
+        "Stir in cream and cheese.",
+        "Add pasta and loosen with pasta water until creamy."
+      ]
+    },
+    {
+      id: "us-peanut-butter-apple-toast",
+      name: "Peanut Butter Apple Toast",
+      country: "United States",
+      ingredients: ["bread", "peanut butter", "apple", "honey", "cinnamon"],
+      time: 7,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "breakfast", "student", "sweet"],
+      steps: [
+        "Toast bread until crisp.",
+        "Spread peanut butter over the toast.",
+        "Slice apple thinly.",
+        "Layer apple over the peanut butter.",
+        "Finish with honey and cinnamon."
+      ]
+    },
+    {
+      id: "korea-kimchi-egg-rice",
+      name: "Kimchi Egg Rice",
+      country: "Korea",
+      ingredients: ["rice", "egg", "kimchi", "spring onion", "soy sauce", "garlic", "sesame oil", "sesame seeds"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "student", "leftover", "spicy"],
+      steps: [
+        "Heat sesame oil in a pan and cook garlic for 20 seconds.",
+        "Add chopped kimchi and stir until it smells rich and spicy.",
+        "Add warm rice and soy sauce, then press and toss until the rice is coated.",
+        "Fry the egg in a separate corner of the pan or in a second pan.",
+        "Serve the rice with the egg, spring onion, and sesame seeds on top."
+      ]
+    },
+    {
+      id: "korea-gochujang-chicken-bowl",
+      name: "Gochujang Chicken Bowl",
+      country: "Korea",
+      ingredients: ["chicken", "rice", "gochujang", "soy sauce", "garlic", "ginger", "honey", "cucumber", "sesame oil"],
+      time: 22,
+      difficulty: "Medium",
+      tags: ["quick", "premium", "spicy", "dinner"],
+      steps: [
+        "Slice chicken into small pieces so it cooks evenly.",
+        "Mix gochujang, soy sauce, garlic, ginger, honey, and sesame oil into a thick sauce.",
+        "Cook chicken in a hot pan until the outside turns golden.",
+        "Pour in the sauce and simmer until the chicken is glossy and fully cooked.",
+        "Serve over rice with sliced cucumber for freshness."
+      ]
+    },
+    {
+      id: "korea-bulgogi-beef-rice",
+      name: "Bulgogi Beef Rice",
+      country: "Korea",
+      ingredients: ["beef", "rice", "soy sauce", "garlic", "ginger", "brown sugar", "onion", "carrot", "sesame oil"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["premium", "savory", "dinner"],
+      steps: [
+        "Slice beef thinly and mix it with soy sauce, garlic, ginger, brown sugar, and sesame oil.",
+        "Rest the beef for 10 minutes while slicing onion and carrot.",
+        "Cook onion and carrot in a hot pan until slightly soft.",
+        "Add beef and stir quickly until the sauce thickens and the beef is cooked.",
+        "Serve over warm rice and spoon the pan sauce over the top."
+      ]
+    },
+    {
+      id: "korea-kimchi-noodles",
+      name: "Kimchi Garlic Noodles",
+      country: "Korea",
+      ingredients: ["noodles", "kimchi", "garlic", "soy sauce", "gochujang", "egg", "spring onion", "oil"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "student", "spicy"],
+      steps: [
+        "Boil noodles until just tender and save a splash of noodle water.",
+        "Cook garlic and kimchi in oil until the kimchi becomes glossy.",
+        "Stir in gochujang and soy sauce with a spoon of noodle water.",
+        "Toss noodles through the sauce until coated.",
+        "Top with a fried egg and spring onion."
+      ]
+    },
+    {
+      id: "korea-corn-cheese-skillet",
+      name: "Korean Corn Cheese Skillet",
+      country: "Korea",
+      ingredients: ["corn", "cheese", "butter", "cream", "garlic", "pepper", "salt", "spring onion"],
+      time: 14,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "creamy", "comfort"],
+      steps: [
+        "Melt butter in a small pan and cook garlic for 20 seconds.",
+        "Add corn, salt, and pepper, then cook until the corn is hot.",
+        "Stir in cream to make the corn saucy.",
+        "Cover with cheese and place a lid on the pan.",
+        "Cook until the cheese melts, then finish with spring onion."
+      ]
+    },
+    {
+      id: "korea-bibimbap-style-bowl",
+      name: "Bibimbap Style Bowl",
+      country: "Korea",
+      ingredients: ["rice", "egg", "beef", "spinach", "carrot", "cucumber", "gochujang", "garlic", "sesame oil", "soy sauce"],
+      time: 38,
+      difficulty: "Hard",
+      tags: ["professional", "premium", "healthy", "spicy"],
+      steps: [
+        "Cook rice and keep it warm while preparing the toppings.",
+        "Cook spinach with garlic and sesame oil until just wilted.",
+        "Stir-fry carrot and cucumber separately so each topping keeps its color.",
+        "Cook beef with soy sauce and garlic until browned and juicy.",
+        "Place rice in a bowl, arrange every topping in sections, add a fried egg, and spoon gochujang in the center."
+      ]
+    },
+    {
+      id: "korea-spicy-tofu-stew-rice",
+      name: "Spicy Korean Tofu Stew Rice",
+      country: "Korea",
+      ingredients: ["tofu", "rice", "kimchi", "gochujang", "garlic", "ginger", "egg", "spring onion", "soy sauce"],
+      time: 30,
+      difficulty: "Hard",
+      tags: ["professional", "spicy", "comfort", "healthy"],
+      steps: [
+        "Cook garlic, ginger, and kimchi until the kimchi softens.",
+        "Add gochujang, soy sauce, and enough water to make a spicy broth.",
+        "Add tofu gently so it does not break too much.",
+        "Simmer until the broth tastes deep and slightly thick.",
+        "Crack in an egg, cover until just set, and serve with rice and spring onion."
+      ]
+    },
+    {
+      id: "korea-crispy-chicken-rice-bites",
+      name: "Korean Crispy Chicken Rice Bites",
+      country: "Korea",
+      ingredients: ["chicken", "rice", "wheat flour", "egg", "gochujang", "honey", "soy sauce", "garlic", "oil"],
+      time: 32,
+      difficulty: "Hard",
+      tags: ["professional", "crispy", "spicy", "premium"],
+      steps: [
+        "Cut chicken into bite-size pieces and season with garlic and soy sauce.",
+        "Dip chicken in egg, then coat lightly with wheat flour.",
+        "Pan-fry the chicken in oil until crisp and fully cooked.",
+        "Simmer gochujang, honey, and soy sauce until shiny.",
+        "Toss the chicken in the sauce and serve with rice."
+      ]
+    },
+    {
+      id: "china-garlic-egg-fried-rice",
+      name: "Chinese Garlic Egg Fried Rice",
+      country: "China",
+      ingredients: ["rice", "egg", "garlic", "spring onion", "soy sauce", "oil", "pepper", "salt"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "cheap", "leftover"],
+      steps: [
+        "Use cold cooked rice if possible so the grains stay separate.",
+        "Scramble egg in hot oil and move it to one side of the pan.",
+        "Add garlic and rice, then stir until the rice is hot.",
+        "Season with soy sauce, pepper, and a small pinch of salt.",
+        "Finish with spring onion and serve immediately."
+      ]
+    },
+    {
+      id: "china-chili-garlic-noodles",
+      name: "Chinese Chili Garlic Noodles",
+      country: "China",
+      ingredients: ["noodles", "garlic", "green chili", "soy sauce", "vinegar", "sesame oil", "spring onion", "oil"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "student", "spicy"],
+      steps: [
+        "Boil noodles until tender and drain well.",
+        "Warm oil with garlic and green chili until fragrant.",
+        "Add soy sauce, vinegar, and sesame oil to make a fast sauce.",
+        "Toss noodles in the sauce until every strand is coated.",
+        "Top with spring onion before serving."
+      ]
+    },
+    {
+      id: "china-kung-pao-chicken",
+      name: "Kung Pao Chicken",
+      country: "China",
+      ingredients: ["chicken", "peanuts", "bell pepper", "onion", "garlic", "ginger", "soy sauce", "vinegar", "honey", "oil"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["premium", "spicy", "savory", "dinner"],
+      steps: [
+        "Cut chicken into small cubes and season with soy sauce.",
+        "Stir-fry chicken in hot oil until browned.",
+        "Add onion, bell pepper, garlic, and ginger, then cook until crisp-tender.",
+        "Mix soy sauce, vinegar, and honey, then pour it into the pan.",
+        "Add peanuts and toss until the sauce coats everything."
+      ]
+    },
+    {
+      id: "china-beef-broccoli-rice",
+      name: "Beef Broccoli Rice",
+      country: "China",
+      ingredients: ["beef", "broccoli", "rice", "garlic", "ginger", "soy sauce", "oyster sauce", "oil", "pepper"],
+      time: 25,
+      difficulty: "Medium",
+      tags: ["quick", "premium", "dinner"],
+      steps: [
+        "Slice beef thinly so it cooks fast.",
+        "Cook broccoli in a splash of water until bright green, then remove it.",
+        "Stir-fry beef with garlic and ginger in oil.",
+        "Add soy sauce, oyster sauce, pepper, and broccoli back to the pan.",
+        "Serve the glossy beef and broccoli over rice."
+      ]
+    },
+    {
+      id: "china-spring-onion-egg-pancake",
+      name: "Spring Onion Egg Pancake",
+      country: "China",
+      ingredients: ["egg", "wheat flour", "spring onion", "salt", "pepper", "oil", "soy sauce"],
+      time: 14,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "cheap", "student"],
+      steps: [
+        "Whisk egg, wheat flour, salt, pepper, and a little water into a thin batter.",
+        "Stir in chopped spring onion.",
+        "Pour batter into a lightly oiled pan.",
+        "Cook until the bottom is golden, then flip carefully.",
+        "Slice and serve with a little soy sauce."
+      ]
+    },
+    {
+      id: "china-mapo-tofu-rice",
+      name: "Mapo Tofu Rice",
+      country: "China",
+      ingredients: ["tofu", "rice", "ground beef", "garlic", "ginger", "soy sauce", "chili flakes", "spring onion", "oil"],
+      time: 34,
+      difficulty: "Hard",
+      tags: ["professional", "spicy", "comfort", "dinner"],
+      steps: [
+        "Cook ground beef in oil until browned and crumbly.",
+        "Add garlic, ginger, and chili flakes, then stir until fragrant.",
+        "Add soy sauce and a splash of water to make a spicy sauce.",
+        "Slide tofu cubes into the pan and simmer gently so they stay soft.",
+        "Serve over rice with spring onion on top."
+      ]
+    },
+    {
+      id: "china-dumpling-skillet",
+      name: "Chinese Dumpling Skillet",
+      country: "China",
+      ingredients: ["wheat flour", "ground beef", "cabbage", "spring onion", "garlic", "ginger", "soy sauce", "oil", "vinegar"],
+      time: 50,
+      difficulty: "Hard",
+      tags: ["professional", "crispy", "premium"],
+      steps: [
+        "Mix wheat flour with water and knead until a smooth dough forms.",
+        "Rest the dough while mixing ground beef, cabbage, spring onion, garlic, ginger, and soy sauce.",
+        "Roll small dough circles and fill each one with a spoon of filling.",
+        "Pan-fry dumplings until the bottoms are golden, then add a splash of water and cover.",
+        "Cook until the filling is done and serve with vinegar and soy sauce."
+      ]
+    },
+    {
+      id: "china-sweet-sour-chicken-rice",
+      name: "Sweet Sour Chicken Rice",
+      country: "China",
+      ingredients: ["chicken", "rice", "bell pepper", "onion", "pineapple", "vinegar", "sugar", "soy sauce", "garlic", "oil"],
+      time: 32,
+      difficulty: "Hard",
+      tags: ["professional", "sweet", "tangy", "dinner"],
+      steps: [
+        "Cut chicken into small pieces and brown it in oil.",
+        "Add onion, bell pepper, and garlic, then cook until the vegetables soften slightly.",
+        "Mix vinegar, sugar, soy sauce, and a splash of water into a sweet-sour sauce.",
+        "Add pineapple and simmer until the sauce becomes glossy.",
+        "Serve the chicken and sauce over warm rice."
+      ]
+    },
+    {
+      id: "japan-tuna-mayo-onigiri-bowl",
+      name: "Tuna Mayo Onigiri Bowl",
+      country: "Japan",
+      ingredients: ["rice", "tuna", "yogurt", "soy sauce", "cucumber", "nori", "sesame seeds", "salt"],
+      time: 8,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "student", "savory"],
+      steps: [
+        "Place warm rice in a bowl and season it lightly with salt.",
+        "Mix tuna with yogurt and a small splash of soy sauce.",
+        "Spoon tuna over the rice.",
+        "Add sliced cucumber for crunch.",
+        "Finish with torn nori and sesame seeds."
+      ]
+    },
+    {
+      id: "japan-teriyaki-chicken-rice",
+      name: "Teriyaki Chicken Rice",
+      country: "Japan",
+      ingredients: ["chicken", "rice", "soy sauce", "honey", "ginger", "garlic", "broccoli", "oil", "sesame seeds"],
+      time: 22,
+      difficulty: "Medium",
+      tags: ["quick", "premium", "savory", "dinner"],
+      steps: [
+        "Cut chicken into small pieces and brown it in oil.",
+        "Mix soy sauce, honey, ginger, and garlic.",
+        "Pour the sauce over the chicken and simmer until thick.",
+        "Steam or pan-cook broccoli until tender.",
+        "Serve chicken and broccoli over rice with sesame seeds."
+      ]
+    },
+    {
+      id: "japan-miso-egg-noodles",
+      name: "Miso Egg Noodles",
+      country: "Japan",
+      ingredients: ["noodles", "egg", "miso", "soy sauce", "garlic", "ginger", "spring onion", "mushrooms"],
+      time: 14,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "comfort", "savory"],
+      steps: [
+        "Boil noodles until just tender and keep some cooking water.",
+        "Cook garlic, ginger, and mushrooms until soft.",
+        "Stir miso and soy sauce into a little hot noodle water.",
+        "Add noodles and toss until lightly saucy.",
+        "Top with a soft egg and spring onion."
+      ]
+    },
+    {
+      id: "japan-chicken-katsu-rice",
+      name: "Chicken Katsu Rice",
+      country: "Japan",
+      ingredients: ["chicken", "rice", "wheat flour", "egg", "bread", "cabbage", "oil", "salt", "pepper"],
+      time: 35,
+      difficulty: "Hard",
+      tags: ["professional", "crispy", "premium", "dinner"],
+      steps: [
+        "Flatten chicken slightly and season both sides with salt and pepper.",
+        "Coat the chicken in wheat flour, dip it in egg, then press on fine bread crumbs.",
+        "Fry in shallow oil until crisp and fully cooked.",
+        "Rest the chicken for 3 minutes before slicing.",
+        "Serve with rice and finely sliced cabbage."
+      ]
+    },
+    {
+      id: "japan-omelette-rice",
+      name: "Japanese Omelette Rice",
+      country: "Japan",
+      ingredients: ["rice", "egg", "chicken", "onion", "carrot", "tomato", "butter", "salt", "pepper"],
+      time: 24,
+      difficulty: "Medium",
+      tags: ["comfort", "student", "savory"],
+      steps: [
+        "Cook onion, carrot, and chicken in butter until the chicken is done.",
+        "Add rice, tomato, salt, and pepper, then stir until the rice turns lightly saucy.",
+        "Move the rice to a plate and shape it into a mound.",
+        "Cook beaten eggs gently into a soft omelette.",
+        "Lay the omelette over the rice and serve warm."
+      ]
+    },
+    {
+      id: "japan-ramen-egg-bowl",
+      name: "Ramen Egg Bowl",
+      country: "Japan",
+      ingredients: ["noodles", "egg", "soy sauce", "garlic", "ginger", "mushrooms", "spring onion", "sesame oil"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "comfort", "student"],
+      steps: [
+        "Simmer garlic, ginger, mushrooms, and soy sauce in water for a quick broth.",
+        "Add noodles and cook until tender.",
+        "Crack in the egg and cover until the white sets.",
+        "Stir in sesame oil for flavor.",
+        "Serve with spring onion on top."
+      ]
+    },
+    {
+      id: "japan-sushi-rice-bowl",
+      name: "Sushi Rice Bowl",
+      country: "Japan",
+      ingredients: ["rice", "cucumber", "carrot", "avocado", "tuna", "soy sauce", "rice vinegar", "sesame seeds", "nori"],
+      time: 18,
+      difficulty: "Medium",
+      tags: ["healthy", "premium", "fresh"],
+      steps: [
+        "Season warm rice with rice vinegar and let it cool slightly.",
+        "Slice cucumber, carrot, and avocado thinly.",
+        "Flake tuna and season it with a little soy sauce.",
+        "Arrange everything over the rice in neat sections.",
+        "Top with sesame seeds and torn nori."
+      ]
+    },
+    {
+      id: "japan-curry-katsu-plate",
+      name: "Japanese Curry Katsu Plate",
+      country: "Japan",
+      ingredients: ["chicken", "rice", "potatoes", "carrot", "onion", "curry powder", "wheat flour", "egg", "bread", "oil"],
+      time: 50,
+      difficulty: "Hard",
+      tags: ["professional", "crispy", "comfort", "dinner"],
+      steps: [
+        "Cook onion, carrot, and potatoes until the onion softens.",
+        "Add curry powder and water, then simmer until the vegetables are tender.",
+        "Coat chicken with wheat flour, egg, and bread crumbs.",
+        "Fry the chicken until crisp and cooked through.",
+        "Serve sliced katsu with rice and spoon curry sauce beside it."
+      ]
+    },
+    {
+      id: "japan-okonomiyaki-pancake",
+      name: "Okonomiyaki Cabbage Pancake",
+      country: "Japan",
+      ingredients: ["cabbage", "egg", "wheat flour", "spring onion", "soy sauce", "yogurt", "chicken", "oil", "salt"],
+      time: 30,
+      difficulty: "Hard",
+      tags: ["professional", "savory", "comfort"],
+      steps: [
+        "Mix egg, wheat flour, salt, and a little water into a thick batter.",
+        "Fold in shredded cabbage, spring onion, and small cooked chicken pieces.",
+        "Spread the batter into a thick pancake in an oiled pan.",
+        "Cook slowly until the bottom is firm, then flip carefully.",
+        "Serve with soy sauce and a spoon of yogurt on top."
+      ]
+    },
+    {
+      id: "dubai-chicken-shawarma-plate",
+      name: "Dubai Chicken Shawarma Plate",
+      country: "Dubai",
+      ingredients: ["chicken", "bread", "rice", "yogurt", "garlic", "lemon", "paprika", "cucumber", "lettuce", "oil"],
+      time: 26,
+      difficulty: "Medium",
+      tags: ["premium", "savory", "dinner"],
+      steps: [
+        "Slice chicken thinly and season it with yogurt, garlic, lemon, paprika, salt, and oil.",
+        "Cook chicken in a hot pan until browned at the edges.",
+        "Warm bread and rice while the chicken rests.",
+        "Mix yogurt with garlic and lemon for a quick sauce.",
+        "Serve chicken with rice, bread, cucumber, lettuce, and sauce."
+      ]
+    },
+    {
+      id: "dubai-loaded-shawarma-fries",
+      name: "Dubai Loaded Shawarma Fries",
+      country: "Dubai",
+      ingredients: ["potatoes", "chicken", "cheese", "yogurt", "garlic", "paprika", "lemon", "green chili", "oil"],
+      time: 24,
+      difficulty: "Medium",
+      tags: ["quick", "premium", "comfort", "spicy"],
+      steps: [
+        "Cut potatoes into fries and pan-fry or bake them until golden.",
+        "Cook thin chicken strips with garlic, paprika, lemon, and oil.",
+        "Place hot fries on a plate and cover with cheese.",
+        "Add the shawarma chicken on top.",
+        "Drizzle with garlic yogurt sauce and green chili."
+      ]
+    },
+    {
+      id: "dubai-date-milk-smoothie",
+      name: "Dubai Date Milk Smoothie",
+      country: "Dubai",
+      ingredients: ["dates", "milk", "banana", "cinnamon", "almonds", "honey"],
+      time: 5,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "sweet", "breakfast"],
+      steps: [
+        "Remove pits from the dates if needed.",
+        "Add dates, milk, banana, cinnamon, almonds, and honey to a blender.",
+        "Blend until smooth and creamy.",
+        "Taste and add more milk if it is too thick.",
+        "Serve cold."
+      ]
+    },
+    {
+      id: "dubai-spicy-chicken-mandi-bowl",
+      name: "Dubai Spicy Chicken Mandi Bowl",
+      country: "Dubai",
+      ingredients: ["chicken", "rice", "onion", "tomato", "garlic", "ginger", "cardamom", "cinnamon", "bay leaf", "saffron", "oil"],
+      time: 45,
+      difficulty: "Hard",
+      tags: ["professional", "spicy", "premium", "dinner"],
+      steps: [
+        "Brown chicken in oil with salt until the skin or edges take color.",
+        "Cook onion, garlic, ginger, tomato, cardamom, cinnamon, and bay leaf until fragrant.",
+        "Add rice and enough water to cook it, then place chicken on top.",
+        "Cover and simmer gently until the rice and chicken are cooked.",
+        "Finish with saffron water and rest for 5 minutes before serving."
+      ]
+    },
+    {
+      id: "dubai-luqaimat-bites",
+      name: "Dubai Luqaimat Bites",
+      country: "Dubai",
+      ingredients: ["wheat flour", "milk", "sugar", "cardamom", "saffron", "oil", "honey", "sesame seeds"],
+      time: 35,
+      difficulty: "Hard",
+      tags: ["professional", "sweet", "crispy"],
+      steps: [
+        "Mix wheat flour, milk, sugar, cardamom, and saffron into a thick batter.",
+        "Rest the batter until it becomes slightly airy.",
+        "Heat oil and drop in small spoonfuls of batter.",
+        "Fry until the bites are golden and crisp.",
+        "Drizzle with honey and sprinkle sesame seeds before serving."
+      ]
+    },
+    {
+      id: "dubai-saffron-rice-pudding",
+      name: "Dubai Saffron Rice Pudding",
+      country: "Dubai",
+      ingredients: ["rice", "milk", "sugar", "saffron", "cardamom", "pistachios", "rose water"],
+      time: 18,
+      difficulty: "Medium",
+      tags: ["sweet", "creamy", "comfort"],
+      steps: [
+        "Simmer rice and milk together until the rice softens.",
+        "Stir often so the milk does not stick to the bottom.",
+        "Add sugar, saffron, cardamom, and rose water.",
+        "Cook until creamy and thick.",
+        "Serve warm or chilled with pistachios."
+      ]
+    },
+    {
+      id: "dubai-hummus-falafel-wrap",
+      name: "Dubai Hummus Falafel Wrap",
+      country: "Dubai",
+      ingredients: ["chickpeas", "bread", "lettuce", "cucumber", "tomato", "yogurt", "garlic", "lemon", "cumin", "oil"],
+      time: 20,
+      difficulty: "Medium",
+      tags: ["healthy", "savory", "student"],
+      steps: [
+        "Mash chickpeas with garlic, cumin, lemon, salt, and a little oil.",
+        "Shape some of the mixture into small patties and pan-cook until golden.",
+        "Spread yogurt garlic sauce over warm bread.",
+        "Add lettuce, cucumber, tomato, and the chickpea patties.",
+        "Roll tightly and toast lightly if you want a crisp outside."
+      ]
+    },
+    {
+      id: "saudi-chicken-kabsa",
+      name: "Saudi Chicken Kabsa",
+      country: "Saudi Arabia",
+      ingredients: ["chicken", "rice", "onion", "tomato", "garlic", "ginger", "cardamom", "cinnamon", "bay leaf", "raisins", "oil"],
+      time: 55,
+      difficulty: "Hard",
+      tags: ["professional", "premium", "savory", "dinner"],
+      steps: [
+        "Brown chicken in oil, then remove it from the pot.",
+        "Cook onion, garlic, ginger, tomato, cardamom, cinnamon, and bay leaf until soft.",
+        "Return chicken to the pot with water and simmer until nearly cooked.",
+        "Add rice and raisins, then cover and cook on low heat.",
+        "Rest the pot for 10 minutes before fluffing the rice and serving."
+      ]
+    },
+    {
+      id: "saudi-beef-kabsa",
+      name: "Saudi Beef Kabsa",
+      country: "Saudi Arabia",
+      ingredients: ["beef", "rice", "onion", "tomato", "garlic", "ginger", "cardamom", "cinnamon", "bay leaf", "almonds", "oil"],
+      time: 60,
+      difficulty: "Hard",
+      tags: ["professional", "premium", "dinner"],
+      steps: [
+        "Sear beef in oil until browned on all sides.",
+        "Add onion, garlic, ginger, tomato, cardamom, cinnamon, and bay leaf.",
+        "Add water and simmer until the beef becomes tender.",
+        "Add rice and cook covered until the grains are fluffy.",
+        "Serve with almonds scattered on top."
+      ]
+    },
+    {
+      id: "saudi-mutabbaq-egg",
+      name: "Saudi Egg Mutabbaq",
+      country: "Saudi Arabia",
+      ingredients: ["wheat flour", "egg", "ground beef", "onion", "green chili", "spring onion", "oil", "salt", "pepper"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["professional", "savory", "crispy"],
+      steps: [
+        "Make a soft dough with wheat flour, water, oil, and salt.",
+        "Cook ground beef with onion, green chili, salt, and pepper.",
+        "Mix the cooked filling with egg and spring onion.",
+        "Roll the dough thin, add filling, and fold it into a square parcel.",
+        "Pan-fry until both sides are crisp and the egg filling is set."
+      ]
+    },
+    {
+      id: "saudi-shakshuka-wrap",
+      name: "Saudi Shakshuka Wrap",
+      country: "Saudi Arabia",
+      ingredients: ["egg", "bread", "tomato", "onion", "green chili", "garlic", "cumin", "oil", "salt"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "cheap", "spicy"],
+      steps: [
+        "Cook onion, garlic, and green chili in oil until soft.",
+        "Add tomato, cumin, and salt, then cook until saucy.",
+        "Add egg and stir gently until just set.",
+        "Warm bread in a dry pan.",
+        "Spoon shakshuka into the bread and roll it tightly."
+      ]
+    },
+    {
+      id: "saudi-tamees-cheese-toast",
+      name: "Saudi Tamees Cheese Toast",
+      country: "Saudi Arabia",
+      ingredients: ["bread", "cheese", "butter", "honey", "sesame seeds", "black cumin"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "student", "sweet"],
+      steps: [
+        "Butter bread lightly on both sides.",
+        "Add cheese inside or on top of the bread.",
+        "Toast in a pan until the cheese melts.",
+        "Drizzle with honey while hot.",
+        "Sprinkle sesame seeds and black cumin before serving."
+      ]
+    },
+    {
+      id: "saudi-date-yogurt-bowl",
+      name: "Saudi Date Yogurt Bowl",
+      country: "Saudi Arabia",
+      ingredients: ["yogurt", "dates", "banana", "honey", "almonds", "cinnamon"],
+      time: 6,
+      difficulty: "Easy",
+      tags: ["lazy", "quick", "healthy", "sweet"],
+      steps: [
+        "Spoon yogurt into a bowl.",
+        "Slice dates and banana into bite-size pieces.",
+        "Add the fruit over the yogurt.",
+        "Drizzle with honey.",
+        "Finish with almonds and cinnamon."
+      ]
+    },
+    {
+      id: "saudi-mandi-chicken-rice",
+      name: "Saudi Mandi Chicken Rice",
+      country: "Saudi Arabia",
+      ingredients: ["chicken", "rice", "onion", "garlic", "ginger", "cardamom", "cinnamon", "bay leaf", "saffron", "oil"],
+      time: 65,
+      difficulty: "Hard",
+      tags: ["professional", "premium", "oven", "dinner"],
+      steps: [
+        "Season chicken with salt, garlic, ginger, cardamom, cinnamon, and oil.",
+        "Bake or roast the chicken until deeply golden and cooked through.",
+        "Cook onion, bay leaf, and rice in a pot with saffron water.",
+        "Cover the rice and steam until fluffy.",
+        "Serve roasted chicken over the fragrant rice."
+      ]
+    },
+    {
+      id: "saudi-saleeg-chicken-rice",
+      name: "Saudi Saleeg Chicken Rice",
+      country: "Saudi Arabia",
+      ingredients: ["chicken", "rice", "milk", "butter", "cardamom", "bay leaf", "garlic", "salt", "pepper"],
+      time: 45,
+      difficulty: "Hard",
+      tags: ["professional", "creamy", "comfort", "dinner"],
+      steps: [
+        "Simmer chicken with cardamom, bay leaf, garlic, salt, and pepper until cooked.",
+        "Remove the chicken and keep the broth.",
+        "Cook rice in the broth until very soft.",
+        "Stir in milk and butter until the rice becomes creamy.",
+        "Serve the chicken over the creamy rice."
+      ]
+    },
+    {
+      id: "pak-sindhi-chicken-biryani",
+      name: "Sindhi Chicken Biryani",
+      country: "Pakistan",
+      ingredients: ["chicken", "rice", "potatoes", "yogurt", "tomato", "onion", "garlic", "ginger", "biryani masala", "mint", "oil"],
+      time: 60,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "spicy", "premium"],
+      steps: [
+        "Fry onion in oil until golden and remove half for topping.",
+        "Cook chicken with garlic, ginger, tomato, yogurt, potatoes, and biryani masala until the masala thickens.",
+        "Boil rice until it is almost cooked.",
+        "Layer rice, chicken masala, mint, and fried onion in a pot.",
+        "Cover and steam on low heat until the rice is fluffy and the chicken is fully cooked."
+      ]
+    },
+    {
+      id: "india-hyderabadi-chicken-biryani",
+      name: "Hyderabadi Chicken Biryani",
+      country: "India",
+      ingredients: ["chicken", "rice", "yogurt", "onion", "mint", "coriander", "garam masala", "saffron", "ginger", "garlic", "oil"],
+      time: 65,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "premium", "spicy"],
+      steps: [
+        "Marinate chicken with yogurt, ginger, garlic, garam masala, salt, and oil.",
+        "Fry onion until golden and keep it ready for layering.",
+        "Boil rice until it is half cooked.",
+        "Layer marinated chicken, rice, fried onion, mint, coriander, and saffron water in a heavy pot.",
+        "Cook covered on low heat until the chicken is tender and the rice is fully steamed."
+      ]
+    },
+    {
+      id: "us-apple-pie-pancakes",
+      name: "Apple Pie Pancakes",
+      country: "United States",
+      ingredients: ["wheat flour", "milk", "egg", "apple", "butter", "cinnamon", "sugar", "honey"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["traditional", "breakfast", "sweet", "comfort"],
+      steps: [
+        "Whisk wheat flour, milk, egg, sugar, and cinnamon into a thick batter.",
+        "Dice apple and cook it in butter until slightly soft.",
+        "Fold half of the apple into the batter.",
+        "Cook small pancakes in a buttered pan until both sides are golden.",
+        "Top with the remaining apple and honey."
+      ]
+    },
+    {
+      id: "me-falafel-plate",
+      name: "Falafel Plate",
+      country: "Middle East",
+      ingredients: ["chickpeas", "garlic", "onion", "coriander", "cumin", "wheat flour", "lettuce", "cucumber", "yogurt", "lemon", "oil"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["traditional", "healthy", "crispy", "savory"],
+      steps: [
+        "Mash chickpeas with garlic, onion, coriander, cumin, salt, and wheat flour.",
+        "Shape the mixture into small patties.",
+        "Pan-fry the patties in oil until crisp on both sides.",
+        "Mix yogurt with lemon and salt for a quick sauce.",
+        "Serve falafel with lettuce, cucumber, and the yogurt sauce."
+      ]
+    },
+    {
+      id: "me-chicken-musakhan-bowl",
+      name: "Chicken Musakhan Bowl",
+      country: "Middle East",
+      ingredients: ["chicken", "bread", "onion", "lemon", "sumac", "almonds", "oil", "salt", "pepper"],
+      time: 38,
+      difficulty: "Medium",
+      tags: ["traditional", "premium", "savory", "dinner"],
+      steps: [
+        "Cook onion slowly in oil until soft and sweet.",
+        "Season chicken with lemon, salt, pepper, and sumac.",
+        "Cook chicken with the onions until tender.",
+        "Toast bread until warm and slightly crisp.",
+        "Serve chicken and onions over bread with almonds on top."
+      ]
+    },
+    {
+      id: "dubai-emirati-chicken-machboos",
+      name: "Emirati Chicken Machboos",
+      country: "Dubai",
+      ingredients: ["chicken", "rice", "onion", "tomato", "garlic", "ginger", "cardamom", "cinnamon", "bay leaf", "lemon", "oil"],
+      time: 55,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "premium", "dinner"],
+      steps: [
+        "Brown chicken in oil and set it aside.",
+        "Cook onion, garlic, ginger, tomato, cardamom, cinnamon, and bay leaf until fragrant.",
+        "Return chicken to the pot and simmer with water until nearly tender.",
+        "Add rice and cook covered until the grains absorb the broth.",
+        "Finish with lemon and rest before serving."
+      ]
+    },
+    {
+      id: "saudi-jareesh-chicken",
+      name: "Saudi Jareesh Chicken",
+      country: "Saudi Arabia",
+      ingredients: ["chicken", "wheat flour", "rice", "milk", "onion", "butter", "cardamom", "cumin", "salt", "pepper"],
+      time: 50,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "creamy", "comfort"],
+      steps: [
+        "Cook onion in butter until soft.",
+        "Add chicken, cardamom, cumin, salt, and pepper, then cover with water.",
+        "Simmer until the chicken is cooked and the broth tastes rich.",
+        "Stir in rice, wheat flour, and milk to make a creamy porridge texture.",
+        "Shred the chicken and fold it back into the jareesh before serving."
+      ]
+    },
+    {
+      id: "mex-chicken-enchilada-skillet",
+      name: "Chicken Enchilada Skillet",
+      country: "Mexico",
+      ingredients: ["chicken", "tortilla", "tomato", "onion", "garlic", "cheese", "cumin", "paprika", "oil", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["traditional", "comfort", "spicy", "dinner"],
+      steps: [
+        "Cook onion and garlic in oil until soft.",
+        "Add tomato, cumin, paprika, salt, and shredded chicken.",
+        "Tear tortilla into pieces and fold them through the sauce.",
+        "Sprinkle cheese on top and cover the pan.",
+        "Cook until the cheese melts and the edges are saucy."
+      ]
+    },
+    {
+      id: "mex-chilaquiles-egg-plate",
+      name: "Chilaquiles Egg Plate",
+      country: "Mexico",
+      ingredients: ["tortilla", "egg", "tomato", "onion", "garlic", "green chili", "cheese", "yogurt", "oil", "salt"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "spicy", "breakfast"],
+      steps: [
+        "Toast tortilla pieces in a pan until crisp.",
+        "Cook tomato, onion, garlic, green chili, and salt into a quick sauce.",
+        "Toss the tortilla pieces in the sauce just until coated.",
+        "Fry an egg in a separate pan.",
+        "Serve with cheese, yogurt, and the fried egg on top."
+      ]
+    },
+    {
+      id: "mex-street-corn-elote-bowl",
+      name: "Street Corn Elote Bowl",
+      country: "Mexico",
+      ingredients: ["corn", "cheese", "yogurt", "lemon", "paprika", "garlic", "coriander", "salt"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "cheap", "tangy"],
+      steps: [
+        "Cook corn in a hot pan until lightly charred.",
+        "Mix yogurt, lemon, garlic, paprika, and salt.",
+        "Toss the hot corn with the creamy sauce.",
+        "Add cheese and coriander.",
+        "Serve warm with extra lemon if you like it tangier."
+      ]
+    },
+    {
+      id: "italy-lasagna-skillet",
+      name: "Lasagna Skillet",
+      country: "Italy",
+      ingredients: ["pasta", "ground beef", "tomato", "onion", "garlic", "cheese", "milk", "oregano", "oil", "salt"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["traditional", "comfort", "premium", "dinner"],
+      steps: [
+        "Cook onion and garlic in oil until soft.",
+        "Add ground beef, salt, and oregano, then brown it well.",
+        "Add tomato and broken pasta pieces with enough water to cook them.",
+        "Simmer until the pasta is tender and the sauce is thick.",
+        "Stir in milk and cheese until creamy."
+      ]
+    },
+    {
+      id: "italy-mushroom-risotto",
+      name: "Mushroom Risotto",
+      country: "Italy",
+      ingredients: ["rice", "mushrooms", "onion", "garlic", "butter", "cheese", "milk", "parsley", "salt", "pepper"],
+      time: 32,
+      difficulty: "Medium",
+      tags: ["traditional", "creamy", "comfort", "professional"],
+      steps: [
+        "Cook onion, garlic, and mushrooms in butter until the mushrooms soften.",
+        "Add rice and stir for 1 minute.",
+        "Add warm water a little at a time, stirring often.",
+        "Keep cooking until the rice is creamy and tender.",
+        "Finish with cheese, milk, parsley, salt, and pepper."
+      ]
+    },
+    {
+      id: "japan-chicken-yakisoba",
+      name: "Chicken Yakisoba",
+      country: "Japan",
+      ingredients: ["chicken", "noodles", "cabbage", "carrot", "onion", "soy sauce", "honey", "ginger", "garlic", "oil"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "savory", "dinner"],
+      steps: [
+        "Cook noodles until just tender and drain them well.",
+        "Stir-fry chicken in oil until cooked through.",
+        "Add cabbage, carrot, onion, garlic, and ginger.",
+        "Mix soy sauce and honey, then pour it into the pan.",
+        "Toss in noodles until glossy and hot."
+      ]
+    },
+    {
+      id: "korea-japchae-noodle-bowl",
+      name: "Korean Japchae Noodle Bowl",
+      country: "Korea",
+      ingredients: ["noodles", "beef", "spinach", "carrot", "onion", "mushrooms", "soy sauce", "sesame oil", "garlic", "sesame seeds"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["traditional", "professional", "savory", "premium"],
+      steps: [
+        "Cook noodles until tender and rinse them lightly.",
+        "Stir-fry beef with garlic and soy sauce.",
+        "Cook spinach, carrot, onion, and mushrooms until tender but bright.",
+        "Toss noodles with sesame oil and soy sauce.",
+        "Combine everything and finish with sesame seeds."
+      ]
+    },
+    {
+      id: "china-hot-sour-soup",
+      name: "Hot and Sour Soup",
+      country: "China",
+      ingredients: ["tofu", "egg", "mushrooms", "carrot", "soy sauce", "vinegar", "ginger", "garlic", "pepper", "spring onion"],
+      time: 20,
+      difficulty: "Medium",
+      tags: ["traditional", "spicy", "tangy", "comfort"],
+      steps: [
+        "Simmer mushrooms, carrot, garlic, and ginger in water until tender.",
+        "Add tofu, soy sauce, vinegar, and pepper.",
+        "Pour beaten egg in a thin stream while stirring gently.",
+        "Simmer until the soup thickens slightly.",
+        "Top with spring onion before serving."
+      ]
+    },
+    {
+      id: "thailand-pad-thai-noodles",
+      name: "Pad Thai Noodles",
+      country: "Thailand",
+      ingredients: ["noodles", "egg", "shrimp", "peanuts", "garlic", "soy sauce", "tamarind", "sugar", "lemon", "oil"],
+      time: 25,
+      difficulty: "Medium",
+      tags: ["traditional", "premium", "tangy", "dinner"],
+      steps: [
+        "Soak or boil noodles until just tender.",
+        "Scramble egg in a hot pan and move it aside.",
+        "Cook shrimp with garlic until pink.",
+        "Add noodles, soy sauce, tamarind, sugar, and lemon.",
+        "Toss well and finish with peanuts."
+      ]
+    },
+    {
+      id: "thailand-basil-chicken-rice",
+      name: "Thai Basil Chicken Rice",
+      country: "Thailand",
+      ingredients: ["chicken", "rice", "basil", "garlic", "green chili", "soy sauce", "egg", "oil", "salt"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "spicy", "dinner"],
+      steps: [
+        "Mince chicken into small pieces or slice it thinly.",
+        "Cook garlic and green chili in hot oil.",
+        "Add chicken and stir-fry until fully cooked.",
+        "Season with soy sauce and fold in basil.",
+        "Serve over rice with a fried egg."
+      ]
+    },
+    {
+      id: "thailand-tom-yum-chicken-soup",
+      name: "Tom Yum Chicken Soup",
+      country: "Thailand",
+      ingredients: ["chicken", "mushrooms", "tomato", "ginger", "garlic", "green chili", "lemon", "coriander", "salt"],
+      time: 22,
+      difficulty: "Medium",
+      tags: ["traditional", "spicy", "tangy", "comfort"],
+      steps: [
+        "Simmer ginger, garlic, green chili, and tomato in water.",
+        "Add chicken and cook until tender.",
+        "Add mushrooms and simmer until soft.",
+        "Season with lemon and salt.",
+        "Finish with coriander."
+      ]
+    },
+    {
+      id: "thailand-mango-sticky-rice",
+      name: "Mango Sticky Rice",
+      country: "Thailand",
+      ingredients: ["rice", "mango", "coconut", "sugar", "salt", "sesame seeds"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["traditional", "sweet", "comfort"],
+      steps: [
+        "Cook rice until soft and sticky.",
+        "Warm coconut with sugar and a pinch of salt.",
+        "Fold most of the coconut mixture into the hot rice.",
+        "Slice mango neatly.",
+        "Serve sticky rice with mango and sesame seeds."
+      ]
+    },
+    {
+      id: "greece-chicken-souvlaki-plate",
+      name: "Chicken Souvlaki Plate",
+      country: "Greece",
+      ingredients: ["chicken", "bread", "yogurt", "cucumber", "lemon", "garlic", "oregano", "tomato", "oil", "salt"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["traditional", "premium", "fresh", "dinner"],
+      steps: [
+        "Marinate chicken with lemon, garlic, oregano, oil, and salt.",
+        "Cook chicken in a hot pan until browned and fully cooked.",
+        "Mix yogurt with cucumber, garlic, and lemon.",
+        "Warm bread and slice tomato.",
+        "Serve chicken with bread, tomato, and yogurt sauce."
+      ]
+    },
+    {
+      id: "greece-moussaka-skillet",
+      name: "Greek Moussaka Skillet",
+      country: "Greece",
+      ingredients: ["eggplant", "ground beef", "potatoes", "tomato", "onion", "garlic", "milk", "cheese", "cinnamon", "oil"],
+      time: 45,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "comfort", "premium"],
+      steps: [
+        "Cook potato slices until tender and set them aside.",
+        "Brown ground beef with onion, garlic, tomato, cinnamon, and salt.",
+        "Pan-cook eggplant slices until soft.",
+        "Layer potatoes, eggplant, beef sauce, milk, and cheese in a skillet.",
+        "Cover and cook on low heat until creamy and hot."
+      ]
+    },
+    {
+      id: "greece-spinach-feta-pie",
+      name: "Spinach Feta Pie",
+      country: "Greece",
+      ingredients: ["spinach", "feta", "egg", "wheat flour", "butter", "onion", "garlic", "parsley", "salt", "pepper"],
+      time: 42,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "oven", "savory"],
+      steps: [
+        "Cook onion, garlic, and spinach until the spinach wilts and dries slightly.",
+        "Mix spinach with feta, egg, parsley, salt, and pepper.",
+        "Make a simple dough with wheat flour, butter, salt, and water.",
+        "Roll the dough, fill it with spinach mixture, and fold it closed.",
+        "Bake until the crust is golden and crisp."
+      ]
+    },
+    {
+      id: "greece-lemon-chicken-soup",
+      name: "Greek Lemon Chicken Soup",
+      country: "Greece",
+      ingredients: ["chicken", "rice", "egg", "lemon", "carrot", "onion", "garlic", "parsley", "salt", "pepper"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["traditional", "comfort", "fresh", "dinner"],
+      steps: [
+        "Simmer chicken with onion, garlic, carrot, salt, and pepper.",
+        "Remove chicken and shred it.",
+        "Add rice to the broth and cook until tender.",
+        "Whisk egg with lemon and slowly stir in warm broth.",
+        "Return everything to the pot and finish with parsley."
+      ]
+    },
+    {
+      id: "spain-chicken-paella",
+      name: "Spanish Chicken Paella",
+      country: "Spain",
+      ingredients: ["chicken", "rice", "tomato", "onion", "garlic", "bell pepper", "peas", "saffron", "paprika", "oil"],
+      time: 45,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "premium", "dinner"],
+      steps: [
+        "Brown chicken in oil and remove it from the pan.",
+        "Cook onion, garlic, bell pepper, tomato, paprika, and saffron until fragrant.",
+        "Add rice and stir until coated in the masala.",
+        "Return chicken with water and peas.",
+        "Cook uncovered until the rice is tender and the bottom is lightly crisp."
+      ]
+    },
+    {
+      id: "spain-patatas-bravas",
+      name: "Patatas Bravas",
+      country: "Spain",
+      ingredients: ["potatoes", "tomato", "garlic", "paprika", "yogurt", "lemon", "oil", "salt", "pepper"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["traditional", "crispy", "spicy", "cheap"],
+      steps: [
+        "Dice potatoes and cook them in oil until golden and crisp.",
+        "Cook tomato, garlic, paprika, salt, and pepper into a thick sauce.",
+        "Mix yogurt with lemon and a pinch of salt.",
+        "Spoon the tomato sauce over potatoes.",
+        "Drizzle with yogurt sauce before serving."
+      ]
+    },
+    {
+      id: "spain-gazpacho",
+      name: "Spanish Gazpacho",
+      country: "Spain",
+      ingredients: ["tomato", "cucumber", "bell pepper", "garlic", "bread", "vinegar", "oil", "salt", "pepper"],
+      time: 10,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "fresh", "healthy"],
+      steps: [
+        "Chop tomato, cucumber, bell pepper, garlic, and bread.",
+        "Blend everything with vinegar, oil, salt, and pepper.",
+        "Add a little cold water if the soup is too thick.",
+        "Chill briefly if you have time.",
+        "Serve cold with extra cucumber on top."
+      ]
+    },
+    {
+      id: "spain-churros-chocolate-dip",
+      name: "Churros Chocolate Dip",
+      country: "Spain",
+      ingredients: ["wheat flour", "butter", "sugar", "cinnamon", "chocolate", "milk", "oil", "salt"],
+      time: 35,
+      difficulty: "Hard",
+      tags: ["traditional", "sweet", "crispy", "professional"],
+      steps: [
+        "Heat water, butter, sugar, and salt until the butter melts.",
+        "Stir in wheat flour until a thick dough forms.",
+        "Pipe or spoon small strips of dough into hot oil.",
+        "Fry until golden and toss with cinnamon sugar.",
+        "Melt chocolate with milk for dipping."
+      ]
+    },
+    {
+      id: "france-ratatouille",
+      name: "French Ratatouille",
+      country: "France",
+      ingredients: ["eggplant", "zucchini", "tomato", "bell pepper", "onion", "garlic", "basil", "thyme", "oil", "salt"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["traditional", "healthy", "comfort", "savory"],
+      steps: [
+        "Dice eggplant, zucchini, bell pepper, onion, and tomato.",
+        "Cook onion and garlic in oil until soft.",
+        "Add eggplant and cook until it starts to soften.",
+        "Add the remaining vegetables, basil, thyme, and salt.",
+        "Simmer until everything is tender and saucy."
+      ]
+    },
+    {
+      id: "france-french-onion-soup",
+      name: "French Onion Soup",
+      country: "France",
+      ingredients: ["onion", "bread", "cheese", "butter", "garlic", "thyme", "salt", "pepper"],
+      time: 38,
+      difficulty: "Medium",
+      tags: ["traditional", "comfort", "savory"],
+      steps: [
+        "Cook sliced onions slowly in butter until deeply golden.",
+        "Add garlic, thyme, salt, pepper, and water.",
+        "Simmer until the broth tastes sweet and rich.",
+        "Toast bread and place it over the soup.",
+        "Add cheese and cover until melted."
+      ]
+    },
+    {
+      id: "france-mushroom-quiche",
+      name: "Mushroom Quiche",
+      country: "France",
+      ingredients: ["egg", "mushrooms", "milk", "cheese", "wheat flour", "butter", "onion", "thyme", "salt", "pepper"],
+      time: 45,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "oven", "creamy"],
+      steps: [
+        "Make a simple crust with wheat flour, butter, salt, and water.",
+        "Cook mushrooms and onion until their moisture dries.",
+        "Whisk egg, milk, cheese, thyme, salt, and pepper.",
+        "Fill the crust with mushrooms and egg mixture.",
+        "Bake until the center is set and the crust is golden."
+      ]
+    },
+    {
+      id: "france-coq-au-vin-style",
+      name: "Coq au Vin Style Chicken",
+      country: "France",
+      ingredients: ["chicken", "mushrooms", "onion", "carrot", "garlic", "butter", "thyme", "tomato", "salt", "pepper"],
+      time: 50,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "premium", "dinner"],
+      steps: [
+        "Brown chicken in butter and remove it from the pot.",
+        "Cook onion, carrot, mushrooms, and garlic until lightly browned.",
+        "Add tomato, thyme, salt, pepper, and water.",
+        "Return chicken and simmer gently until tender.",
+        "Reduce the sauce until glossy before serving."
+      ]
+    },
+    {
+      id: "turkey-menemen",
+      name: "Turkish Menemen",
+      country: "Turkey",
+      ingredients: ["egg", "tomato", "onion", "green chili", "butter", "paprika", "salt", "pepper", "bread"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "spicy", "breakfast"],
+      steps: [
+        "Cook onion and green chili in butter until soft.",
+        "Add tomato, paprika, salt, and pepper.",
+        "Simmer until the tomato becomes saucy.",
+        "Add eggs and stir gently until just set.",
+        "Serve with warm bread."
+      ]
+    },
+    {
+      id: "turkey-lahmacun-flatbread",
+      name: "Lahmacun Flatbread",
+      country: "Turkey",
+      ingredients: ["ground beef", "bread", "tomato", "onion", "garlic", "parsley", "paprika", "lemon", "oil", "salt"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["traditional", "spicy", "savory", "dinner"],
+      steps: [
+        "Mix ground beef with tomato, onion, garlic, parsley, paprika, oil, and salt.",
+        "Spread the mixture thinly over bread or flatbread.",
+        "Cook in a hot covered pan until the topping is cooked.",
+        "Squeeze lemon over the top.",
+        "Roll or slice before serving."
+      ]
+    },
+    {
+      id: "turkey-doner-rice-bowl",
+      name: "Turkish Doner Rice Bowl",
+      country: "Turkey",
+      ingredients: ["beef", "rice", "yogurt", "garlic", "lemon", "paprika", "cucumber", "tomato", "oil", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["traditional", "premium", "savory", "dinner"],
+      steps: [
+        "Slice beef thinly and season with garlic, lemon, paprika, oil, and salt.",
+        "Cook beef in a hot pan until browned at the edges.",
+        "Mix yogurt with garlic and lemon.",
+        "Serve beef over rice with cucumber and tomato.",
+        "Spoon yogurt sauce over the bowl."
+      ]
+    },
+    {
+      id: "morocco-chicken-tagine",
+      name: "Moroccan Chicken Tagine",
+      country: "Morocco",
+      ingredients: ["chicken", "onion", "carrot", "potatoes", "garlic", "ginger", "cumin", "cinnamon", "lemon", "oil"],
+      time: 45,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "comfort", "dinner"],
+      steps: [
+        "Brown chicken in oil and remove it from the pot.",
+        "Cook onion, garlic, ginger, cumin, and cinnamon until fragrant.",
+        "Add carrot, potatoes, chicken, lemon, salt, and water.",
+        "Cover and simmer until the chicken is tender.",
+        "Reduce the sauce until it coats the vegetables."
+      ]
+    },
+    {
+      id: "morocco-harira-soup",
+      name: "Moroccan Harira Soup",
+      country: "Morocco",
+      ingredients: ["lentils", "chickpeas", "tomato", "onion", "garlic", "ginger", "cumin", "cinnamon", "coriander", "lemon"],
+      time: 38,
+      difficulty: "Medium",
+      tags: ["traditional", "healthy", "comfort", "savory"],
+      steps: [
+        "Cook onion, garlic, ginger, cumin, and cinnamon until fragrant.",
+        "Add tomato, lentils, chickpeas, salt, and water.",
+        "Simmer until the lentils are soft.",
+        "Mash a small portion to thicken the soup.",
+        "Finish with coriander and lemon."
+      ]
+    },
+    {
+      id: "morocco-kefta-tomato-eggs",
+      name: "Kefta Tomato Eggs",
+      country: "Morocco",
+      ingredients: ["ground beef", "egg", "tomato", "onion", "garlic", "cumin", "paprika", "coriander", "oil", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["traditional", "spicy", "comfort", "dinner"],
+      steps: [
+        "Mix ground beef with cumin, paprika, coriander, and salt.",
+        "Shape into small meatballs.",
+        "Cook onion, garlic, and tomato into a thick sauce.",
+        "Add meatballs and simmer until cooked through.",
+        "Crack in eggs and cover until just set."
+      ]
+    },
+    {
+      id: "morocco-vegetable-couscous",
+      name: "Vegetable Couscous",
+      country: "Morocco",
+      ingredients: ["couscous", "carrot", "zucchini", "chickpeas", "onion", "garlic", "cumin", "cinnamon", "raisins", "oil"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["traditional", "healthy", "sweet", "savory"],
+      steps: [
+        "Cook onion and garlic in oil until soft.",
+        "Add carrot, zucchini, chickpeas, cumin, cinnamon, raisins, and salt.",
+        "Simmer with a splash of water until the vegetables are tender.",
+        "Prepare couscous with hot water and fluff it.",
+        "Spoon vegetables over the couscous."
+      ]
+    },
+    {
+      id: "brazil-feijoada-rice-bowl",
+      name: "Feijoada Rice Bowl",
+      country: "Brazil",
+      ingredients: ["beans", "beef", "rice", "onion", "garlic", "bay leaf", "orange", "oil", "salt", "pepper"],
+      time: 45,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "comfort", "dinner"],
+      steps: [
+        "Cook onion and garlic in oil until golden.",
+        "Add beef and brown it well.",
+        "Add beans, bay leaf, salt, pepper, and water.",
+        "Simmer until the beans are soft and the sauce is thick.",
+        "Serve over rice with orange slices."
+      ]
+    },
+    {
+      id: "brazil-cheese-bread-bites",
+      name: "Brazilian Cheese Bread Bites",
+      country: "Brazil",
+      ingredients: ["cheese", "egg", "milk", "oil", "wheat flour", "salt"],
+      time: 25,
+      difficulty: "Medium",
+      tags: ["traditional", "crispy", "comfort", "oven"],
+      steps: [
+        "Warm milk and oil with a pinch of salt.",
+        "Stir in wheat flour until a soft dough forms.",
+        "Beat in egg and cheese until sticky.",
+        "Scoop small portions onto a baking tray.",
+        "Bake until puffed and lightly golden."
+      ]
+    },
+    {
+      id: "brazil-brigadeiro-bites",
+      name: "Brigadeiro Cocoa Bites",
+      country: "Brazil",
+      ingredients: ["condensed milk", "cocoa powder", "butter", "chocolate", "sugar"],
+      time: 22,
+      difficulty: "Medium",
+      tags: ["traditional", "sweet", "comfort"],
+      steps: [
+        "Cook condensed milk, cocoa powder, and butter over low heat.",
+        "Stir constantly until the mixture pulls away from the pan.",
+        "Cool until safe to handle.",
+        "Roll into small balls.",
+        "Coat with chocolate or sugar."
+      ]
+    },
+    {
+      id: "brazil-chicken-moqueca",
+      name: "Brazilian Chicken Moqueca",
+      country: "Brazil",
+      ingredients: ["chicken", "coconut", "tomato", "onion", "bell pepper", "garlic", "lemon", "coriander", "oil", "salt"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["traditional", "creamy", "fresh", "dinner"],
+      steps: [
+        "Season chicken with lemon, garlic, and salt.",
+        "Cook onion and bell pepper in oil until soft.",
+        "Add tomato and simmer until saucy.",
+        "Add chicken and coconut, then cover and cook until tender.",
+        "Finish with coriander."
+      ]
+    },
+    {
+      id: "indonesia-nasi-goreng",
+      name: "Nasi Goreng",
+      country: "Indonesia",
+      ingredients: ["rice", "egg", "chicken", "garlic", "onion", "green chili", "soy sauce", "carrot", "oil", "salt"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "spicy", "leftover"],
+      steps: [
+        "Use cold cooked rice if possible.",
+        "Cook garlic, onion, and green chili in oil.",
+        "Add chicken and cook until done.",
+        "Add rice, carrot, soy sauce, and salt.",
+        "Serve with a fried egg on top."
+      ]
+    },
+    {
+      id: "indonesia-chicken-satay-rice",
+      name: "Chicken Satay Rice",
+      country: "Indonesia",
+      ingredients: ["chicken", "rice", "peanut butter", "soy sauce", "garlic", "ginger", "lemon", "cucumber", "oil", "salt"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["traditional", "premium", "savory", "dinner"],
+      steps: [
+        "Slice chicken and season it with garlic, ginger, soy sauce, lemon, and oil.",
+        "Cook chicken in a hot pan until browned.",
+        "Mix peanut butter with soy sauce, lemon, and warm water.",
+        "Serve chicken over rice.",
+        "Add peanut sauce and cucumber on the side."
+      ]
+    },
+    {
+      id: "indonesia-beef-rendang-bowl",
+      name: "Beef Rendang Bowl",
+      country: "Indonesia",
+      ingredients: ["beef", "rice", "coconut", "garlic", "ginger", "green chili", "cumin", "cinnamon", "lemon", "oil"],
+      time: 65,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "spicy", "premium"],
+      steps: [
+        "Brown beef in oil until the edges take color.",
+        "Blend or finely chop garlic, ginger, green chili, cumin, cinnamon, and lemon.",
+        "Cook the spice mixture until fragrant.",
+        "Add beef, coconut, salt, and water, then simmer slowly.",
+        "Cook until the beef is tender and the sauce becomes thick."
+      ]
+    },
+    {
+      id: "indonesia-gado-gado-salad",
+      name: "Gado Gado Salad",
+      country: "Indonesia",
+      ingredients: ["potatoes", "egg", "cabbage", "cucumber", "carrot", "tofu", "peanut butter", "soy sauce", "lemon", "garlic"],
+      time: 25,
+      difficulty: "Medium",
+      tags: ["traditional", "healthy", "savory"],
+      steps: [
+        "Boil potatoes, egg, carrot, and cabbage until tender.",
+        "Crisp tofu in a lightly oiled pan.",
+        "Mix peanut butter, soy sauce, lemon, garlic, and warm water into a sauce.",
+        "Arrange vegetables, tofu, and egg in a bowl.",
+        "Spoon peanut sauce over the top."
+      ]
+    },
+    {
+      id: "indonesia-soto-ayam",
+      name: "Soto Ayam Soup",
+      country: "Indonesia",
+      ingredients: ["chicken", "noodles", "egg", "garlic", "ginger", "turmeric", "cabbage", "lemon", "coriander", "salt"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["traditional", "comfort", "spicy", "dinner"],
+      steps: [
+        "Simmer chicken with garlic, ginger, turmeric, salt, and water.",
+        "Remove chicken and shred it.",
+        "Cook noodles separately until tender.",
+        "Add cabbage to the broth for 2 minutes.",
+        "Serve broth with noodles, chicken, egg, lemon, and coriander."
+      ]
+    },
+    {
+      id: "vietnam-chicken-pho-bowl",
+      name: "Chicken Pho Bowl",
+      country: "Vietnam",
+      ingredients: ["chicken", "noodles", "onion", "ginger", "cinnamon", "star anise", "lemon", "coriander", "green chili", "salt"],
+      time: 45,
+      difficulty: "Hard",
+      tags: ["traditional", "professional", "comfort", "fresh"],
+      steps: [
+        "Toast onion, ginger, cinnamon, and star anise in a dry pot until fragrant.",
+        "Add chicken, salt, and water, then simmer until the chicken is cooked.",
+        "Remove chicken and shred it.",
+        "Cook noodles separately.",
+        "Serve noodles with broth, chicken, lemon, coriander, and green chili."
+      ]
+    },
+    {
+      id: "vietnam-banh-mi-chicken-toast",
+      name: "Banh Mi Chicken Toast",
+      country: "Vietnam",
+      ingredients: ["chicken", "bread", "carrot", "cucumber", "onion", "vinegar", "sugar", "garlic", "lemon", "coriander"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "fresh", "dinner"],
+      steps: [
+        "Cook chicken with garlic, lemon, and salt until fully cooked.",
+        "Toss carrot and onion with vinegar and sugar for a quick pickle.",
+        "Toast bread until crisp.",
+        "Layer chicken, pickled carrot, onion, cucumber, and coriander.",
+        "Press the toast closed and serve warm."
+      ]
+    },
+    {
+      id: "vietnam-fresh-roll-bowl",
+      name: "Fresh Spring Roll Bowl",
+      country: "Vietnam",
+      ingredients: ["shrimp", "noodles", "lettuce", "cucumber", "carrot", "mint", "peanut butter", "soy sauce", "lemon", "garlic"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "fresh", "healthy"],
+      steps: [
+        "Cook noodles and rinse them under cool water.",
+        "Cook shrimp until pink.",
+        "Slice lettuce, cucumber, carrot, and mint.",
+        "Mix peanut butter, soy sauce, lemon, garlic, and warm water.",
+        "Arrange everything in a bowl and drizzle with sauce."
+      ]
+    },
+    {
+      id: "vietnam-lemongrass-chicken-rice",
+      name: "Lemongrass Chicken Rice",
+      country: "Vietnam",
+      ingredients: ["chicken", "rice", "garlic", "ginger", "lemon", "soy sauce", "honey", "cucumber", "oil", "salt"],
+      time: 24,
+      difficulty: "Medium",
+      tags: ["traditional", "quick", "savory", "dinner"],
+      steps: [
+        "Marinate chicken with garlic, ginger, lemon, soy sauce, honey, oil, and salt.",
+        "Cook chicken in a hot pan until browned and cooked through.",
+        "Let the chicken rest for 2 minutes.",
+        "Slice cucumber thinly.",
+        "Serve chicken over rice with cucumber."
+      ]
+    },
+    {
+      id: "global-classic-pancakes",
+      name: "Classic Pancakes",
+      country: "Global",
+      ingredients: ["wheat flour", "milk", "egg", "butter", "sugar", "honey", "salt"],
+      time: 15,
+      difficulty: "Easy",
+      tags: ["traditional", "quick", "breakfast", "sweet"],
+      steps: [
+        "Whisk wheat flour, milk, egg, sugar, and salt into a smooth batter.",
+        "Melt butter in a pan.",
+        "Pour small rounds of batter into the pan.",
+        "Flip when bubbles appear on top.",
+        "Serve with honey."
+      ]
+    },
+    {
+      id: "global-tomato-lentil-soup",
+      name: "Tomato Lentil Soup",
+      country: "Global",
+      ingredients: ["lentils", "tomato", "onion", "garlic", "carrot", "cumin", "lemon", "oil", "salt", "pepper"],
+      time: 28,
+      difficulty: "Easy",
+      tags: ["traditional", "healthy", "comfort", "cheap"],
+      steps: [
+        "Cook onion, garlic, carrot, and cumin in oil.",
+        "Add tomato, lentils, salt, pepper, and water.",
+        "Simmer until the lentils are soft.",
+        "Mash lightly for a thicker texture.",
+        "Finish with lemon."
       ]
     }
   ]

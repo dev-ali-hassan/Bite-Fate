@@ -128,6 +128,7 @@
                   <option value="all">Any difficulty</option>
                   <option value="Easy">Easy</option>
                   <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
                 </select>
               </label>
 
@@ -142,8 +143,17 @@
               </label>
 
               <label class="control">
+                <span>Oven use</span>
+                <select id="ovenFilter">
+                  <option value="all">Any method</option>
+                  <option value="no-oven">Without oven</option>
+                  <option value="oven">Needs oven</option>
+                </select>
+              </label>
+
+              <label class="control">
                 <span>Search recipes</span>
-                <input id="recipeSearch" type="search" autocomplete="off" placeholder="Name or ingredient" />
+                <input id="recipeSearch" type="search" autocomplete="off" placeholder="Search desired recipe with available ingredients" />
               </label>
             </div>
 
