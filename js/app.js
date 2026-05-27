@@ -111,10 +111,29 @@
     "mustard seeds": { calories: 10, protein: 1, fat: 1, carbs: 1, sugar: 0 },
     "fennel seeds": { calories: 7, protein: 0, fat: 0, carbs: 1, sugar: 0 },
     fenugreek: { calories: 7, protein: 1, fat: 0, carbs: 1, sugar: 0 },
+    "black cumin": { calories: 7, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    ajwain: { calories: 7, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    asafoetida: { calories: 2, protein: 0, fat: 0, carbs: 0, sugar: 0 },
+    amchur: { calories: 5, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    "black salt": { calories: 0, protein: 0, fat: 0, carbs: 0, sugar: 0 },
+    "kashmiri chili": { calories: 6, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    "kasuri methi": { calories: 4, protein: 0, fat: 0, carbs: 1, sugar: 0 },
+    "mustard oil": { calories: 120, protein: 0, fat: 14, carbs: 0, sugar: 0 },
+    tamarind: { calories: 20, protein: 0, fat: 0, carbs: 5, sugar: 4 },
     "soy sauce": { calories: 10, protein: 1, fat: 0, carbs: 1, sugar: 0 },
     vinegar: { calories: 3, protein: 0, fat: 0, carbs: 0, sugar: 0 },
     "peanut butter": { calories: 190, protein: 7, fat: 16, carbs: 7, sugar: 3 },
     honey: { calories: 65, protein: 0, fat: 0, carbs: 17, sugar: 17 },
+    sugar: { calories: 45, protein: 0, fat: 0, carbs: 12, sugar: 12 },
+    semolina: { calories: 180, protein: 6, fat: 1, carbs: 37, sugar: 1 },
+    vermicelli: { calories: 180, protein: 6, fat: 1, carbs: 38, sugar: 1 },
+    "gram flour": { calories: 180, protein: 10, fat: 3, carbs: 30, sugar: 5 },
+    "wheat flour": { calories: 180, protein: 6, fat: 1, carbs: 38, sugar: 1 },
+    "rice flakes": { calories: 160, protein: 3, fat: 1, carbs: 35, sugar: 0 },
+    peanuts: { calories: 170, protein: 7, fat: 14, carbs: 5, sugar: 1 },
+    khoya: { calories: 160, protein: 6, fat: 10, carbs: 12, sugar: 11 },
+    "condensed milk": { calories: 130, protein: 3, fat: 3, carbs: 22, sugar: 22 },
+    "milk powder": { calories: 120, protein: 6, fat: 6, carbs: 10, sugar: 10 },
     coriander: { calories: 2, protein: 0, fat: 0, carbs: 0, sugar: 0 },
     mint: { calories: 2, protein: 0, fat: 0, carbs: 0, sugar: 0 },
     broth: { calories: 20, protein: 2, fat: 1, carbs: 1, sugar: 0 }
@@ -166,6 +185,11 @@
     asparagus: { qty: 5, unit: "piece" },
     squash: { qty: 0.75, unit: "cup" },
     eggplant: { qty: 0.5, unit: "medium" },
+    turnip: { qty: 0.5, unit: "medium" },
+    "bottle gourd": { qty: 1, unit: "cup" },
+    "bitter gourd": { qty: 1, unit: "cup" },
+    "curry leaves": { qty: 6, unit: "leaf" },
+    "fenugreek leaves": { qty: 1, unit: "cup" },
     banana: { qty: 0.5, unit: "piece" },
     apple: { qty: 0.5, unit: "piece" },
     mango: { qty: 0.5, unit: "cup" },
@@ -181,6 +205,8 @@
     kiwi: { qty: 0.5, unit: "piece" },
     papaya: { qty: 0.5, unit: "cup" },
     pomegranate: { qty: 0.35, unit: "cup" },
+    tamarind: { qty: 1, unit: "tbsp" },
+    "raw mango": { qty: 0.5, unit: "piece" },
     dates: { qty: 2, unit: "piece" },
     coconut: { qty: 0.25, unit: "cup" },
     cheese: { qty: 40, unit: "g" },
@@ -188,7 +214,11 @@
     yogurt: { qty: 0.35, unit: "cup" },
     cream: { qty: 0.25, unit: "cup" },
     butter: { qty: 1, unit: "tbsp" },
+    khoya: { qty: 45, unit: "g" },
+    "condensed milk": { qty: 2, unit: "tbsp" },
+    "milk powder": { qty: 2, unit: "tbsp" },
     oil: { qty: 1, unit: "tbsp" },
+    "mustard oil": { qty: 1, unit: "tbsp" },
     salt: { qty: 0.25, unit: "tsp" },
     pepper: { qty: 0.125, unit: "tsp" },
     garlic: { qty: 1, unit: "clove" },
@@ -209,10 +239,28 @@
     "mustard seeds": { qty: 0.25, unit: "tsp" },
     "fennel seeds": { qty: 0.25, unit: "tsp" },
     fenugreek: { qty: 0.125, unit: "tsp" },
+    "black cumin": { qty: 0.25, unit: "tsp" },
+    ajwain: { qty: 0.25, unit: "tsp" },
+    asafoetida: { qty: 0.125, unit: "tsp" },
+    amchur: { qty: 0.25, unit: "tsp" },
+    "black salt": { qty: 0.25, unit: "tsp" },
+    "kashmiri chili": { qty: 0.25, unit: "tsp" },
+    "kasuri methi": { qty: 0.5, unit: "tsp" },
     "soy sauce": { qty: 1, unit: "tbsp" },
     vinegar: { qty: 0.5, unit: "tbsp" },
     "peanut butter": { qty: 1, unit: "tbsp" },
     honey: { qty: 1, unit: "tsp" },
+    sugar: { qty: 1, unit: "tbsp" },
+    "brown sugar": { qty: 1, unit: "tbsp" },
+    jaggery: { qty: 1, unit: "tbsp" },
+    semolina: { qty: 0.35, unit: "cup" },
+    vermicelli: { qty: 0.35, unit: "cup" },
+    "gram flour": { qty: 0.35, unit: "cup" },
+    "wheat flour": { qty: 0.5, unit: "cup" },
+    "rice flakes": { qty: 0.75, unit: "cup" },
+    peanuts: { qty: 2, unit: "tbsp" },
+    "rose water": { qty: 0.5, unit: "tsp" },
+    "kewra water": { qty: 0.25, unit: "tsp" },
     coriander: { qty: 1, unit: "tbsp" },
     mint: { qty: 1, unit: "tbsp" },
     broth: { qty: 0.75, unit: "cup" }
@@ -233,11 +281,27 @@
     "mustard seeds",
     "fennel seeds",
     "fenugreek",
+    "black cumin",
+    "ajwain",
+    "asafoetida",
+    "amchur",
+    "black salt",
+    "kashmiri chili",
+    "kasuri methi",
+    "mustard oil",
+    "curry leaves",
     "salt",
     "green chili"
   ]);
 
   const elements = {
+    appLayout: document.getElementById("appLayout"),
+    flowProgress: document.getElementById("flowProgress"),
+    optionIngredientSummary: document.getElementById("optionIngredientSummary"),
+    goOptionsButton: document.getElementById("goOptionsButton"),
+    cookRecipeButton: document.getElementById("cookRecipeButton"),
+    cookingPanel: document.getElementById("cookingPanel"),
+    resultToolbar: document.getElementById("resultToolbar"),
     ingredientGroups: document.getElementById("ingredientGroups"),
     selectedIngredientsList: document.getElementById("selectedIngredientsList"),
     selectedCount: document.getElementById("selectedCount"),
@@ -257,9 +321,6 @@
     recipeSearch: document.getElementById("recipeSearch"),
     recipeResults: document.getElementById("recipeResults"),
     recipeCount: document.getElementById("recipeCount"),
-    canMakeCount: document.getElementById("canMakeCount"),
-    almostCount: document.getElementById("almostCount"),
-    needMoreCount: document.getElementById("needMoreCount"),
     recipeDetailPanel: document.getElementById("recipeDetailPanel"),
     shoppingList: document.getElementById("shoppingList"),
     manualShoppingForm: document.getElementById("manualShoppingForm"),
@@ -268,8 +329,8 @@
     clearShoppingButton: document.getElementById("clearShoppingButton"),
     favoritesList: document.getElementById("favoritesList"),
     favoriteCount: document.getElementById("favoriteCount"),
-    surpriseButton: document.getElementById("surpriseButton"),
     allRecipesButton: document.getElementById("allRecipesButton"),
+    savedRecipesButton: document.getElementById("savedRecipesButton"),
     aiKeyPanel: document.getElementById("aiKeyPanel"),
     aiKeyStatus: document.getElementById("aiKeyStatus"),
     geminiKeyInput: document.getElementById("geminiKeyInput"),
@@ -277,8 +338,6 @@
     clearGeminiKeyButton: document.getElementById("clearGeminiKeyButton"),
     aiReadyBadge: document.getElementById("aiReadyBadge"),
     aiHelperText: document.getElementById("aiHelperText"),
-    generateAiRecipeButton: document.getElementById("generateAiRecipeButton"),
-    aiSurpriseButton: document.getElementById("aiSurpriseButton"),
     aiRecipeOutput: document.getElementById("aiRecipeOutput")
   };
 
@@ -303,6 +362,7 @@
     showMoreModes: false,
     showMoreTastes: false,
     currentView: "finder",
+    flowStep: "ingredients",
     servings: 2,
     difficultyFilter: "all",
     timeFilter: "all",
@@ -351,6 +411,7 @@
     elements.tasteFilters.addEventListener("click", handleTasteClick);
     elements.producePickerPanel.addEventListener("click", handleProducePickerClick);
     elements.recipeResults.addEventListener("click", handleRecipeResultClick);
+    elements.recipeResults.addEventListener("input", handleRecipeResultsInput);
     elements.recipeDetailPanel.addEventListener("click", handleRecipeDetailClick);
     elements.shoppingList.addEventListener("click", handleShoppingClick);
     elements.favoritesList.addEventListener("click", handleFavoriteClick);
@@ -402,13 +463,12 @@
     elements.removeCustomButton.addEventListener("click", removeCustomIngredients);
     elements.clearIngredientsButton.addEventListener("click", clearSelectedIngredients);
     elements.clearShoppingButton.addEventListener("click", clearShoppingList);
-    elements.surpriseButton.addEventListener("click", handleSurprise);
     elements.allRecipesButton.addEventListener("click", showAllRecipesScreen);
+    elements.savedRecipesButton.addEventListener("click", showSavedRecipesScreen);
     elements.saveGeminiKeyButton.addEventListener("click", saveGeminiKey);
     elements.clearGeminiKeyButton.addEventListener("click", clearGeminiKey);
-    elements.generateAiRecipeButton.addEventListener("click", () => generateAiRecipe("pantry"));
-    elements.aiSurpriseButton.addEventListener("click", () => generateAiRecipe("surprise"));
     elements.aiRecipeOutput.addEventListener("click", handleAiRecipeClick);
+    document.addEventListener("click", handleFlowClick);
 
     elements.geminiKeyInput.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
@@ -427,14 +487,41 @@
     renderAiPanel();
     syncModeButtons();
     syncTasteButtons();
+    renderFlow();
   }
 
   function renderResultsAndDetail() {
-    const recipesWithMatches = state.currentView === "allRecipes" ? getAllRecipesForLibrary() : getFilteredRecipes();
+    const recipesWithMatches = getRecipesForCurrentView();
     renderResults(recipesWithMatches);
-    renderStats(recipesWithMatches);
     renderRecipeDetail();
     syncViewButtons();
+  }
+
+  function renderFlow() {
+    const selected = Array.from(state.selectedIngredients).sort();
+    const selectedCount = selected.length;
+    const steps = ["ingredients", "options", "cooking", "results"];
+    const currentStepIndex = Math.max(0, steps.indexOf(state.flowStep));
+
+    elements.appLayout.dataset.flowStep = state.flowStep;
+    document.body.dataset.flowStep = state.flowStep;
+    elements.goOptionsButton.disabled = selectedCount === 0;
+    elements.cookRecipeButton.disabled = selectedCount === 0 || state.aiBusy;
+
+    if (selectedCount) {
+      const preview = selected.slice(0, 8).map(formatIngredient).join(", ");
+      const extra = selectedCount > 8 ? `, +${selectedCount - 8} more` : "";
+      elements.optionIngredientSummary.textContent = `${selectedCount} ingredient${selectedCount === 1 ? "" : "s"} selected: ${preview}${extra}.`;
+    } else {
+      elements.optionIngredientSummary.textContent = "No ingredients selected yet. Go back and choose at least one item.";
+    }
+
+    elements.flowProgress.querySelectorAll("[data-flow-step-indicator]").forEach((step) => {
+      const stepName = step.dataset.flowStepIndicator;
+      const stepIndex = steps.indexOf(stepName);
+      step.classList.toggle("active", stepName === state.flowStep);
+      step.classList.toggle("complete", stepIndex > -1 && stepIndex < currentStepIndex);
+    });
   }
 
   function renderCountryOptions() {
@@ -500,22 +587,23 @@
   function renderAiAccess() {
     const hasBrowserKey = Boolean(state.aiKey);
     const usingServerKey = state.aiSource === "server" && state.aiBackendReady;
+    const keyLocked = hasBrowserKey || usingServerKey;
 
     elements.aiKeyPanel.classList.toggle("using-env", usingServerKey);
-    elements.geminiKeyInput.hidden = usingServerKey;
-    elements.saveGeminiKeyButton.hidden = usingServerKey;
-    elements.clearGeminiKeyButton.hidden = usingServerKey && !hasBrowserKey;
+    elements.aiKeyPanel.classList.toggle("key-locked", keyLocked);
+    elements.geminiKeyInput.hidden = keyLocked;
+    elements.saveGeminiKeyButton.hidden = keyLocked;
+    elements.clearGeminiKeyButton.hidden = keyLocked;
 
     if (usingServerKey) {
-      elements.aiKeyStatus.textContent = "AI ready from .env";
+      elements.aiKeyStatus.textContent = "Key locked!";
       elements.geminiKeyInput.value = "";
       return;
     }
 
     if (hasBrowserKey) {
-      elements.aiKeyStatus.textContent = "AI key saved";
+      elements.aiKeyStatus.textContent = "Key locked!";
       elements.geminiKeyInput.value = "";
-      elements.geminiKeyInput.placeholder = "Key saved in this browser";
       return;
     }
 
@@ -529,22 +617,20 @@
     const accessText = state.aiSource === "server" ? "Using local .env" : state.aiKey ? "Using browser key" : "Offline";
 
     elements.aiReadyBadge.textContent = accessText;
-    elements.generateAiRecipeButton.disabled = state.aiBusy || !hasAccess || selectedCount === 0;
-    elements.aiSurpriseButton.disabled = state.aiBusy || !hasAccess;
 
     if (!hasAccess) {
       elements.aiHelperText.textContent = "Add your Gemini key in the header to create fresh recipes from your pantry.";
     } else if (selectedCount) {
       elements.aiHelperText.textContent = "AI will use your selected pantry ingredients, country focus, taste preference, and cooking modes.";
     } else {
-      elements.aiHelperText.textContent = "Select ingredients for a pantry recipe, or use AI Surprise for a creative idea.";
+      elements.aiHelperText.textContent = "Select ingredients, choose your style, then cook your recipe.";
     }
 
     if (state.aiBusy) {
       elements.aiRecipeOutput.innerHTML = `
         <div class="ai-empty">
           <strong>Cooking up a fresh idea...</strong>
-          <span>Gemini is building a new recipe from your current choices.</span>
+          <span>Your pantry and preferences are being turned into a fresh recipe.</span>
         </div>
       `;
       return;
@@ -557,6 +643,11 @@
           <span>Check the key, quota, or connection, then try again.</span>
         </div>
       `;
+      return;
+    }
+
+    if (!hasAccess && !state.aiRecipe) {
+      elements.aiRecipeOutput.innerHTML = "";
       return;
     }
 
@@ -579,8 +670,8 @@
     const missing = recipe.missingIngredients.length
       ? recipe.missingIngredients.map((ingredient) => `<li>${escapeHtml(formatIngredient(ingredient))}</li>`).join("")
       : `<li>Nothing extra needed.</li>`;
-    const steps = recipe.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
-    const tips = recipe.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("");
+    const steps = recipe.steps.map((step) => `<li>${escapeHtml(formatInstruction(step))}</li>`).join("");
+    const tips = recipe.tips.map((tip) => `<li>${escapeHtml(formatInstruction(tip))}</li>`).join("");
 
     return `
       <article class="ai-recipe-card">
@@ -617,11 +708,11 @@
           </section>
         </div>
         <section class="detail-section">
-          <h3>Steps</h3>
+          <h3>Easy Cooking Steps</h3>
           <ol>${steps}</ol>
         </section>
         <section class="detail-section">
-          <h3>Chef Notes</h3>
+          <h3>Helpful Tips</h3>
           <ul>${tips}</ul>
         </section>
       </article>
@@ -663,38 +754,32 @@
 
   function renderIngredientGroups() {
     const query = state.ingredientQuery;
-    const groups = Object.entries(ingredientCatalog)
+    const visibleGroups = Object.entries(ingredientCatalog)
+      .map(([category, ingredients]) => [category, ingredients.filter((ingredient) => ingredient.includes(query))])
+      .filter(([, ingredients]) => ingredients.length);
+    const usedCategories = new Set();
+    const groups = visibleGroups
       .map(([category, ingredients]) => {
-        const visibleIngredients = ingredients.filter((ingredient) => ingredient.includes(query));
-
-        if (!visibleIngredients.length) {
+        if (usedCategories.has(category)) {
           return "";
         }
 
-        return `
-          <section class="ingredient-category">
-            <h2>${escapeHtml(category)}</h2>
-            <div class="chip-grid">
-              ${visibleIngredients
-                .map((ingredient) => {
-                  const normalized = normalizeIngredient(ingredient);
-                  const active = state.selectedIngredients.has(normalized);
+        if (category === "Dairy" || category === "Sweet") {
+          const stackedCategories = ["Dairy", "Sweet"]
+            .map((stackCategory) => visibleGroups.find(([visibleCategory]) => visibleCategory === stackCategory))
+            .filter(Boolean);
 
-                  return `
-                    <button
-                      class="ingredient-chip ${active ? "active" : ""}"
-                      type="button"
-                      data-ingredient="${escapeHtml(normalized)}"
-                      aria-pressed="${active}"
-                    >
-                      ${escapeHtml(formatIngredient(normalized))}
-                    </button>
-                  `;
-                })
-                .join("")}
+          stackedCategories.forEach(([stackCategory]) => usedCategories.add(stackCategory));
+
+          return `
+            <div class="ingredient-category-stack">
+              ${stackedCategories.map(([stackCategory, stackIngredients]) => renderIngredientCategory(stackCategory, stackIngredients)).join("")}
             </div>
-          </section>
-        `;
+          `;
+        }
+
+        usedCategories.add(category);
+        return renderIngredientCategory(category, ingredients);
       })
       .join("");
 
@@ -706,12 +791,40 @@
     `;
   }
 
+  function renderIngredientCategory(category, ingredients) {
+    return `
+      <section class="ingredient-category ingredient-category-${escapeHtml(category.toLowerCase())}">
+        <h2>${escapeHtml(category)}</h2>
+        <div class="chip-grid">
+          ${ingredients
+            .map((ingredient) => {
+              const normalized = normalizeIngredient(ingredient);
+              const active = state.selectedIngredients.has(normalized);
+
+              return `
+                <button
+                  class="ingredient-chip ${active ? "active" : ""}"
+                  type="button"
+                  data-ingredient="${escapeHtml(normalized)}"
+                  aria-pressed="${active}"
+                >
+                  ${escapeHtml(formatIngredient(normalized))}
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </section>
+    `;
+  }
+
   function renderSelectedIngredients() {
     const selected = Array.from(state.selectedIngredients).sort();
     elements.selectedCount.textContent = `${selected.length} selected`;
 
     if (!selected.length) {
       elements.selectedIngredientsList.innerHTML = `<p class="muted">No ingredients selected.</p>`;
+      renderFlow();
       return;
     }
 
@@ -725,11 +838,17 @@
         `
       )
       .join("");
+    renderFlow();
   }
 
   function renderResults(recipeMatches) {
     if (state.currentView === "allRecipes") {
       renderAllRecipesLibrary(recipeMatches);
+      return;
+    }
+
+    if (state.currentView === "savedRecipes") {
+      renderSavedRecipesLibrary(recipeMatches);
       return;
     }
 
@@ -754,29 +873,11 @@
       return;
     }
 
-    const groups = [
-      { key: "canMake", title: "Can Make", items: recipeMatches.filter((recipe) => recipe.status === "canMake") },
-      { key: "almost", title: "Almost There", items: recipeMatches.filter((recipe) => recipe.status === "almost") },
-      { key: "needMore", title: "Need More Items", items: recipeMatches.filter((recipe) => recipe.status === "needMore") }
-    ];
-
-    elements.recipeResults.innerHTML =
-      groups
-        .filter((group) => group.items.length)
-        .map(
-          (group) => `
-            <section class="result-group" data-group="${group.key}">
-              <div class="section-title-row">
-                <h2>${group.title}</h2>
-                <span>${group.items.length}</span>
-              </div>
-              <div class="recipe-grid">
-                ${group.items.map(renderRecipeCard).join("")}
-              </div>
-            </section>
-          `
-        )
-        .join("");
+    elements.recipeResults.innerHTML = `
+      <div class="recipe-grid">
+        ${recipeMatches.map(renderRecipeCard).join("")}
+      </div>
+    `;
   }
 
   function renderAllRecipesLibrary(recipeMatches) {
@@ -790,38 +891,82 @@
       .filter((group) => group.items.length);
 
     elements.recipeCount.textContent = `${recipeMatches.length} recipes`;
+    const showLibraryIntro = !state.activeRecipeId;
+
+    elements.recipeResults.innerHTML = `
+      ${showLibraryIntro
+        ? `
+          <section class="library-hero panel">
+            <div>
+              <p class="eyebrow">Recipe Library</p>
+              <h2>All recipes in Bite Fate</h2>
+              <p>Browse every recipe in the app. Your ingredient matcher stays separate on the first screen.</p>
+            </div>
+            <button class="btn ghost" type="button" data-action="back-to-finder">Back to Finder</button>
+          </section>
+        `
+        : ""}
+      <section class="library-search panel">
+        <label class="field-label" for="libraryRecipeSearch">Search all recipes</label>
+        <input id="libraryRecipeSearch" class="full-input" type="search" autocomplete="off" placeholder="Search by recipe, country, or ingredient" value="${escapeHtml(state.recipeQuery)}" />
+      </section>
+      ${recipeMatches.length
+        ? groupedByCountry
+            .map(
+              (group) => `
+                <section class="result-group" data-group="${escapeHtml(group.key)}">
+                  <div class="section-title-row">
+                    <h2>${escapeHtml(group.title)}</h2>
+                  </div>
+                  <div class="recipe-grid">
+                    ${group.items.map(renderRecipeCard).join("")}
+                  </div>
+                </section>
+              `
+            )
+            .join("")
+        : `
+          <div class="empty-card saved-empty">
+            <p class="eyebrow">No results</p>
+            <h2>No recipes found</h2>
+            <p>Try a different recipe name, country, or ingredient.</p>
+          </div>
+        `}
+    `;
+  }
+
+  function renderSavedRecipesLibrary(recipeMatches) {
+    elements.recipeCount.textContent = `${recipeMatches.length} saved`;
 
     elements.recipeResults.innerHTML = `
       <section class="library-hero panel">
         <div>
-          <p class="eyebrow">Recipe Library</p>
-          <h2>All recipes in Bite Fate</h2>
-          <p>Browse every saved recipe here. Your ingredient matcher stays separate on the first screen.</p>
+          <p class="eyebrow">Saved Recipes</p>
+          <h2>Your favorite recipes</h2>
+          <p>Everything you saved appears here, ready to open again.</p>
         </div>
         <button class="btn ghost" type="button" data-action="back-to-finder">Back to Finder</button>
       </section>
-      ${groupedByCountry
-        .map(
-          (group) => `
-            <section class="result-group" data-group="${escapeHtml(group.key)}">
-              <div class="section-title-row">
-                <h2>${escapeHtml(group.title)}</h2>
-                <span>${group.items.length}</span>
-              </div>
-              <div class="recipe-grid">
-                ${group.items.map(renderRecipeCard).join("")}
-              </div>
-            </section>
-          `
-        )
-        .join("")}
+      ${recipeMatches.length
+        ? `
+          <div class="recipe-grid">
+            ${recipeMatches.map(renderRecipeCard).join("")}
+          </div>
+        `
+        : `
+          <div class="empty-card saved-empty">
+            <p class="eyebrow">Saved Recipes</p>
+            <h2>No saved recipes</h2>
+            <p>Tap Save on any recipe card, then your saved recipes will appear here.</p>
+          </div>
+        `}
     `;
   }
 
   function renderRecipeCard(recipe) {
     const favorite = state.favoriteIds.has(recipe.id);
     const missingLabel = recipe.missingIngredients.length
-      ? recipe.missingIngredients.slice(0, 4).map(formatIngredient).join(", ")
+      ? `${recipe.missingIngredients.slice(0, 4).map(formatIngredient).join(", ")}${recipe.missingIngredients.length > 4 ? ", ..." : ""}`
       : "None";
     const matchedLabel = recipe.matchedIngredients.length
       ? recipe.matchedIngredients.slice(0, 4).map(formatIngredient).join(", ")
@@ -864,26 +1009,20 @@
     `;
   }
 
-  function renderStats(recipeMatches) {
-    if (state.currentView !== "allRecipes" && !state.selectedIngredients.size) {
-      elements.canMakeCount.textContent = "0";
-      elements.almostCount.textContent = "0";
-      elements.needMoreCount.textContent = "0";
-      return;
-    }
-
-    elements.canMakeCount.textContent = recipeMatches.filter((recipe) => recipe.status === "canMake").length;
-    elements.almostCount.textContent = recipeMatches.filter((recipe) => recipe.status === "almost").length;
-    elements.needMoreCount.textContent = recipeMatches.filter((recipe) => recipe.status === "needMore").length;
-  }
-
   function renderRecipeDetail() {
     const recipe = getEnrichedRecipes().find((item) => item.id === state.activeRecipeId);
-    const shouldHideEmptyDetail = state.currentView === "finder" && !state.selectedIngredients.size;
+    const shouldHideEmptyDetail =
+      !recipe &&
+      (state.flowStep === "results" || state.currentView !== "finder" || !state.selectedIngredients.size);
 
-    elements.recipeDetailPanel.hidden = shouldHideEmptyDetail && !recipe;
+    elements.recipeDetailPanel.hidden = shouldHideEmptyDetail;
 
     if (!recipe) {
+      if (shouldHideEmptyDetail) {
+        elements.recipeDetailPanel.innerHTML = "";
+        return;
+      }
+
       elements.recipeDetailPanel.innerHTML = `
         <div class="empty-card compact-empty">
           <p class="eyebrow">Cook</p>
@@ -897,6 +1036,7 @@
     elements.recipeDetailPanel.hidden = false;
     const favorite = state.favoriteIds.has(recipe.id);
     const nutrition = recipe.nutrition || estimateNutrition(recipe);
+    const scaledNutrition = scaleNutrition(nutrition, state.servings);
     const scaledIngredients = getScaledIngredients(recipe, state.servings);
     const ingredients = renderIngredientAmountList(recipe, scaledIngredients);
 
@@ -926,8 +1066,8 @@
 
       <section class="detail-section nutrition-section">
         <h3>Nutrition estimate</h3>
-        ${renderNutritionGrid(nutrition)}
-        <p class="nutrition-note">Approximate per serving, based on common ingredient portions.</p>
+        ${renderNutritionGrid(scaledNutrition)}
+        <p class="nutrition-note">Approximate total for ${state.servings} ${state.servings === 1 ? "serving" : "servings"}, based on common ingredient portions.</p>
       </section>
 
       <div class="detail-actions">
@@ -947,7 +1087,7 @@
       </section>
 
       <section class="detail-section">
-        <h3>Detailed cooking procedure</h3>
+        <h3>Easy Cooking Steps</h3>
         ${renderDetailedProcedure(recipe, scaledIngredients)}
       </section>
     `;
@@ -1018,8 +1158,8 @@
 
       return `
         <li>
-          <p>${escapeHtml(step)}</p>
-          ${amountLine ? `<small>Use: ${escapeHtml(amountLine)}.</small>` : ""}
+          <p>${escapeHtml(formatInstruction(step))}</p>
+          ${amountLine ? `<small>Use ${escapeHtml(amountLine)}.</small>` : ""}
         </li>
       `;
     });
@@ -1028,7 +1168,7 @@
       <ol class="step-list detailed-steps">
         <li>
           <p>Measure everything for ${state.servings} ${state.servings === 1 ? "serving" : "servings"} before you heat the pan.</p>
-          <small>Start with: ${escapeHtml(prepLine)}.</small>
+          <small>Start with ${escapeHtml(prepLine)}.</small>
         </li>
         ${measuredSteps.join("")}
       </ol>
@@ -1233,17 +1373,7 @@
           return true;
         }
 
-        const tasteLabels = getRecipeTastePreferences(recipe).map((preference) => preference.label);
-        const searchable = [
-          recipe.name,
-          recipe.country,
-          recipe.difficulty,
-          ...recipe.tags,
-          ...tasteLabels,
-          ...recipe.ingredients
-        ].join(" ").toLowerCase();
-
-        return searchable.includes(query);
+        return getRecipeSearchText(recipe).includes(query);
       })
       .sort((a, b) => {
         if (b.matchPercent !== a.matchPercent) {
@@ -1258,14 +1388,55 @@
       });
   }
 
+  function getRecipesForCurrentView() {
+    if (state.currentView === "allRecipes") {
+      return getAllRecipesForLibrary();
+    }
+
+    if (state.currentView === "savedRecipes") {
+      return getSavedRecipesForLibrary();
+    }
+
+    return getFilteredRecipes();
+  }
+
   function getAllRecipesForLibrary() {
-    return getEnrichedRecipes().sort((a, b) => {
+    return filterRecipesByQuery(getEnrichedRecipes()).sort((a, b) => {
       if (a.country !== b.country) {
         return a.country.localeCompare(b.country);
       }
 
       return a.name.localeCompare(b.name);
     });
+  }
+
+  function getSavedRecipesForLibrary() {
+    return filterRecipesByQuery(getEnrichedRecipes())
+      .filter((recipe) => state.favoriteIds.has(recipe.id))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  function filterRecipesByQuery(recipeList) {
+    const query = state.recipeQuery;
+
+    if (!query) {
+      return recipeList;
+    }
+
+    return recipeList.filter((recipe) => getRecipeSearchText(recipe).includes(query));
+  }
+
+  function getRecipeSearchText(recipe) {
+    const tasteLabels = getRecipeTastePreferences(recipe).map((preference) => preference.label);
+
+    return [
+      recipe.name,
+      recipe.country,
+      recipe.difficulty,
+      ...recipe.tags,
+      ...tasteLabels,
+      ...recipe.ingredients
+    ].join(" ").toLowerCase();
   }
 
   function handleIngredientClick(event) {
@@ -1371,8 +1542,43 @@
     renderResultsAndDetail();
   }
 
+  function handleFlowClick(event) {
+    const actionButton = event.target.closest("[data-flow-action]");
+
+    if (!actionButton) {
+      return;
+    }
+
+    const action = actionButton.dataset.flowAction;
+
+    if (action === "next-options") {
+      if (!state.selectedIngredients.size) {
+        focusPantryStart();
+        return;
+      }
+
+      goToFlowStep("options");
+    }
+
+    if (action === "back-ingredients") {
+      goToFlowStep("ingredients");
+    }
+
+    if (action === "back-options") {
+      goToFlowStep("options");
+    }
+
+    if (action === "cook") {
+      startCookingFlow();
+    }
+  }
+
   function handleRecipeResultClick(event) {
     const actionButton = event.target.closest("[data-action]");
+
+    if (event.target.matches("#libraryRecipeSearch")) {
+      return;
+    }
 
     if (!actionButton) {
       return;
@@ -1398,9 +1604,23 @@
 
     if (actionButton.dataset.action === "back-to-finder") {
       state.currentView = "finder";
+      state.flowStep = state.selectedIngredients.size ? "results" : "ingredients";
+      state.recipeQuery = "";
+      elements.recipeSearch.value = "";
       renderResultsAndDetail();
+      renderFlow();
       scrollContentTop();
     }
+  }
+
+  function handleRecipeResultsInput(event) {
+    if (!event.target.matches("#libraryRecipeSearch")) {
+      return;
+    }
+
+    state.recipeQuery = event.target.value.trim().toLowerCase();
+    elements.recipeSearch.value = event.target.value;
+    renderResultsAndDetail();
   }
 
   function handleRecipeDetailClick(event) {
@@ -1549,23 +1769,53 @@
     });
   }
 
-  function handleSurprise() {
-    state.currentView = "finder";
+  function goToFlowStep(step) {
+    state.flowStep = step;
+    state.currentView = step === "results" && ["allRecipes", "savedRecipes"].includes(state.currentView) ? state.currentView : "finder";
     renderResultsAndDetail();
+    renderAiPanel();
+    renderFlow();
+    scrollFlowTop();
+  }
+
+  async function startCookingFlow() {
+    if (state.aiBusy) {
+      return;
+    }
 
     if (!state.selectedIngredients.size) {
+      goToFlowStep("ingredients");
       focusPantryStart();
       return;
     }
 
-    if (hasAiAccess()) {
-      generateAiRecipe("pantry");
-      return;
+    const canCreateAiRecipe = hasAiAccess();
+    state.currentView = "finder";
+    state.flowStep = "cooking";
+    state.aiRecipe = null;
+    state.aiMessage = "";
+    renderResultsAndDetail();
+    renderAiPanel();
+    renderFlow();
+    scrollFlowTop();
+
+    const startedAt = Date.now();
+    if (canCreateAiRecipe) {
+      await generateAiRecipe("pantry", { stayInFlow: true, skipScroll: true });
+    } else {
+      await sleep(900);
+    }
+    const remainingAnimationTime = Math.max(0, 1600 - (Date.now() - startedAt));
+
+    if (remainingAnimationTime) {
+      await sleep(remainingAnimationTime);
     }
 
-    state.aiMessage = "Add a Gemini key, then use Generate From Pantry to create a recipe from your selected ingredients.";
+    state.flowStep = "results";
+    renderResultsAndDetail();
     renderAiPanel();
-    scrollAiPanelIntoView();
+    renderFlow();
+    scrollFlowTop();
   }
 
   function openRandomRecipe() {
@@ -1587,14 +1837,38 @@
     });
   }
 
+  function scrollFlowTop() {
+    window.requestAnimationFrame(() => {
+      elements.flowProgress.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
   function showAllRecipesScreen() {
     state.currentView = state.currentView === "allRecipes" ? "finder" : "allRecipes";
+    state.flowStep = state.currentView === "allRecipes" ? "results" : state.selectedIngredients.size ? "results" : "ingredients";
+    state.activeRecipeId = null;
     renderResultsAndDetail();
+    renderFlow();
+    scrollContentTop();
+  }
+
+  function showSavedRecipesScreen() {
+    state.currentView = state.currentView === "savedRecipes" ? "finder" : "savedRecipes";
+    state.flowStep = state.currentView === "savedRecipes" ? "results" : state.selectedIngredients.size ? "results" : "ingredients";
+    state.activeRecipeId = null;
+    renderResultsAndDetail();
+    renderFlow();
     scrollContentTop();
   }
 
   function syncViewButtons() {
     elements.allRecipesButton.textContent = state.currentView === "allRecipes" ? "Back to Finder" : "All Recipes";
+    elements.savedRecipesButton.textContent = state.currentView === "savedRecipes" ? "Back to Finder" : "Saved Recipes";
+    elements.allRecipesButton.classList.toggle("active", state.currentView === "allRecipes");
+    elements.savedRecipesButton.classList.toggle("active", state.currentView === "savedRecipes");
     document.body.dataset.view = state.currentView;
   }
 
@@ -1648,6 +1922,7 @@
 
     renderAiAccess();
     renderAiPanel();
+    renderFlow();
   }
 
   function setAiSourceFromKey() {
@@ -1655,6 +1930,7 @@
     state.aiSource = state.aiKey ? "browser" : "none";
     renderAiAccess();
     renderAiPanel();
+    renderFlow();
   }
 
   function saveGeminiKey() {
@@ -1672,6 +1948,7 @@
     state.aiMessage = "";
     renderAiAccess();
     renderAiPanel();
+    renderFlow();
   }
 
   function clearGeminiKey() {
@@ -1682,9 +1959,10 @@
     state.aiMessage = "";
     renderAiAccess();
     renderAiPanel();
+    renderFlow();
   }
 
-  async function generateAiRecipe(mode) {
+  async function generateAiRecipe(mode, options = {}) {
     if (state.aiBusy) {
       return;
     }
@@ -1705,7 +1983,11 @@
     state.aiMessage = "";
     state.aiRecipe = null;
     renderAiPanel();
-    scrollAiPanelIntoView();
+    renderFlow();
+
+    if (!options.skipScroll) {
+      scrollAiPanelIntoView();
+    }
 
     try {
       const prompt = buildAiRecipePrompt(mode);
@@ -1719,6 +2001,7 @@
       state.aiBusy = false;
       renderAiAccess();
       renderAiPanel();
+      renderFlow();
     }
   }
 
@@ -1818,16 +2101,18 @@
 
     return `
 You are the AI chef inside a recipe app called Bite Fate.
-Create one original, practical recipe that is not copied from a famous recipe word-for-word.
-Use the selected pantry ingredients as the main idea. You may add up to 3 missing common ingredients if needed.
+Create one original, practical recipe from the user's guided choices.
+Use every choice below as useful context. Make the selected pantry ingredients the main idea, and only add up to 3 missing common ingredients if needed.
+The recipe should feel personal, beginner-friendly, and realistic for home cooking.
 
-Selected pantry ingredients: ${ingredientPool.join(", ")}
-Generation style: ${mode === "surprise" ? "creative surprise, still realistic for home cooking" : "best pantry match"}
-Country focus: ${countryFocus}
-Difficulty preference: ${difficulty}
-Cook time preference: ${cookTime}
-Taste preference: ${tastePreference && tastePreference.id !== "all" ? tastePreference.label : "any taste"}
-Cooking modes: ${activeModeLabels.length ? activeModeLabels.join(", ") : "none selected"}
+User data from the app:
+- Selected pantry ingredients: ${ingredientPool.join(", ")}
+- Generation style: ${mode === "surprise" ? "creative surprise, still realistic for home cooking" : "best pantry match"}
+- Country focus: ${countryFocus}
+- Difficulty preference: ${difficulty}
+- Cook time preference: ${cookTime}
+- Taste preference: ${tastePreference && tastePreference.id !== "all" ? tastePreference.label : "any taste"}
+- Cooking modes: ${activeModeLabels.length ? activeModeLabels.join(", ") : "none selected"}
 
 Return only valid JSON. No markdown. No extra text.
 Use this exact shape:
@@ -1851,7 +2136,7 @@ Use this exact shape:
   "tips": ["tip 1", "tip 2"]
 }
 
-Nutrition is an approximate per-serving estimate. Keep ingredients lowercase. Keep steps beginner-friendly. Do not include unsafe food advice.
+Nutrition is an approximate per-serving estimate. Keep ingredients lowercase. Keep each step beginner-friendly, start every step sentence with a capital letter, and include useful cooking details like heat level, order, texture cues, and when to add seasoning. Do not include unsafe food advice.
     `.trim();
   }
 
@@ -2023,7 +2308,7 @@ Nutrition is an approximate per-serving estimate. Keep ingredients lowercase. Ke
       ...recipe.ingredients.map((ingredient) => `- ${formatIngredient(ingredient)}`),
       "",
       "Steps:",
-      ...recipe.steps.map((step, index) => `${index + 1}. ${step}`)
+      ...recipe.steps.map((step, index) => `${index + 1}. ${formatInstruction(step)}`)
     ].join("\n");
 
     navigator.clipboard?.writeText(text);
@@ -2117,6 +2402,19 @@ Nutrition is an approximate per-serving estimate. Keep ingredients lowercase. Ke
       .join(" ");
   }
 
+  function formatInstruction(value) {
+    const text = String(value || "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (!text) {
+      return "";
+    }
+
+    const capitalized = text.replace(/(^|[.!?]\s+)([a-z])/g, (match, prefix, letter) => `${prefix}${letter.toUpperCase()}`);
+    return /[.!?]$/.test(capitalized) ? capitalized : `${capitalized}.`;
+  }
+
   function formatTag(value) {
     return formatIngredient(String(value).replace(/-/g, " "));
   }
@@ -2178,6 +2476,18 @@ Nutrition is an approximate per-serving estimate. Keep ingredients lowercase. Ke
     `;
   }
 
+  function scaleNutrition(nutrition, servings) {
+    const multiplier = clampNumber(servings, 1, 12, 1);
+
+    return {
+      calories: Math.round((nutrition.calories || 0) * multiplier),
+      protein: Math.round((nutrition.protein || 0) * multiplier),
+      fat: Math.round((nutrition.fat || 0) * multiplier),
+      carbs: Math.round((nutrition.carbs || 0) * multiplier),
+      sugar: Math.round((nutrition.sugar || 0) * multiplier)
+    };
+  }
+
   function estimateNutrition(recipe) {
     const totals = recipe.ingredients.reduce(
       (sum, ingredient) => {
@@ -2211,6 +2521,10 @@ Nutrition is an approximate per-serving estimate. Keep ingredients lowercase. Ke
 
   function createId(value) {
     return `${value.replace(/\s+/g, "-")}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+  }
+
+  function sleep(milliseconds) {
+    return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
   }
 
   function escapeHtml(value) {

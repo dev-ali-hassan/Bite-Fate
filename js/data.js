@@ -36,6 +36,8 @@ const BITE_FATE_DATA = {
       "basil",
       "spring onion",
       "leek",
+      "curry leaves",
+      "fenugreek leaves",
       "garlic",
       "ginger",
       "green chili",
@@ -66,7 +68,9 @@ const BITE_FATE_DATA = {
       "apricot",
       "raspberries",
       "blackberries",
-      "grapefruit"
+      "grapefruit",
+      "tamarind",
+      "raw mango"
     ],
     Dairy: [
       "cheese",
@@ -82,7 +86,10 @@ const BITE_FATE_DATA = {
       "cottage cheese",
       "sour cream",
       "buttermilk",
-      "ghee"
+      "ghee",
+      "khoya",
+      "condensed milk",
+      "milk powder"
     ],
     Spices: [
       "oil",
@@ -115,6 +122,13 @@ const BITE_FATE_DATA = {
       "thyme",
       "rosemary",
       "sesame seeds",
+      "ajwain",
+      "asafoetida",
+      "amchur",
+      "black salt",
+      "kashmiri chili",
+      "kasuri methi",
+      "mustard oil",
       "soy sauce",
       "vinegar"
     ],
@@ -139,7 +153,15 @@ const BITE_FATE_DATA = {
       "walnuts",
       "pistachios",
       "cashews",
-      "chia seeds"
+      "chia seeds",
+      "semolina",
+      "vermicelli",
+      "rose water",
+      "kewra water",
+      "gram flour",
+      "wheat flour",
+      "rice flakes",
+      "peanuts"
     ]
   },
 
@@ -482,6 +504,11 @@ const BITE_FATE_DATA = {
     blackberries: "blackberries",
     grapefruits: "grapefruit",
     grapefruit: "grapefruit",
+    tamarind: "tamarind",
+    imli: "tamarind",
+    "raw mango": "raw mango",
+    "raw mangoes": "raw mango",
+    kairi: "raw mango",
     date: "dates",
     dates: "dates",
     coconuts: "coconut",
@@ -543,6 +570,11 @@ const BITE_FATE_DATA = {
     scallion: "spring onion",
     leeks: "leek",
     leek: "leek",
+    "curry leaf": "curry leaves",
+    "curry leaves": "curry leaves",
+    "fenugreek leaves": "fenugreek leaves",
+    "methi leaves": "fenugreek leaves",
+    "methi leaf": "fenugreek leaves",
     capsicum: "bell pepper",
     "bell peppers": "bell pepper",
     chilli: "green chili",
@@ -587,6 +619,20 @@ const BITE_FATE_DATA = {
     "sesame seed": "sesame seeds",
     "sesame seeds": "sesame seeds",
     til: "sesame seeds",
+    ajwain: "ajwain",
+    carom: "ajwain",
+    "carom seeds": "ajwain",
+    hing: "asafoetida",
+    asafoetida: "asafoetida",
+    amchur: "amchur",
+    "dry mango powder": "amchur",
+    "black salt": "black salt",
+    "kala namak": "black salt",
+    "kashmiri chili": "kashmiri chili",
+    "kashmiri chilli": "kashmiri chili",
+    "kasuri methi": "kasuri methi",
+    "dried fenugreek": "kasuri methi",
+    "mustard oil": "mustard oil",
     ghee: "ghee",
     coriander: "coriander",
     cilantro: "coriander",
@@ -599,6 +645,10 @@ const BITE_FATE_DATA = {
     "cottage cheese": "cottage cheese",
     "sour cream": "sour cream",
     buttermilk: "buttermilk",
+    khoya: "khoya",
+    mawa: "khoya",
+    "condensed milk": "condensed milk",
+    "milk powder": "milk powder",
     "brown sugar": "brown sugar",
     jaggery: "jaggery",
     gur: "jaggery",
@@ -622,7 +672,23 @@ const BITE_FATE_DATA = {
     cashew: "cashews",
     cashews: "cashews",
     "chia seed": "chia seeds",
-    "chia seeds": "chia seeds"
+    "chia seeds": "chia seeds",
+    suji: "semolina",
+    sooji: "semolina",
+    semolina: "semolina",
+    vermicelli: "vermicelli",
+    seviyan: "vermicelli",
+    seviyaan: "vermicelli",
+    "rose water": "rose water",
+    "kewra water": "kewra water",
+    besan: "gram flour",
+    "gram flour": "gram flour",
+    atta: "wheat flour",
+    "wheat flour": "wheat flour",
+    poha: "rice flakes",
+    "rice flakes": "rice flakes",
+    peanut: "peanuts",
+    peanuts: "peanuts"
   },
 
   recipes: [
@@ -1480,6 +1546,431 @@ const BITE_FATE_DATA = {
         "Serve with rice."
       ]
     },
+    {
+      id: "pak-chicken-handi",
+      name: "Chicken Handi",
+      country: "Pakistan",
+      ingredients: ["chicken", "yogurt", "cream", "tomato", "onion", "garlic", "ginger", "green chili", "garam masala", "kasuri methi", "oil", "salt"],
+      time: 40,
+      difficulty: "Medium",
+      tags: ["premium", "dinner", "comfort"],
+      steps: [
+        "Cook onion in oil until soft and lightly golden.",
+        "Add garlic, ginger, chicken, and salt, then cook until the chicken changes color.",
+        "Add tomato, green chili, garam masala, and yogurt.",
+        "Simmer until the tomato breaks down and the chicken is tender.",
+        "Stir in cream and crushed kasuri methi.",
+        "Cook gently for 3 minutes until the handi is rich and glossy."
+      ]
+    },
+    {
+      id: "pak-aloo-paratha",
+      name: "Aloo Paratha",
+      country: "Pakistan",
+      ingredients: ["wheat flour", "potatoes", "onion", "green chili", "coriander", "cumin", "red chili powder", "ghee", "salt", "yogurt"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["cheap", "breakfast", "comfort"],
+      steps: [
+        "Knead wheat flour with water and a pinch of salt until soft.",
+        "Mash boiled potatoes with onion, green chili, coriander, cumin, red chili powder, and salt.",
+        "Roll one dough ball, place potato filling in the center, and seal it.",
+        "Roll gently into a flat paratha.",
+        "Cook on a hot pan with ghee until both sides are golden.",
+        "Serve with yogurt."
+      ]
+    },
+    {
+      id: "pak-lahori-chana",
+      name: "Lahori Chana",
+      country: "Pakistan",
+      ingredients: ["chickpeas", "onion", "tomato", "ginger", "garlic", "cumin", "coriander powder", "red chili powder", "garam masala", "black salt", "oil", "lemon"],
+      time: 35,
+      difficulty: "Easy",
+      tags: ["cheap", "comfort", "breakfast"],
+      steps: [
+        "Cook onion in oil until soft.",
+        "Add garlic, ginger, tomato, cumin, coriander powder, red chili powder, garam masala, and black salt.",
+        "Cook until the masala becomes thick.",
+        "Add chickpeas with a splash of water.",
+        "Simmer until the gravy is creamy and clings to the chickpeas.",
+        "Finish with lemon before serving."
+      ]
+    },
+    {
+      id: "pak-kadhi-pakora",
+      name: "Kadhi Pakora",
+      country: "Pakistan",
+      ingredients: ["yogurt", "gram flour", "onion", "turmeric", "red chili powder", "cumin", "mustard seeds", "curry leaves", "oil", "salt", "rice"],
+      time: 55,
+      difficulty: "Medium",
+      tags: ["cheap", "traditional", "comfort"],
+      steps: [
+        "Whisk yogurt, gram flour, turmeric, red chili powder, salt, and water until smooth.",
+        "Simmer the mixture slowly, stirring often, until it thickens.",
+        "Make a thick gram flour batter with onion, salt, and a little red chili powder.",
+        "Fry small pakoras in oil until golden.",
+        "Add pakoras to the kadhi and simmer for 8 minutes.",
+        "Temper mustard seeds, cumin, and curry leaves in oil, then pour over the kadhi."
+      ]
+    },
+    {
+      id: "pak-yakhni-chicken-pulao",
+      name: "Chicken Yakhni Pulao",
+      country: "Pakistan",
+      ingredients: ["chicken", "rice", "onion", "garlic", "ginger", "yogurt", "bay leaf", "black cumin", "cardamom", "cloves", "oil", "salt"],
+      time: 50,
+      difficulty: "Medium",
+      tags: ["premium", "traditional", "comfort"],
+      steps: [
+        "Cook chicken with garlic, ginger, bay leaf, black cumin, cardamom, cloves, salt, and water to make yakhni.",
+        "Strain and reserve the broth, keeping the chicken pieces aside.",
+        "Fry onion in oil until golden.",
+        "Add chicken and yogurt, then cook for a few minutes.",
+        "Add soaked rice and measured yakhni.",
+        "Cover and steam on low heat until the rice is fluffy."
+      ]
+    },
+    {
+      id: "pak-karela-gosht",
+      name: "Karela Gosht",
+      country: "Pakistan",
+      ingredients: ["mutton", "bitter gourd", "onion", "tomato", "garlic", "ginger", "turmeric", "red chili powder", "cumin", "oil", "salt", "coriander"],
+      time: 60,
+      difficulty: "Medium",
+      tags: ["traditional", "premium", "dinner"],
+      steps: [
+        "Slice bitter gourd, salt it lightly, rest for 10 minutes, then rinse and squeeze dry.",
+        "Fry bitter gourd until lightly browned and set aside.",
+        "Cook onion, garlic, ginger, tomato, turmeric, red chili powder, cumin, and salt in oil.",
+        "Add mutton and brown it in the masala.",
+        "Add water, cover, and simmer until the meat is tender.",
+        "Stir in fried bitter gourd and finish with coriander."
+      ]
+    },
+    {
+      id: "pak-lauki-chana-dal",
+      name: "Lauki Chana Dal",
+      country: "Pakistan",
+      ingredients: ["bottle gourd", "lentils", "onion", "tomato", "garlic", "ginger", "turmeric", "cumin", "red chili powder", "oil", "salt", "coriander"],
+      time: 38,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "traditional"],
+      steps: [
+        "Cook lentils with turmeric and salt until partly soft.",
+        "Cook onion, garlic, ginger, tomato, cumin, and red chili powder in oil.",
+        "Add bottle gourd and stir until coated in masala.",
+        "Add the partly cooked lentils with a little water.",
+        "Simmer until both dal and bottle gourd are tender.",
+        "Finish with coriander."
+      ]
+    },
+    {
+      id: "pak-chicken-pakora",
+      name: "Chicken Pakora",
+      country: "Pakistan",
+      ingredients: ["chicken", "gram flour", "yogurt", "garlic", "ginger", "green chili", "red chili powder", "cumin", "coriander", "oil", "salt"],
+      time: 30,
+      difficulty: "Easy",
+      tags: ["snack", "crispy", "spicy"],
+      steps: [
+        "Cut chicken into small strips.",
+        "Mix yogurt, garlic, ginger, green chili, red chili powder, cumin, coriander, and salt.",
+        "Coat chicken in the marinade.",
+        "Add gram flour and a splash of water to make a thick coating.",
+        "Fry in hot oil until crisp and cooked through.",
+        "Drain and serve hot."
+      ]
+    },
+    {
+      id: "pak-aloo-samosa-filling",
+      name: "Aloo Samosa Filling",
+      country: "Pakistan",
+      ingredients: ["potatoes", "peas", "onion", "green chili", "coriander", "cumin", "amchur", "garam masala", "oil", "salt"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["cheap", "snack", "basic"],
+      steps: [
+        "Boil potatoes until tender, then mash them roughly.",
+        "Cook onion and green chili in oil until soft.",
+        "Add peas, cumin, amchur, garam masala, and salt.",
+        "Stir in mashed potatoes.",
+        "Cook until the filling is dry and fragrant.",
+        "Finish with coriander."
+      ]
+    },
+    {
+      id: "pak-zarda-rice",
+      name: "Zarda Rice",
+      country: "Pakistan",
+      ingredients: ["rice", "sugar", "ghee", "cardamom", "saffron", "raisins", "almonds", "pistachios", "coconut"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["sweet", "traditional", "premium"],
+      steps: [
+        "Boil rice until just tender, then drain it.",
+        "Warm ghee with cardamom.",
+        "Add sugar with a splash of water and cook until syrupy.",
+        "Add rice, saffron, raisins, almonds, pistachios, and coconut.",
+        "Cover and steam on low heat until the rice absorbs the syrup.",
+        "Fluff gently before serving."
+      ]
+    },
+    {
+      id: "pak-seviyan-kheer",
+      name: "Seviyan Kheer",
+      country: "Pakistan",
+      ingredients: ["vermicelli", "milk", "sugar", "cardamom", "ghee", "almonds", "pistachios", "rose water"],
+      time: 28,
+      difficulty: "Easy",
+      tags: ["sweet", "traditional", "comfort"],
+      steps: [
+        "Toast vermicelli in ghee until lightly golden.",
+        "Add milk and simmer until the vermicelli softens.",
+        "Stir in sugar and cardamom.",
+        "Cook until the kheer becomes slightly thick.",
+        "Add rose water.",
+        "Top with almonds and pistachios."
+      ]
+    },
+    {
+      id: "pak-anda-paratha-roll",
+      name: "Anda Paratha Roll",
+      country: "Pakistan",
+      ingredients: ["egg", "wheat flour", "onion", "green chili", "coriander", "yogurt", "mint", "oil", "salt", "pepper"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["student", "breakfast", "quick"],
+      steps: [
+        "Cook a simple paratha with wheat flour dough and oil.",
+        "Whisk egg with onion, green chili, coriander, salt, and pepper.",
+        "Pour egg onto the pan and place the paratha over it.",
+        "Cook until the egg sticks to the paratha.",
+        "Mix yogurt with mint for a quick sauce.",
+        "Roll the paratha with sauce and serve."
+      ]
+    },
+    {
+      id: "india-poha",
+      name: "Poha",
+      country: "India",
+      ingredients: ["rice flakes", "onion", "potatoes", "peas", "peanuts", "mustard seeds", "curry leaves", "turmeric", "green chili", "lemon", "oil", "salt"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["cheap", "breakfast", "quick"],
+      steps: [
+        "Rinse rice flakes briefly and let them soften.",
+        "Cook mustard seeds and curry leaves in oil.",
+        "Add onion, potatoes, peas, green chili, turmeric, and salt.",
+        "Cook until potatoes are tender.",
+        "Fold in softened rice flakes and peanuts.",
+        "Finish with lemon."
+      ]
+    },
+    {
+      id: "india-upma",
+      name: "Vegetable Upma",
+      country: "India",
+      ingredients: ["semolina", "onion", "carrot", "peas", "mustard seeds", "curry leaves", "green chili", "ginger", "oil", "salt", "lemon"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["cheap", "breakfast", "basic"],
+      steps: [
+        "Toast semolina in a dry pan until fragrant, then set it aside.",
+        "Cook mustard seeds and curry leaves in oil.",
+        "Add onion, carrot, peas, green chili, ginger, and salt.",
+        "Add water and bring it to a simmer.",
+        "Slowly stir in toasted semolina so it does not clump.",
+        "Finish with lemon."
+      ]
+    },
+    {
+      id: "india-masala-dosa-potato",
+      name: "Masala Dosa Potato Filling",
+      country: "India",
+      ingredients: ["potatoes", "onion", "mustard seeds", "curry leaves", "turmeric", "green chili", "ginger", "oil", "salt", "coriander"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["cheap", "traditional", "breakfast"],
+      steps: [
+        "Boil potatoes and mash them lightly.",
+        "Cook mustard seeds and curry leaves in oil.",
+        "Add onion, green chili, ginger, turmeric, and salt.",
+        "Stir in mashed potatoes.",
+        "Cook until the filling is soft and fragrant.",
+        "Finish with coriander and use inside dosa or with bread."
+      ]
+    },
+    {
+      id: "india-pav-bhaji",
+      name: "Pav Bhaji",
+      country: "India",
+      ingredients: ["potatoes", "cauliflower", "peas", "bell pepper", "tomato", "onion", "butter", "red chili powder", "garam masala", "lemon", "bread", "coriander"],
+      time: 40,
+      difficulty: "Medium",
+      tags: ["street food", "comfort", "vegetarian"],
+      steps: [
+        "Boil potatoes, cauliflower, and peas until soft.",
+        "Cook onion, bell pepper, tomato, red chili powder, garam masala, and salt in butter.",
+        "Add boiled vegetables and mash everything together.",
+        "Simmer until thick and glossy.",
+        "Toast bread with butter.",
+        "Serve bhaji with lemon and coriander."
+      ]
+    },
+    {
+      id: "india-kadai-paneer",
+      name: "Kadai Paneer",
+      country: "India",
+      ingredients: ["paneer", "bell pepper", "onion", "tomato", "garlic", "ginger", "coriander powder", "garam masala", "red chili powder", "kasuri methi", "oil", "salt"],
+      time: 32,
+      difficulty: "Medium",
+      tags: ["premium", "vegetarian", "comfort"],
+      steps: [
+        "Cook onion in oil until soft.",
+        "Add garlic, ginger, tomato, coriander powder, red chili powder, garam masala, and salt.",
+        "Cook until the masala is thick.",
+        "Add bell pepper and cook until slightly tender.",
+        "Add paneer and toss gently.",
+        "Finish with crushed kasuri methi."
+      ]
+    },
+    {
+      id: "india-tandoori-chicken",
+      name: "Tandoori Chicken",
+      country: "India",
+      ingredients: ["chicken", "yogurt", "lemon", "garlic", "ginger", "tandoori masala", "kashmiri chili", "oil", "salt"],
+      time: 45,
+      difficulty: "Medium",
+      tags: ["premium", "spicy", "professional"],
+      steps: [
+        "Cut shallow slits into the chicken.",
+        "Mix yogurt, lemon, garlic, ginger, tandoori masala, kashmiri chili, oil, and salt.",
+        "Coat chicken well and rest it for at least 15 minutes.",
+        "Cook on a hot pan or grill until browned.",
+        "Cover briefly so the chicken cooks through.",
+        "Serve with lemon and yogurt."
+      ]
+    },
+    {
+      id: "india-rogan-josh",
+      name: "Rogan Josh",
+      country: "India",
+      ingredients: ["mutton", "yogurt", "onion", "garlic", "ginger", "kashmiri chili", "fennel seeds", "cardamom", "cloves", "ghee", "salt"],
+      time: 65,
+      difficulty: "Hard",
+      tags: ["premium", "traditional", "dinner"],
+      steps: [
+        "Brown mutton in ghee.",
+        "Add onion, garlic, ginger, kashmiri chili, fennel seeds, cardamom, cloves, and salt.",
+        "Cook until the spices smell deep and rich.",
+        "Whisk yogurt until smooth and add it slowly.",
+        "Add water, cover, and simmer until the mutton is tender.",
+        "Reduce until the curry is glossy."
+      ]
+    },
+    {
+      id: "india-methi-malai-chicken",
+      name: "Methi Malai Chicken",
+      country: "India",
+      ingredients: ["chicken", "cream", "yogurt", "onion", "garlic", "ginger", "fenugreek leaves", "kasuri methi", "garam masala", "butter", "salt"],
+      time: 42,
+      difficulty: "Medium",
+      tags: ["premium", "creamy", "comfort"],
+      steps: [
+        "Cook onion in butter until soft.",
+        "Add garlic, ginger, chicken, and salt.",
+        "Brown the chicken lightly.",
+        "Stir in yogurt, fenugreek leaves, kasuri methi, and garam masala.",
+        "Simmer until the chicken is cooked.",
+        "Finish with cream."
+      ]
+    },
+    {
+      id: "india-dhokla",
+      name: "Dhokla",
+      country: "India",
+      ingredients: ["gram flour", "yogurt", "turmeric", "green chili", "ginger", "mustard seeds", "curry leaves", "sugar", "lemon", "oil", "salt"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["snack", "traditional", "vegetarian"],
+      steps: [
+        "Mix gram flour, yogurt, turmeric, ginger, green chili, salt, and water into a smooth batter.",
+        "Steam the batter until set and fluffy.",
+        "Cut the dhokla into squares.",
+        "Heat oil with mustard seeds and curry leaves.",
+        "Add a little water, sugar, and lemon to the tempering.",
+        "Pour over the dhokla before serving."
+      ]
+    },
+    {
+      id: "india-samosa-chaat",
+      name: "Samosa Chaat Bowl",
+      country: "India",
+      ingredients: ["potatoes", "chickpeas", "yogurt", "tamarind", "onion", "tomato", "coriander", "chaat masala", "black salt", "green chili"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["street food", "spicy", "tangy"],
+      steps: [
+        "Mash warm potatoes roughly in a bowl.",
+        "Add chickpeas, onion, tomato, green chili, coriander, chaat masala, and black salt.",
+        "Spoon yogurt over the mixture.",
+        "Drizzle tamarind on top.",
+        "Mix lightly so some texture remains.",
+        "Serve immediately."
+      ]
+    },
+    {
+      id: "india-gajar-halwa",
+      name: "Gajar Halwa",
+      country: "India",
+      ingredients: ["carrot", "milk", "sugar", "ghee", "cardamom", "almonds", "pistachios", "khoya"],
+      time: 50,
+      difficulty: "Medium",
+      tags: ["sweet", "traditional", "comfort"],
+      steps: [
+        "Grate carrots finely.",
+        "Cook carrots in ghee for a few minutes.",
+        "Add milk and simmer until the carrots soften.",
+        "Stir in sugar and cardamom.",
+        "Cook until thick and glossy.",
+        "Finish with khoya, almonds, and pistachios."
+      ]
+    },
+    {
+      id: "india-kheer",
+      name: "Rice Kheer",
+      country: "India",
+      ingredients: ["rice", "milk", "sugar", "cardamom", "raisins", "almonds", "pistachios", "rose water"],
+      time: 45,
+      difficulty: "Easy",
+      tags: ["sweet", "traditional", "comfort"],
+      steps: [
+        "Rinse rice and simmer it in milk.",
+        "Stir often so the milk does not burn.",
+        "Cook until the rice is soft and the milk thickens.",
+        "Add sugar, cardamom, and raisins.",
+        "Finish with rose water.",
+        "Top with almonds and pistachios."
+      ]
+    },
+    {
+      id: "india-gulab-jamun-bites",
+      name: "Gulab Jamun Bites",
+      country: "India",
+      ingredients: ["milk powder", "wheat flour", "yogurt", "ghee", "sugar", "cardamom", "rose water", "oil"],
+      time: 45,
+      difficulty: "Hard",
+      tags: ["sweet", "traditional", "premium"],
+      steps: [
+        "Mix milk powder, wheat flour, a little ghee, and yogurt into a soft dough.",
+        "Rest the dough briefly, then shape small smooth balls.",
+        "Make syrup with sugar, water, cardamom, and rose water.",
+        "Fry the balls on low heat until evenly golden.",
+        "Soak them in warm syrup.",
+        "Rest before serving so the syrup absorbs."
+      ]
+    },
 
     {
       id: "me-shakshuka",
@@ -2208,6 +2699,886 @@ const BITE_FATE_DATA = {
         "Add tuna, cucumber, and carrot.",
         "Season with lemon, soy sauce, and pepper.",
         "Finish with mint."
+      ]
+    },
+    {
+      id: "italy-margherita-pan-pizza",
+      name: "Margherita Pan Pizza",
+      country: "Italy",
+      ingredients: ["wheat flour", "tomato", "mozzarella", "basil", "oregano", "oil", "salt", "garlic"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner", "crispy"],
+      steps: [
+        "Mix wheat flour, salt, a little oil, and enough water to make a soft dough.",
+        "Rest the dough for 10 minutes while you cook tomato with garlic, oregano, and salt until thick.",
+        "Press the dough into an oiled pan and cook on low heat for 4 minutes.",
+        "Spread tomato sauce over the base, add mozzarella, cover, and cook until the cheese melts and the base is crisp.",
+        "Finish with basil and a small drizzle of oil."
+      ]
+    },
+    {
+      id: "pak-chicken-tikka-pizza",
+      name: "Chicken Tikka Pizza",
+      country: "Pakistan",
+      ingredients: ["chicken", "wheat flour", "yogurt", "mozzarella", "tomato", "onion", "bell pepper", "tandoori masala", "garlic", "oil", "salt"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner", "spicy"],
+      steps: [
+        "Marinate chicken with yogurt, tandoori masala, garlic, oil, and salt.",
+        "Cook the chicken on medium heat until browned and fully cooked, then slice it small.",
+        "Make a quick pizza base with wheat flour, salt, oil, and water, then press it into an oiled pan.",
+        "Spread tomato sauce on the base and add chicken, onion, bell pepper, and mozzarella.",
+        "Cover and cook on low heat until the base is crisp and the cheese is melted."
+      ]
+    },
+    {
+      id: "pak-keema-cheese-pizza",
+      name: "Keema Cheese Pizza",
+      country: "Pakistan",
+      ingredients: ["ground beef", "wheat flour", "cheese", "tomato", "onion", "garlic", "ginger", "green chili", "cumin", "oil", "salt"],
+      time: 34,
+      difficulty: "Medium",
+      tags: ["premium", "dinner", "spicy", "crispy"],
+      steps: [
+        "Cook onion, garlic, and ginger in oil until fragrant.",
+        "Add ground beef, cumin, green chili, and salt, then cook until the beef is browned and dry.",
+        "Prepare a thin pan pizza base with wheat flour, oil, salt, and water.",
+        "Spread tomato over the base, add keema, and cover with cheese.",
+        "Cook covered on low heat until the base is crisp and the cheese is melted."
+      ]
+    },
+    {
+      id: "india-paneer-tikka-pizza",
+      name: "Paneer Tikka Pizza",
+      country: "India",
+      ingredients: ["paneer", "wheat flour", "yogurt", "mozzarella", "tomato", "bell pepper", "onion", "tandoori masala", "oil", "salt"],
+      time: 32,
+      difficulty: "Medium",
+      tags: ["premium", "vegetarian", "spicy", "professional"],
+      steps: [
+        "Coat paneer, bell pepper, and onion with yogurt, tandoori masala, oil, and salt.",
+        "Cook the paneer mixture for 4 minutes so the edges get lightly charred.",
+        "Press a simple wheat flour dough into an oiled pan.",
+        "Spread tomato sauce, add the paneer topping, and sprinkle mozzarella.",
+        "Cover and cook on low heat until the crust is cooked and the cheese melts."
+      ]
+    },
+    {
+      id: "italy-mushroom-cheese-pizza",
+      name: "Mushroom Cheese Pizza",
+      country: "Italy",
+      ingredients: ["mushrooms", "wheat flour", "mozzarella", "tomato", "garlic", "oregano", "butter", "oil", "salt", "pepper"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["premium", "dinner", "crispy"],
+      steps: [
+        "Cook mushrooms in butter with garlic, salt, and pepper until their moisture dries.",
+        "Make a soft dough with wheat flour, oil, salt, and water.",
+        "Press the dough into a pan and cook one side until lightly firm.",
+        "Add tomato sauce, mushrooms, oregano, and mozzarella.",
+        "Cover and cook until the base is crisp and the cheese is bubbling."
+      ]
+    },
+    {
+      id: "italy-beef-bolognese-pasta",
+      name: "Beef Bolognese Pasta",
+      country: "Italy",
+      ingredients: ["ground beef", "pasta", "tomato", "onion", "garlic", "carrot", "oregano", "oil", "salt", "pepper"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["premium", "dinner", "professional"],
+      steps: [
+        "Boil pasta in salted water until just tender, then save a little pasta water.",
+        "Cook onion, garlic, and carrot in oil until soft.",
+        "Add ground beef, salt, and pepper, then brown it well.",
+        "Add tomato and oregano, then simmer until the sauce thickens.",
+        "Toss pasta with the sauce and loosen with pasta water if needed."
+      ]
+    },
+    {
+      id: "pak-masala-chicken-pasta",
+      name: "Masala Chicken Pasta",
+      country: "Pakistan",
+      ingredients: ["chicken", "pasta", "tomato", "onion", "garlic", "ginger", "green chili", "garam masala", "cream", "oil", "salt"],
+      time: 28,
+      difficulty: "Easy",
+      tags: ["quick", "premium", "spicy", "creamy"],
+      steps: [
+        "Boil pasta until tender and save a splash of pasta water.",
+        "Cook onion, garlic, ginger, and green chili in oil.",
+        "Add chicken and salt, then cook until the chicken changes color.",
+        "Add tomato and garam masala, then simmer until the tomato breaks down.",
+        "Stir in cream and pasta, adding pasta water until the sauce coats everything."
+      ]
+    },
+    {
+      id: "pak-creamy-tikka-pasta",
+      name: "Creamy Tikka Pasta",
+      country: "Pakistan",
+      ingredients: ["chicken", "pasta", "cream", "yogurt", "tandoori masala", "garlic", "cheese", "butter", "salt", "pepper"],
+      time: 26,
+      difficulty: "Easy",
+      tags: ["quick", "premium", "creamy", "spicy"],
+      steps: [
+        "Marinate chicken with yogurt, tandoori masala, garlic, salt, and pepper.",
+        "Boil pasta until tender while the chicken rests.",
+        "Cook chicken in butter until browned and fully cooked.",
+        "Add cream and cheese, then stir until smooth.",
+        "Mix in pasta and cook for 1 minute so the sauce clings to it."
+      ]
+    },
+    {
+      id: "india-butter-chicken-pasta",
+      name: "Butter Chicken Pasta",
+      country: "India",
+      ingredients: ["chicken", "pasta", "tomato", "cream", "butter", "garlic", "ginger", "garam masala", "red chili powder", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["premium", "creamy", "dinner", "spicy"],
+      steps: [
+        "Boil pasta in salted water and keep a little pasta water aside.",
+        "Cook garlic, ginger, and chicken in butter until the chicken is browned.",
+        "Add tomato, garam masala, red chili powder, and salt.",
+        "Simmer until the sauce turns thick and glossy.",
+        "Stir in cream and pasta, then cook until the sauce coats the pasta."
+      ]
+    },
+    {
+      id: "italy-arrabbiata-pasta",
+      name: "Spicy Arrabbiata Pasta",
+      country: "Italy",
+      ingredients: ["pasta", "tomato", "garlic", "chili flakes", "basil", "oil", "salt", "pepper"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["quick", "cheap", "spicy", "student"],
+      steps: [
+        "Boil pasta until just tender.",
+        "Cook garlic and chili flakes gently in oil for 30 seconds.",
+        "Add tomato, salt, and pepper, then simmer until saucy.",
+        "Toss in pasta with a splash of pasta water.",
+        "Finish with basil and a little oil."
+      ]
+    },
+    {
+      id: "italy-mushroom-alfredo-pasta",
+      name: "Mushroom Alfredo Pasta",
+      country: "Italy",
+      ingredients: ["pasta", "mushrooms", "cream", "butter", "garlic", "parmesan", "salt", "pepper"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["quick", "premium", "creamy", "professional"],
+      steps: [
+        "Boil pasta until tender and save a little pasta water.",
+        "Cook mushrooms in butter until browned.",
+        "Add garlic, cream, salt, and pepper.",
+        "Stir in parmesan until the sauce becomes smooth.",
+        "Toss pasta in the sauce and loosen with pasta water if needed."
+      ]
+    },
+    {
+      id: "pak-keema-macaroni",
+      name: "Keema Macaroni",
+      country: "Pakistan",
+      ingredients: ["ground beef", "pasta", "tomato", "onion", "garlic", "ginger", "green chili", "cumin", "garam masala", "oil", "salt"],
+      time: 27,
+      difficulty: "Easy",
+      tags: ["quick", "student", "spicy", "dinner"],
+      steps: [
+        "Boil pasta until tender and drain it.",
+        "Cook onion, garlic, and ginger in oil until soft.",
+        "Add ground beef, cumin, garam masala, green chili, and salt.",
+        "Cook until the beef is browned and the moisture dries.",
+        "Add tomato and pasta, then toss until the masala coats every piece."
+      ]
+    },
+    {
+      id: "us-beef-smash-burger",
+      name: "Beef Smash Burger",
+      country: "United States",
+      ingredients: ["ground beef", "bread", "cheese", "lettuce", "tomato", "onion", "butter", "salt", "pepper"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["quick", "premium", "dinner", "crispy"],
+      steps: [
+        "Shape ground beef into loose balls and season with salt and pepper.",
+        "Heat a pan until hot, then press each beef ball flat.",
+        "Cook until the edges are browned, then flip and add cheese.",
+        "Toast bread with butter.",
+        "Build the burger with lettuce, tomato, onion, and the cheesy beef patty."
+      ]
+    },
+    {
+      id: "pak-chapli-kebab-burger",
+      name: "Chapli Kebab Burger",
+      country: "Pakistan",
+      ingredients: ["ground beef", "bread", "egg", "onion", "tomato", "green chili", "coriander", "cumin", "yogurt", "oil", "salt"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["premium", "spicy", "dinner", "crispy"],
+      steps: [
+        "Mix ground beef with egg, onion, tomato, green chili, coriander, cumin, and salt.",
+        "Shape the mixture into wide patties.",
+        "Cook patties in oil until browned on both sides and cooked through.",
+        "Mix yogurt with a little salt for a quick sauce.",
+        "Toast bread and assemble with the kebab patty, tomato, onion, and yogurt sauce."
+      ]
+    },
+    {
+      id: "pak-zinger-style-burger",
+      name: "Zinger Style Chicken Burger",
+      country: "Pakistan",
+      ingredients: ["chicken", "bread", "yogurt", "gram flour", "red chili powder", "garlic", "lettuce", "cheese", "oil", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["premium", "spicy", "crispy", "dinner"],
+      steps: [
+        "Cut chicken into thin pieces and coat with yogurt, garlic, red chili powder, and salt.",
+        "Press the chicken into gram flour until well coated.",
+        "Shallow fry in hot oil until crisp and fully cooked.",
+        "Toast bread and add lettuce and cheese.",
+        "Place the crispy chicken inside and serve while hot."
+      ]
+    },
+    {
+      id: "india-aloo-tikki-burger",
+      name: "Aloo Tikki Burger",
+      country: "India",
+      ingredients: ["potatoes", "bread", "onion", "tomato", "lettuce", "cumin", "chaat masala", "oil", "salt", "yogurt"],
+      time: 24,
+      difficulty: "Easy",
+      tags: ["cheap", "student", "crispy", "vegetarian"],
+      steps: [
+        "Mash boiled potatoes with cumin, chaat masala, and salt.",
+        "Shape into patties and cook in oil until crisp on both sides.",
+        "Mix yogurt with a pinch of salt for sauce.",
+        "Toast bread lightly.",
+        "Build the burger with lettuce, tomato, onion, tikki, and yogurt sauce."
+      ]
+    },
+    {
+      id: "us-chicken-cheese-burger",
+      name: "Chicken Cheese Burger",
+      country: "United States",
+      ingredients: ["chicken", "bread", "cheese", "lettuce", "tomato", "onion", "butter", "garlic", "salt", "pepper"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["quick", "premium", "dinner"],
+      steps: [
+        "Season chicken with garlic, salt, and pepper.",
+        "Cook chicken in butter until browned and fully cooked.",
+        "Add cheese on top and cover the pan until it melts.",
+        "Toast bread lightly.",
+        "Assemble with lettuce, tomato, onion, and the cheesy chicken."
+      ]
+    },
+    {
+      id: "global-bean-veggie-burger",
+      name: "Bean Veggie Burger",
+      country: "Global",
+      ingredients: ["beans", "bread", "carrot", "onion", "garlic", "cumin", "lettuce", "tomato", "oil", "salt"],
+      time: 24,
+      difficulty: "Easy",
+      tags: ["cheap", "healthy", "student", "vegetarian"],
+      steps: [
+        "Mash beans with grated carrot, onion, garlic, cumin, and salt.",
+        "Shape into patties and chill for 5 minutes if they feel soft.",
+        "Cook in oil until browned on both sides.",
+        "Toast bread lightly.",
+        "Build the burger with lettuce, tomato, and the bean patty."
+      ]
+    },
+    {
+      id: "me-chicken-shawarma-wrap",
+      name: "Chicken Shawarma Wrap",
+      country: "Middle East",
+      ingredients: ["chicken", "tortilla", "yogurt", "cucumber", "lettuce", "garlic", "lemon", "cumin", "paprika", "oil", "salt"],
+      time: 26,
+      difficulty: "Easy",
+      tags: ["quick", "premium", "spicy", "dinner"],
+      steps: [
+        "Marinate chicken with yogurt, garlic, lemon, cumin, paprika, oil, and salt.",
+        "Cook chicken on medium heat until browned and fully cooked.",
+        "Slice cucumber and lettuce.",
+        "Warm tortilla in a dry pan.",
+        "Fill tortilla with chicken, cucumber, lettuce, and extra yogurt sauce."
+      ]
+    },
+    {
+      id: "me-beef-shawarma-rice-bowl",
+      name: "Beef Shawarma Rice Bowl",
+      country: "Middle East",
+      ingredients: ["beef", "rice", "yogurt", "cucumber", "onion", "garlic", "lemon", "cumin", "paprika", "oil", "salt"],
+      time: 32,
+      difficulty: "Medium",
+      tags: ["premium", "dinner", "spicy"],
+      steps: [
+        "Slice beef thinly and season with garlic, lemon, cumin, paprika, oil, and salt.",
+        "Cook beef in a hot pan until browned and tender.",
+        "Mix yogurt with lemon and a little salt.",
+        "Serve beef over rice with cucumber and onion.",
+        "Drizzle yogurt sauce over the bowl."
+      ]
+    },
+    {
+      id: "pak-garlic-mayo-shawarma-roll",
+      name: "Garlic Mayo Shawarma Roll",
+      country: "Pakistan",
+      ingredients: ["chicken", "tortilla", "yogurt", "cabbage", "cucumber", "garlic", "lemon", "paprika", "oil", "salt", "pepper"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["quick", "student", "spicy", "dinner"],
+      steps: [
+        "Season chicken with garlic, lemon, paprika, oil, salt, and pepper.",
+        "Cook chicken until browned and fully cooked, then slice it thin.",
+        "Mix yogurt with garlic, lemon, and salt for a creamy sauce.",
+        "Fill tortilla with chicken, cabbage, cucumber, and sauce.",
+        "Roll tightly and toast on both sides until lightly crisp."
+      ]
+    },
+    {
+      id: "india-paneer-shawarma-wrap",
+      name: "Paneer Shawarma Wrap",
+      country: "India",
+      ingredients: ["paneer", "tortilla", "yogurt", "cabbage", "cucumber", "garlic", "lemon", "cumin", "paprika", "oil", "salt"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["quick", "vegetarian", "premium", "spicy"],
+      steps: [
+        "Coat paneer with yogurt, garlic, lemon, cumin, paprika, oil, and salt.",
+        "Cook paneer in a pan until golden on the edges.",
+        "Slice cabbage and cucumber thinly.",
+        "Warm tortilla and spread a little yogurt sauce.",
+        "Fill with paneer and vegetables, then roll tightly."
+      ]
+    },
+    {
+      id: "pak-chicken-malai-boti",
+      name: "Chicken Malai Boti",
+      country: "Pakistan",
+      ingredients: ["chicken", "cream", "yogurt", "garlic", "ginger", "green chili", "garam masala", "butter", "salt", "lemon"],
+      time: 32,
+      difficulty: "Medium",
+      tags: ["premium", "creamy", "dinner", "professional"],
+      steps: [
+        "Marinate chicken with cream, yogurt, garlic, ginger, green chili, garam masala, salt, and lemon.",
+        "Rest for at least 15 minutes if possible.",
+        "Cook chicken in butter on medium heat until lightly browned.",
+        "Cover and cook until the chicken is tender.",
+        "Uncover and cook for 2 minutes so the coating becomes thick and glossy."
+      ]
+    },
+    {
+      id: "pak-beef-shami-kebab",
+      name: "Beef Shami Kebab",
+      country: "Pakistan",
+      ingredients: ["beef", "lentils", "egg", "onion", "garlic", "ginger", "green chili", "cumin", "garam masala", "oil", "salt"],
+      time: 38,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner", "crispy"],
+      steps: [
+        "Cook beef and lentils with garlic, ginger, cumin, garam masala, salt, and a little water until very tender.",
+        "Dry the mixture in the pan so it is not watery.",
+        "Mash or blend until it holds together.",
+        "Mix in egg, onion, and green chili, then shape into patties.",
+        "Shallow fry in oil until both sides are crisp and browned."
+      ]
+    },
+    {
+      id: "pak-mutton-chops-masala",
+      name: "Mutton Chops Masala",
+      country: "Pakistan",
+      ingredients: ["mutton", "yogurt", "onion", "tomato", "garlic", "ginger", "green chili", "garam masala", "oil", "salt", "coriander"],
+      time: 45,
+      difficulty: "Medium",
+      tags: ["premium", "professional", "dinner", "spicy"],
+      steps: [
+        "Marinate mutton with yogurt, garlic, ginger, garam masala, and salt.",
+        "Cook onion in oil until golden.",
+        "Add mutton and brown it well on both sides.",
+        "Add tomato and a splash of water, then cover and simmer until tender.",
+        "Finish with green chili and coriander."
+      ]
+    },
+    {
+      id: "turkey-adana-kebab-bowl",
+      name: "Adana Kebab Bowl",
+      country: "Turkey",
+      ingredients: ["ground beef", "rice", "onion", "garlic", "paprika", "cumin", "yogurt", "cucumber", "oil", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["premium", "spicy", "dinner", "professional"],
+      steps: [
+        "Mix ground beef with onion, garlic, paprika, cumin, and salt.",
+        "Shape into small long kebabs or patties.",
+        "Cook in oil until browned and fully cooked.",
+        "Mix yogurt with cucumber and a pinch of salt.",
+        "Serve kebabs over rice with cucumber yogurt."
+      ]
+    },
+    {
+      id: "global-pepper-beef-steak",
+      name: "Pepper Beef Steak Skillet",
+      country: "Global",
+      ingredients: ["beef", "bell pepper", "onion", "garlic", "soy sauce", "butter", "pepper", "oil", "salt"],
+      time: 24,
+      difficulty: "Medium",
+      tags: ["quick", "premium", "dinner", "professional"],
+      steps: [
+        "Slice beef thinly and season with salt and pepper.",
+        "Sear beef in hot oil until browned, then remove it from the pan.",
+        "Cook onion, bell pepper, and garlic in the same pan.",
+        "Return beef and add soy sauce and butter.",
+        "Toss for 1 minute until glossy and serve hot."
+      ]
+    },
+    {
+      id: "me-lamb-kofta-skillet",
+      name: "Lamb Kofta Skillet",
+      country: "Middle East",
+      ingredients: ["mutton", "onion", "garlic", "cumin", "paprika", "yogurt", "cucumber", "mint", "oil", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["premium", "dinner", "spicy", "professional"],
+      steps: [
+        "Mix minced or finely chopped mutton with onion, garlic, cumin, paprika, and salt.",
+        "Shape into small oval koftas.",
+        "Cook in oil until browned and cooked through.",
+        "Mix yogurt with cucumber, mint, and a pinch of salt.",
+        "Serve koftas with the cool yogurt sauce."
+      ]
+    },
+    {
+      id: "pak-karachi-bun-kabab",
+      name: "Karachi Bun Kabab",
+      country: "Pakistan",
+      ingredients: ["ground beef", "bread", "egg", "onion", "tomato", "cucumber", "yogurt", "green chili", "cumin", "oil", "salt"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "spicy", "crispy", "dinner"],
+      steps: [
+        "Mix ground beef with cumin, green chili, salt, and a little onion.",
+        "Shape into flat patties and cook in oil until browned and fully cooked.",
+        "Fry egg in the same pan until set.",
+        "Toast bread lightly, then spread yogurt sauce on both sides.",
+        "Layer patty, egg, onion, tomato, and cucumber, then press and serve hot."
+      ]
+    },
+    {
+      id: "pak-anda-shami-burger",
+      name: "Anda Shami Burger",
+      country: "Pakistan",
+      ingredients: ["beef", "lentils", "egg", "bread", "onion", "tomato", "cucumber", "yogurt", "garam masala", "oil", "salt"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "crispy", "premium"],
+      steps: [
+        "Cook beef and lentils with garam masala and salt until soft.",
+        "Mash the mixture and shape it into shami patties.",
+        "Dip patties in beaten egg and shallow fry until crisp.",
+        "Toast bread and fry one extra egg for the burger.",
+        "Assemble bread with shami, egg, onion, tomato, cucumber, and yogurt sauce."
+      ]
+    },
+    {
+      id: "pak-chicken-cheese-paratha-roll",
+      name: "Chicken Cheese Paratha Roll",
+      country: "Pakistan",
+      ingredients: ["chicken", "wheat flour", "cheese", "yogurt", "onion", "cabbage", "garlic", "ginger", "green chili", "oil", "salt"],
+      time: 32,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "premium", "spicy", "dinner"],
+      steps: [
+        "Make a soft dough with wheat flour, salt, oil, and water.",
+        "Cook chicken with garlic, ginger, green chili, oil, and salt until tender.",
+        "Roll and pan-fry a paratha until golden on both sides.",
+        "Fill it with chicken, cheese, onion, cabbage, and yogurt sauce.",
+        "Roll tightly and toast again until the cheese starts melting."
+      ]
+    },
+    {
+      id: "pak-malai-boti-paratha-roll",
+      name: "Malai Boti Paratha Roll",
+      country: "Pakistan",
+      ingredients: ["chicken", "wheat flour", "cream", "yogurt", "garlic", "ginger", "green chili", "onion", "butter", "oil", "salt"],
+      time: 34,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "creamy", "premium", "dinner"],
+      steps: [
+        "Marinate chicken with cream, yogurt, garlic, ginger, green chili, and salt.",
+        "Cook chicken in butter until tender and slightly browned.",
+        "Make a paratha from wheat flour, oil, salt, and water.",
+        "Spread yogurt sauce on the paratha and add chicken with onion.",
+        "Roll tightly and warm in the pan for 1 minute."
+      ]
+    },
+    {
+      id: "pak-loaded-masala-fries",
+      name: "Loaded Masala Fries",
+      country: "Pakistan",
+      ingredients: ["potatoes", "cheese", "yogurt", "green chili", "chaat masala", "paprika", "oil", "salt", "coriander"],
+      time: 24,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "crispy", "spicy", "student"],
+      steps: [
+        "Cut potatoes into fries and rinse them briefly.",
+        "Fry or pan-cook the potatoes in oil until crisp.",
+        "Season with salt, paprika, and chaat masala.",
+        "Top with cheese and cover briefly so it melts.",
+        "Drizzle yogurt sauce and finish with green chili and coriander."
+      ]
+    },
+    {
+      id: "pak-beef-kebab-loaded-fries",
+      name: "Beef Kebab Loaded Fries",
+      country: "Pakistan",
+      ingredients: ["ground beef", "potatoes", "cheese", "yogurt", "onion", "green chili", "cumin", "paprika", "oil", "salt"],
+      time: 32,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "premium", "crispy", "spicy"],
+      steps: [
+        "Cut potatoes into fries and cook them in oil until crisp.",
+        "Mix ground beef with cumin, paprika, green chili, and salt.",
+        "Shape small kebab pieces and cook until browned.",
+        "Place kebabs over fries and add cheese.",
+        "Finish with onion and yogurt sauce."
+      ]
+    },
+    {
+      id: "pak-aloo-pakora-chaat",
+      name: "Aloo Pakora Chaat",
+      country: "Pakistan",
+      ingredients: ["potatoes", "gram flour", "yogurt", "tamarind", "onion", "tomato", "green chili", "chaat masala", "oil", "salt"],
+      time: 25,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "cheap", "crispy", "spicy"],
+      steps: [
+        "Slice potatoes thinly and coat them with gram flour, salt, and water.",
+        "Fry the coated potatoes in oil until crisp.",
+        "Place pakoras in a bowl and spoon yogurt over them.",
+        "Add tamarind, onion, tomato, green chili, and chaat masala.",
+        "Serve immediately while the pakoras are still crisp."
+      ]
+    },
+    {
+      id: "pak-papri-chaat",
+      name: "Papri Chaat",
+      country: "Pakistan",
+      ingredients: ["wheat flour", "potatoes", "chickpeas", "yogurt", "tamarind", "onion", "tomato", "chaat masala", "oil", "salt"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "cheap", "crispy", "tangy"],
+      steps: [
+        "Make a firm dough with wheat flour, salt, oil, and a little water.",
+        "Roll small pieces thin and fry them until crisp to make papri.",
+        "Place potatoes and chickpeas in a serving bowl.",
+        "Add yogurt, tamarind, onion, tomato, and chaat masala.",
+        "Crush papri on top right before serving."
+      ]
+    },
+    {
+      id: "pak-dahi-bhalla-chaat",
+      name: "Dahi Bhalla Chaat",
+      country: "Pakistan",
+      ingredients: ["lentils", "yogurt", "tamarind", "chaat masala", "cumin", "green chili", "coriander", "oil", "salt"],
+      time: 35,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "tangy", "creamy", "spicy"],
+      steps: [
+        "Soak lentils briefly if possible, then blend with salt and cumin into a thick paste.",
+        "Fry small spoonfuls in oil until golden.",
+        "Soak the fried bhallas in warm water for 5 minutes, then squeeze gently.",
+        "Cover with yogurt, tamarind, chaat masala, green chili, and coriander.",
+        "Chill for a few minutes before serving."
+      ]
+    },
+    {
+      id: "pak-chicken-mayo-roll",
+      name: "Chicken Mayo Roll",
+      country: "Pakistan",
+      ingredients: ["chicken", "tortilla", "yogurt", "cabbage", "cucumber", "garlic", "pepper", "oil", "salt", "lemon"],
+      time: 20,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "quick", "student", "creamy"],
+      steps: [
+        "Season chicken with garlic, pepper, salt, lemon, and oil.",
+        "Cook chicken until browned and fully cooked.",
+        "Mix yogurt with garlic and salt for a creamy sauce.",
+        "Warm tortilla and add chicken, cabbage, cucumber, and sauce.",
+        "Roll tightly and toast until lightly crisp."
+      ]
+    },
+    {
+      id: "pak-pizza-paratha",
+      name: "Pizza Paratha",
+      country: "Pakistan",
+      ingredients: ["wheat flour", "cheese", "tomato", "bell pepper", "onion", "chicken", "oregano", "butter", "oil", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "premium", "crispy", "student"],
+      steps: [
+        "Make a soft dough with wheat flour, salt, oil, and water.",
+        "Cook chicken with salt and pepper until done.",
+        "Roll two thin parathas and spread tomato on one piece.",
+        "Add cheese, chicken, bell pepper, onion, and oregano.",
+        "Seal with the second paratha and cook with butter until crisp on both sides."
+      ]
+    },
+    {
+      id: "pak-chicken-bread-pockets",
+      name: "Chicken Bread Pockets",
+      country: "Pakistan",
+      ingredients: ["chicken", "bread", "cheese", "cabbage", "yogurt", "garlic", "pepper", "oil", "salt"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "quick", "crispy", "student"],
+      steps: [
+        "Cook chicken with garlic, salt, and pepper.",
+        "Mix chicken with cheese, cabbage, and a spoon of yogurt.",
+        "Flatten bread slices and place filling in the center.",
+        "Seal the edges firmly with a little water.",
+        "Toast or shallow fry until golden and crisp."
+      ]
+    },
+    {
+      id: "india-vada-pav",
+      name: "Vada Pav",
+      country: "India",
+      ingredients: ["potatoes", "bread", "gram flour", "garlic", "green chili", "turmeric", "mustard seeds", "oil", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "cheap", "crispy", "spicy"],
+      steps: [
+        "Mash boiled potatoes with garlic, green chili, turmeric, mustard seeds, and salt.",
+        "Shape the potato mixture into balls.",
+        "Make a batter with gram flour, salt, and water.",
+        "Dip each potato ball in batter and fry until crisp.",
+        "Serve inside bread with extra green chili or chutney."
+      ]
+    },
+    {
+      id: "india-cheese-vada-pav",
+      name: "Cheese Vada Pav",
+      country: "India",
+      ingredients: ["potatoes", "bread", "cheese", "gram flour", "garlic", "green chili", "turmeric", "oil", "salt"],
+      time: 32,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "crispy", "spicy", "premium"],
+      steps: [
+        "Prepare spicy mashed potato with garlic, green chili, turmeric, and salt.",
+        "Press cheese into the center of each potato ball.",
+        "Dip in gram flour batter and fry until crisp.",
+        "Toast bread lightly.",
+        "Place the cheesy vada inside bread and serve hot."
+      ]
+    },
+    {
+      id: "india-pani-puri-bowl",
+      name: "Pani Puri Bowl",
+      country: "India",
+      ingredients: ["semolina", "potatoes", "chickpeas", "tamarind", "mint", "coriander", "green chili", "chaat masala", "salt"],
+      time: 30,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "tangy", "spicy", "crispy"],
+      steps: [
+        "Make a firm semolina dough with salt and water, then rest it for 10 minutes.",
+        "Roll small puris and fry until puffed and crisp.",
+        "Mix potatoes and chickpeas with chaat masala.",
+        "Blend mint, coriander, green chili, tamarind, salt, and water for pani.",
+        "Fill puris with the potato mixture and spoon pani over them."
+      ]
+    },
+    {
+      id: "india-bhel-puri",
+      name: "Bhel Puri",
+      country: "India",
+      ingredients: ["rice flakes", "potatoes", "onion", "tomato", "tamarind", "mint", "coriander", "chaat masala", "lemon", "salt"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "lazy", "quick", "tangy"],
+      steps: [
+        "Toast rice flakes lightly if they are not crisp.",
+        "Mix potatoes, onion, tomato, coriander, and mint.",
+        "Add tamarind, lemon, chaat masala, and salt.",
+        "Fold in rice flakes right before serving.",
+        "Serve immediately so it stays crunchy."
+      ]
+    },
+    {
+      id: "india-sev-puri-style-chaat",
+      name: "Sev Puri Style Chaat",
+      country: "India",
+      ingredients: ["wheat flour", "potatoes", "onion", "tomato", "tamarind", "yogurt", "chaat masala", "coriander", "oil", "salt"],
+      time: 24,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "crispy", "tangy", "cheap"],
+      steps: [
+        "Roll wheat flour dough into small thin discs and fry until crisp.",
+        "Top each crisp disc with mashed potatoes.",
+        "Add onion, tomato, tamarind, yogurt, and chaat masala.",
+        "Finish with coriander.",
+        "Serve right away before the base softens."
+      ]
+    },
+    {
+      id: "india-aloo-tikki-chaat",
+      name: "Aloo Tikki Chaat",
+      country: "India",
+      ingredients: ["potatoes", "chickpeas", "yogurt", "tamarind", "onion", "tomato", "chaat masala", "cumin", "oil", "salt"],
+      time: 26,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "crispy", "tangy", "cheap"],
+      steps: [
+        "Mash potatoes with cumin and salt.",
+        "Shape into patties and cook in oil until crisp on both sides.",
+        "Place chickpeas and tikkis in a bowl.",
+        "Top with yogurt, tamarind, onion, tomato, and chaat masala.",
+        "Serve warm with extra sauce if desired."
+      ]
+    },
+    {
+      id: "india-paneer-kathi-roll",
+      name: "Paneer Kathi Roll",
+      country: "India",
+      ingredients: ["paneer", "tortilla", "yogurt", "onion", "bell pepper", "garlic", "ginger", "green chili", "garam masala", "oil", "salt"],
+      time: 24,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "premium", "spicy", "quick"],
+      steps: [
+        "Cook paneer with garlic, ginger, green chili, garam masala, oil, and salt.",
+        "Add onion and bell pepper and cook for 2 minutes.",
+        "Warm tortilla in a pan.",
+        "Spread yogurt sauce on the tortilla.",
+        "Add paneer filling, roll tightly, and toast briefly."
+      ]
+    },
+    {
+      id: "india-chicken-kathi-roll",
+      name: "Chicken Kathi Roll",
+      country: "India",
+      ingredients: ["chicken", "tortilla", "yogurt", "onion", "bell pepper", "garlic", "ginger", "red chili powder", "oil", "salt"],
+      time: 26,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "premium", "spicy", "quick"],
+      steps: [
+        "Cook chicken with garlic, ginger, red chili powder, oil, and salt.",
+        "Add onion and bell pepper and stir until slightly soft.",
+        "Warm tortilla and spread yogurt sauce over it.",
+        "Add the chicken filling.",
+        "Roll tightly and toast until the outside is lightly crisp."
+      ]
+    },
+    {
+      id: "india-chilli-paneer",
+      name: "Chilli Paneer",
+      country: "India",
+      ingredients: ["paneer", "bell pepper", "onion", "garlic", "green chili", "soy sauce", "vinegar", "oil", "salt", "pepper"],
+      time: 22,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "spicy", "premium", "quick"],
+      steps: [
+        "Cut paneer into cubes and pan-fry until golden.",
+        "Cook onion, bell pepper, garlic, and green chili in oil.",
+        "Add soy sauce, vinegar, salt, and pepper.",
+        "Return paneer to the pan.",
+        "Toss on high heat for 1 minute until glossy."
+      ]
+    },
+    {
+      id: "india-chicken-65",
+      name: "Chicken 65",
+      country: "India",
+      ingredients: ["chicken", "yogurt", "gram flour", "garlic", "ginger", "red chili powder", "curry leaves", "oil", "salt", "lemon"],
+      time: 28,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "crispy", "spicy", "premium"],
+      steps: [
+        "Marinate chicken with yogurt, garlic, ginger, red chili powder, salt, and lemon.",
+        "Coat lightly with gram flour.",
+        "Fry or shallow fry until crisp and cooked through.",
+        "Fry curry leaves in a little oil for a few seconds.",
+        "Toss chicken with the curry leaves and serve hot."
+      ]
+    },
+    {
+      id: "india-cheese-masala-noodles",
+      name: "Cheese Masala Noodles",
+      country: "India",
+      ingredients: ["noodles", "cheese", "onion", "tomato", "bell pepper", "green chili", "garam masala", "butter", "salt"],
+      time: 14,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "lazy", "quick", "student"],
+      steps: [
+        "Boil noodles until just tender and drain them.",
+        "Cook onion, tomato, bell pepper, and green chili in butter.",
+        "Add garam masala and salt.",
+        "Toss in noodles and mix well.",
+        "Finish with cheese and cover for 30 seconds so it melts."
+      ]
+    },
+    {
+      id: "india-bread-pakora",
+      name: "Bread Pakora",
+      country: "India",
+      ingredients: ["bread", "potatoes", "gram flour", "green chili", "turmeric", "cumin", "oil", "salt", "coriander"],
+      time: 24,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "cheap", "crispy", "student"],
+      steps: [
+        "Mash potatoes with green chili, cumin, coriander, turmeric, and salt.",
+        "Place the potato filling between bread slices.",
+        "Make a thick batter with gram flour, salt, and water.",
+        "Dip stuffed bread in the batter.",
+        "Fry until golden and crisp on both sides."
+      ]
+    },
+    {
+      id: "india-paneer-pakora",
+      name: "Paneer Pakora",
+      country: "India",
+      ingredients: ["paneer", "gram flour", "red chili powder", "cumin", "chaat masala", "oil", "salt", "lemon"],
+      time: 18,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "crispy", "premium", "quick"],
+      steps: [
+        "Cut paneer into thick fingers.",
+        "Make a batter with gram flour, red chili powder, cumin, salt, and water.",
+        "Dip paneer pieces into the batter.",
+        "Fry until crisp and golden.",
+        "Finish with chaat masala and lemon."
+      ]
+    },
+    {
+      id: "india-dahi-puri",
+      name: "Dahi Puri",
+      country: "India",
+      ingredients: ["semolina", "potatoes", "chickpeas", "yogurt", "tamarind", "onion", "tomato", "chaat masala", "coriander", "salt"],
+      time: 26,
+      difficulty: "Medium",
+      tags: ["street-food", "junk", "creamy", "tangy", "crispy"],
+      steps: [
+        "Make or use crisp semolina puris.",
+        "Fill each puri with potatoes and chickpeas.",
+        "Add yogurt, tamarind, onion, tomato, and chaat masala.",
+        "Top with coriander.",
+        "Serve immediately so the puris stay crisp."
+      ]
+    },
+    {
+      id: "india-chilli-cheese-toast",
+      name: "Chilli Cheese Toast",
+      country: "India",
+      ingredients: ["bread", "cheese", "green chili", "bell pepper", "onion", "butter", "pepper", "salt"],
+      time: 12,
+      difficulty: "Easy",
+      tags: ["street-food", "junk", "lazy", "quick", "student"],
+      steps: [
+        "Mix cheese with green chili, bell pepper, onion, pepper, and salt.",
+        "Spread butter on bread.",
+        "Add the cheese mixture on top.",
+        "Toast in a covered pan until the bread is crisp and the cheese melts.",
+        "Cut into triangles and serve hot."
       ]
     }
   ]

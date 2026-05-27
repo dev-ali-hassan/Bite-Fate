@@ -37,15 +37,19 @@
         </section>
 
         <div class="topbar-actions">
-          <button class="btn secondary create-recipe-btn" id="surpriseButton" type="button">
-            <span>Create Recipe</span>
-            <small>Start with your pantry</small>
-          </button>
           <button class="btn ghost" id="allRecipesButton" type="button">All Recipes</button>
+          <button class="btn ghost" id="savedRecipesButton" type="button">Saved Recipes</button>
         </div>
       </header>
 
-      <main class="layout">
+      <section class="flow-progress" id="flowProgress" aria-label="Recipe creation steps">
+        <span class="flow-step active" data-flow-step-indicator="ingredients">1. Ingredients</span>
+        <span class="flow-step" data-flow-step-indicator="options">2. Style</span>
+        <span class="flow-step" data-flow-step-indicator="cooking">3. Cooking</span>
+        <span class="flow-step" data-flow-step-indicator="results">4. Recipes</span>
+      </section>
+
+      <main class="layout" id="appLayout" data-flow-step="ingredients">
         <aside class="panel pantry-panel" aria-label="Ingredient picker">
           <div class="panel-header">
             <div>
@@ -74,15 +78,6 @@
             <div class="produce-panel" id="producePickerPanel" hidden></div>
           </div>
 
-          <label class="field-label" for="ingredientSearch">Find ingredient</label>
-          <input
-            id="ingredientSearch"
-            class="full-input"
-            type="search"
-            autocomplete="off"
-            placeholder="Search pantry chips"
-          />
-
           <div class="selected-box" aria-live="polite">
             <div class="section-heading">
               <h2>Selected</h2>
@@ -91,7 +86,24 @@
             <div class="selected-list" id="selectedIngredientsList"></div>
           </div>
 
+          <div class="find-ingredient">
+            <label class="field-label" for="ingredientSearch">Find ingredient</label>
+            <input
+              id="ingredientSearch"
+              class="full-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Search pantry chips"
+            />
+          </div>
+
           <div class="ingredient-groups" id="ingredientGroups"></div>
+
+          <div class="flow-actions pantry-next-actions">
+            <button class="btn primary flow-next-btn" id="goOptionsButton" type="button" data-flow-action="next-options">
+              Next: Choose Style
+            </button>
+          </div>
         </aside>
 
         <section class="content-area" aria-label="Recipe results">
@@ -144,21 +156,42 @@
               <p class="filter-heading">Cooking Style</p>
               <div class="mode-strip" id="modeFilters" aria-label="Cooking style filters"></div>
             </div>
+
+            <div class="flow-choice-summary" id="optionIngredientSummary">No ingredients selected yet.</div>
+
+            <div class="flow-actions options-next-actions">
+              <button class="btn ghost" type="button" data-flow-action="back-ingredients">Back</button>
+              <button class="btn primary cook-flow-btn" id="cookRecipeButton" type="button" data-flow-action="cook">
+                Cook My Recipe
+              </button>
+            </div>
           </section>
 
-          <section class="stats-grid" aria-label="Recipe match summary">
-            <article class="stat-card">
-              <span>Can Make</span>
-              <strong id="canMakeCount">0</strong>
-            </article>
-            <article class="stat-card">
-              <span>Almost There</span>
-              <strong id="almostCount">0</strong>
-            </article>
-            <article class="stat-card">
-              <span>Need More</span>
-              <strong id="needMoreCount">0</strong>
-            </article>
+          <section class="panel cooking-panel" id="cookingPanel" aria-live="polite">
+            <div class="cooking-animation" aria-hidden="true">
+              <span class="steam steam-one"></span>
+              <span class="steam steam-two"></span>
+              <span class="steam steam-three"></span>
+              <span class="pot-lid"></span>
+              <span class="pot-body"></span>
+              <span class="pot-bubble bubble-one"></span>
+              <span class="pot-bubble bubble-two"></span>
+            </div>
+            <p class="eyebrow">Bite Fate Kitchen</p>
+            <h1>Cooking your recipe...</h1>
+            <p>Mixing your pantry, taste, country, time, and difficulty choices into something delicious.</p>
+          </section>
+
+          <section class="panel result-toolbar" id="resultToolbar">
+            <div>
+              <p class="eyebrow">Fresh from the kitchen</p>
+              <h2>Your recipes are ready</h2>
+            </div>
+            <div class="flow-actions compact-actions">
+              <button class="btn ghost" type="button" data-flow-action="back-ingredients">Edit Ingredients</button>
+              <button class="btn ghost" type="button" data-flow-action="back-options">Edit Style</button>
+              <button class="btn primary" type="button" data-flow-action="cook">Cook Again</button>
+            </div>
           </section>
 
           <section class="panel ai-panel" id="aiPanel" aria-label="AI recipe generator">
@@ -170,10 +203,6 @@
               <span class="count-pill" id="aiReadyBadge">Offline</span>
             </div>
             <p class="ai-helper" id="aiHelperText">Add your Gemini key in the header to create fresh recipes from your pantry.</p>
-            <div class="ai-actions">
-              <button class="btn primary" id="generateAiRecipeButton" type="button">Generate From Pantry</button>
-              <button class="btn secondary" id="aiSurpriseButton" type="button">AI Surprise</button>
-            </div>
             <div class="ai-output" id="aiRecipeOutput" aria-live="polite"></div>
           </section>
 
