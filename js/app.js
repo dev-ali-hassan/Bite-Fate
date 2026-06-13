@@ -1470,15 +1470,8 @@
       return true;
     }
 
-    if (!recipe.matchedIngredients.length) {
-      return false;
-    }
-
-    if (!recipe.missingIngredients.length) {
-      return true;
-    }
-
-    return recipe.matchPercent >= 35 || recipe.matchedIngredients.length >= 3;
+    const minimumSelectedMatches = Math.ceil(state.selectedIngredients.size / 2);
+    return recipe.matchedIngredients.length >= minimumSelectedMatches;
   }
 
   function getRecipesForCurrentView() {
