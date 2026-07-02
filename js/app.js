@@ -652,7 +652,7 @@
     }
 
     elements.aiKeyStatus.textContent = "AI key needed";
-    elements.geminiKeyInput.placeholder = "Gemini API key";
+    elements.geminiKeyInput.placeholder = "API key";
   }
 
   function renderAiPanel() {
@@ -663,7 +663,7 @@
     elements.aiReadyBadge.textContent = accessText;
 
     if (!hasAccess) {
-      elements.aiHelperText.textContent = "Add your Gemini key in the header to create fresh recipes from your pantry.";
+      elements.aiHelperText.textContent = "Add your API key in the header to create fresh recipes from your pantry.";
     } else if (selectedCount && state.recipeRequest) {
       elements.aiHelperText.textContent = `AI Chef will create ${state.recipeRequest} with your selected pantry ingredients and style choices.`;
     } else if (selectedCount) {
@@ -2039,7 +2039,7 @@
     const key = elements.geminiKeyInput.value.trim();
 
     if (!key) {
-      state.aiMessage = "Paste a Gemini API key first.";
+      state.aiMessage = "Paste an API key first.";
       renderAiPanel();
       return;
     }
@@ -2072,7 +2072,7 @@
     }
 
     if (!hasAiAccess()) {
-      state.aiMessage = "Add a Gemini API key in the header first.";
+      state.aiMessage = "Add an API key in the header first.";
       renderAiPanel();
       return;
     }

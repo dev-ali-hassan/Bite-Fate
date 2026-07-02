@@ -2,6 +2,24 @@
 
 Bite Fate is an offline recipe suggestion app. Users pick ingredients they already have, then the app ranks recipes by match percentage, shows missing ingredients, opens full cooking steps, saves favorites, and builds a shopping list.
 
+## Screenshots
+
+### Ingredients
+
+![Ingredients screen](git%20pic.png)
+
+### Recipe Finder
+
+![Recipe finder screen](git%20pic%202.png)
+
+### Recipe Cards
+
+![Recipe cards screen](git%20pic%203.png)
+
+### Cooking Steps
+
+![Cooking steps screen](git%20pic%204.png)
+
 ## What Is Implemented
 
 - Ingredient picker with categories and custom ingredients
